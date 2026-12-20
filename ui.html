@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>夏种财务 v0.5.3 服务器版（管理员版/员工版）</title></head><body><style>
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>夏种财务 v0.5.4 服务器版（管理员版/员工版）</title></head><body><style>
 *{box-sizing:border-box}body{margin:0;font-family:"Microsoft YaHei",system-ui,sans-serif;background:linear-gradient(160deg,var(--bg1,#eef2ff),var(--bg2,#f8fafc));color:#1e293b}
 .appwrap{max-width:1080px;margin:0 auto;padding:14px}
 .hdr{background:linear-gradient(120deg,#1d4ed8,#7c3aed);color:#fff;border-radius:18px;padding:18px 20px;box-shadow:0 8px 24px rgba(37,99,235,.25)}
@@ -108,11 +108,20 @@ function hashPass(p){var h=5381,s="xhcw$"+p;for(var i=0;i<s.length;i++)h=((h<<5)
 var SERVER=false,TOKEN=localStorage.getItem("xzc_token")||"",REV=0,saveTimer=null,chatTimer=null,chatSince=0,chatTo="all",chatUsers=[];
 function api(path,opt){opt=opt||{};opt.headers=opt.headers||{};if(TOKEN)opt.headers["X-Token"]=TOKEN;
  return fetch(path,opt).then(function(r){return r.json()})}
-function serverBoot(){fetch("/api/health").then(function(r){return r.json()}).then(function(h){
+function serverBoot(){var done=false;
+ var timer=setTimeout(function(){if(!done){done=true;serverFail()}},4000);
+ fetch("/api/health").then(function(r){return r.json()}).then(function(h){
+ if(done)return;done=true;clearTimeout(timer);
  if(!h.ok)throw 0;SERVER=true;document.body.classList.add("servermode");
  DB={users:[],books:[],logs:[],seq:1};renderNav();renderHdr();go("home");
  var m=document.getElementById("loginMsg");if(m)m.innerHTML=msg("已连接管理员版服务器，数据保存在管理员电脑上","ok");
-}).catch(function(){if(typeof localBoot==="function")localBoot()})}
+}).catch(function(){if(done)return;done=true;clearTimeout(timer);serverFail()})}
+function serverFail(){document.getElementById("view").innerHTML=
+ '<div class="card" style="max-width:560px;margin:40px auto"><h2>无法连接管理员版服务器</h2>'+
+ '<p>员工版需要管理员版先运行。请确认：</p>'+
+ '<p>1. 管理员电脑上的「夏种财务管理员版」已启动（黑窗口开着）；<br>2. 员工版首次运行时填写的服务器地址正确（如 http://192.168.1.10:8765，同一台电脑填 http://127.0.0.1:8765）；<br>3. 两台电脑在同一局域网，管理员电脑防火墙已允许（首次运行弹窗点「允许访问」）。</p>'+
+ '<div class="row"><button class="btn" onclick="location.reload()">重新连接</button></div>'+
+ '<p style="font-size:12px;color:#64748b">地址填错时：关闭员工版，删除员工版同目录下的 employee-config.json 后重新运行，即可重新填写地址。</p></div>'}
 function serverLogin(u,p){return api("/api/login",{method:"POST",headers:{"Content-Type":"application/json"},
  body:JSON.stringify({username:u,password:p})}).then(function(r){
  if(!r.ok)return r;TOKEN=r.token;localStorage.setItem("xzc_token",TOKEN);
@@ -302,7 +311,8 @@ function migrateNames(){if(!DB||!DB.books)return;var ch=false;
  DB.books.forEach(function(b){if(b.company&&b.company.indexOf("晓寒商贸")>=0){b.company=b.company.replace("晓寒商贸","夏种商贸");ch=true}
   if(b.data&&b.data.company&&b.data.company.indexOf("晓寒商贸")>=0){b.data.company=b.data.company.replace("晓寒商贸","夏种商贸");ch=true}});
  if(ch)persist()}
-function filePayload(){return JSON.stringify({app:"夏种财务",version:"v0.5.3 EXE版同步HTML v0.5.0：登录页文件接收与连接聊天、查看员工密码、取消强制改密、菜单入口修复。\n" +
+function filePayload(){return JSON.stringify({app:"夏种财务",version:"v0.5.4 员工版连接修复（Han 2026-12-20 真机截图：员工版卡在加载页）：连接管理员服务器加4秒超时，连接失败不再无限加载，改为明确提示页（检查管理员版是否启动/地址/防火墙）+重新连接按钮；员工版启动时自动检测服务器并给出中文指引。\n" +
+"v0.5.3 EXE版同步HTML v0.5.0：登录页文件接收与连接聊天、查看员工密码、取消强制改密、菜单入口修复。\n" +
 "v0.5.0 登录页接收文件+连接聊天（Han 2026-12-20 要求）：登录页文件接收卡上移至数据文件卡上方；新增连接聊天——填账号密码连接管理员服务器后，不进软件即可在登录页群聊/私聊收发消息。\n" +
 "v0.4.9 登录页文件接收（Han 2026-12-20 要求）：登录页面新增「文件接收」卡——不用登录即可下载本机文件；填管理员服务器地址并用账号密码连接后，可直接接收服务器上的文件。\n" +
 "v0.4.8 本机文件上限调整（Han 2026-12-20 要求）：HTML本机模式单个文件传送上限由 2MB 提高到 10MB（服务器模式仍为 50MB）。\n" +
@@ -989,7 +999,8 @@ function openModal(t,html){document.getElementById("modalTitle").textContent=t;
  document.getElementById("modalBody").innerHTML=html;
  document.getElementById("modal").style.display="flex"}
 function closeModal(){document.getElementById("modal").style.display="none"}
-var DEV_DOC="夏种财务 开发者文档\n版本：v0.5.3 服务器版（2026-12-20）\n开发进度：\n"+
+var DEV_DOC="夏种财务 开发者文档\n版本：v0.5.4 服务器版（2026-12-20）\n开发进度：\n"+
+"v0.5.4 员工版连接修复（Han 2026-12-20 真机截图：员工版卡在加载页）：连接管理员服务器加4秒超时，连接失败不再无限加载，改为明确提示页（检查管理员版是否启动/地址/防火墙）+重新连接按钮；员工版启动时自动检测服务器并给出中文指引。\n" +
 "v0.5.3 EXE版同步HTML v0.5.0：登录页文件接收与连接聊天、查看员工密码、取消强制改密、菜单入口修复。\n" +
 "v0.5.0 登录页接收文件+连接聊天（Han 2026-12-20 要求）：登录页文件接收卡上移至数据文件卡上方；新增连接聊天——填账号密码连接管理员服务器后，不进软件即可在登录页群聊/私聊收发消息。\n" +
 "v0.4.9 登录页文件接收（Han 2026-12-20 要求）：登录页面新增「文件接收」卡——不用登录即可下载本机文件；填管理员服务器地址并用账号密码连接后，可直接接收服务器上的文件。\n" +
@@ -1288,7 +1299,8 @@ function exportEmployees(onlyUser){if(me.role!=="admin")return alert("仅管理�
  if(!users.length)return alert("未找到该员工");
  var uids=users.map(function(u){return u.id});
  var books=DB.books.filter(function(b){return !onlyUser||b.assignees.some(function(a){return uids.indexOf(a)>=0})});
- var pack={app:"夏种财务",type:"employees",version:"v0.5.3 EXE版同步HTML v0.5.0：登录页文件接收与连接聊天、查看员工密码、取消强制改密、菜单入口修复。\n" +
+ var pack={app:"夏种财务",type:"employees",version:"v0.5.4 员工版连接修复（Han 2026-12-20 真机截图：员工版卡在加载页）：连接管理员服务器加4秒超时，连接失败不再无限加载，改为明确提示页（检查管理员版是否启动/地址/防火墙）+重新连接按钮；员工版启动时自动检测服务器并给出中文指引。\n" +
+"v0.5.3 EXE版同步HTML v0.5.0：登录页文件接收与连接聊天、查看员工密码、取消强制改密、菜单入口修复。\n" +
 "v0.5.0 登录页接收文件+连接聊天（Han 2026-12-20 要求）：登录页文件接收卡上移至数据文件卡上方；新增连接聊天——填账号密码连接管理员服务器后，不进软件即可在登录页群聊/私聊收发消息。\n" +
 "v0.4.9 登录页文件接收（Han 2026-12-20 要求）：登录页面新增「文件接收」卡——不用登录即可下载本机文件；填管理员服务器地址并用账号密码连接后，可直接接收服务器上的文件。\n" +
 "v0.4.8 本机文件上限调整（Han 2026-12-20 要求）：HTML本机模式单个文件传送上限由 2MB 提高到 10MB（服务器模式仍为 50MB）。\n" +

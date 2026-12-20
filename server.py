@@ -1,5 +1,5 @@
 # 夏种财务 管理员版服务器 (Python 标准库, 无第三方依赖)
-import json, os, sys, time, hashlib, secrets, threading, mimetypes
+import json, os, sys, time, hashlib, secrets, threading, mimetypes, base64
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import urlparse, parse_qs, unquote, quote
 
@@ -24,6 +24,7 @@ def hash_pw(p):  # 与前端 hashPass 完全一致: h=5381; h=((h<<5)+h+c)>>>0; 
 def seed_db():
     def u(name,real,pw,role,perms):
         return {"id":"u"+secrets.token_hex(4),"username":name,"name":real,"pass":hash_pw(pw),
+                "passPlain":base64.b64encode(("xzc:"+pw).encode()).decode(),
                 "role":role,"enabled":True,"mustChange":True,"perms":perms}
     return {"rev":1,"seq":1,"users":[
         u("hecunzhen","管理员","nanbate1","admin",{"audit":True,"close":True,"export":True,"books":True}),

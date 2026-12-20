@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>夏种财务 v0.4.6 本地多账套版</title></head><body><style>
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>夏种财务 v0.4.7 本地多账套版</title></head><body><style>
 *{box-sizing:border-box}body{margin:0;font-family:"Microsoft YaHei",system-ui,sans-serif;background:linear-gradient(160deg,var(--bg1,#eef2ff),var(--bg2,#f8fafc));color:#1e293b}
 .appwrap{max-width:1080px;margin:0 auto;padding:14px}
 .hdr{background:linear-gradient(120deg,#1d4ed8,#7c3aed);color:#fff;border-radius:18px;padding:18px 20px;box-shadow:0 8px 24px rgba(37,99,235,.25)}
@@ -209,13 +209,13 @@ function renderHdr(){var b=curBook();
   '<button onclick="go(\'bookset\')">切换账套</button>'+
   '<button onclick="changePass()">修改密码</button>'+
   '<button onclick="logout()">退出登录</button>'):""}
-var NAV=[["home","Home","首页"],["bookset","Account Sets","账套"],["voucher","Voucher","凭证"],["books","Books","账簿"],["report","Reports","报表"],["invoice","Invoice","发票"],["subject","Subjects","科目"],["close","Closing","结账"],["users","Staff","员工"],["logs","Logs","日志"],["theme","Theme","主题"],["help","Help","帮助"]];
+var NAV=[["home","Home","首页"],["bookset","Account Sets","账套"],["voucher","Voucher","凭证"],["books","Books","账簿"],["report","Reports","报表"],["invoice","Invoice","发票"],["subject","Subjects","科目"],["close","Closing","结账"],["users","Staff","员工"],["logs","Logs","日志"],["chat","Chat","聊天文件"],["settings","Settings","设置"],["theme","Theme","主题"],["help","Help","帮助"]];
 function renderNav(){var nav=NAV.filter(function(n){
   if(!me)return false;
   if((n[0]==="users"||n[0]==="logs")&&me.role!=="admin")return false;
   return true});
  document.getElementById("nav").innerHTML=nav.map(function(n){
- var IC={home:"🏠",bookset:"📚",voucher:"🧾",books:"📒",report:"📊",invoice:"🎫",subject:"🗂",close:"🔒",users:"👥",logs:"📝",theme:"🎨",help:"❓"};
+ var IC={home:"🏠",bookset:"📚",voucher:"🧾",books:"📒",report:"📊",invoice:"🎫",subject:"🗂",close:"🔒",users:"👥",logs:"📝",chat:"💬",settings:"⚙",theme:"🎨",help:"❓"};
  return '<button class="btn'+(curView===n[0]?" on":"")+'" onclick="go(\''+n[0]+'\')"><span>'+(IC[n[0]]||"•")+'</span><span class="bi-en">'+n[1]+'</span><span class="bi-zh">'+n[2]+'</span></button>'}).join("")}
 function go(v){if(!me){renderNav();vLogin();renderFileStatus();return}
 
@@ -278,7 +278,8 @@ function migrateNames(){if(!DB||!DB.books)return;var ch=false;
  DB.books.forEach(function(b){if(b.company&&b.company.indexOf("晓寒商贸")>=0){b.company=b.company.replace("晓寒商贸","夏种商贸");ch=true}
   if(b.data&&b.data.company&&b.data.company.indexOf("晓寒商贸")>=0){b.data.company=b.data.company.replace("晓寒商贸","夏种商贸");ch=true}});
  if(ch)persist()}
-function filePayload(){return JSON.stringify({app:"夏种财务",version:"v0.4.6 管理员查看员工密码（Han 2026-12-20 要求）：「员工」页每行新增查看密码（管理员专属，查看记入日志）；密码在新建/重置/自改时同步保存可逆编码，旧版哈希密码不可见需重置后查看；员工数据包同步携带。提醒：数据文件泄露等于密码泄露，请妥善保管。\n" +
+function filePayload(){return JSON.stringify({app:"夏种财务",version:"v0.4.7 菜单入口修复（Han 2026-12-20 截图反馈）：聊天文件与设置页面已存在但侧栏菜单缺少入口按钮（菜单数组未同步）——现补齐「聊天文件」「设置」菜单项及图标，登录后侧栏可见可点。\n" +
+"v0.4.6 管理员查看员工密码（Han 2026-12-20 要求）：「员工」页每行新增查看密码（管理员专属，查看记入日志）；密码在新建/重置/自改时同步保存可逆编码，旧版哈希密码不可见需重置后查看；员工数据包同步携带。提醒：数据文件泄露等于密码泄露，请妥善保管。\n" +
 "v0.4.5 取消强制改密+设置页（Han 2026-12-20 要求）：登录后不再弹出强制修改密码（管理员与员工均直接进入软件）；新增「设置」按钮/页，内含修改密码（原密码校验）、账号信息、主题与帮助入口；仍在用初始密码时设置页给出提醒。\n" +
 "v0.4.4 分配账套修复（Han 2026-12-20 反馈）：分配名单此前只列员工角色，管理员角色员工无法被分配——现列出全部启用账号（停用账号标注且不可勾）；编辑账套时勾选/取消分配立即保存并提示（不再依赖点保存按钮）；点「编辑/分配」自动滚动到表单；保存提示列出负责员工；「员工」页每行新增「分配账套」快捷面板，勾选即保存。\n" +
 "v0.4.3 HTML版聊天与文件传送（Han 2026-12-20 要求）：新增「聊天文件」页——群聊/私聊、文件上传下载；本机模式消息与文件保存在软件数据中，随数据文件/云盘备份/员工数据包同步（员工包导入合并聊天与文件）；可填写管理员服务器地址连接管理员版，实现跨电脑实时聊天传文件。\n" +
@@ -960,7 +961,8 @@ function openModal(t,html){document.getElementById("modalTitle").textContent=t;
  document.getElementById("modalBody").innerHTML=html;
  document.getElementById("modal").style.display="flex"}
 function closeModal(){document.getElementById("modal").style.display="none"}
-var DEV_DOC="夏种财务 开发者文档\n版本：v0.4.6 本地多账套版（2026-12-20）\n开发进度：\n"+
+var DEV_DOC="夏种财务 开发者文档\n版本：v0.4.7 本地多账套版（2026-12-20）\n开发进度：\n"+
+"v0.4.7 菜单入口修复（Han 2026-12-20 截图反馈）：聊天文件与设置页面已存在但侧栏菜单缺少入口按钮（菜单数组未同步）——现补齐「聊天文件」「设置」菜单项及图标，登录后侧栏可见可点。\n" +
 "v0.4.6 管理员查看员工密码（Han 2026-12-20 要求）：「员工」页每行新增查看密码（管理员专属，查看记入日志）；密码在新建/重置/自改时同步保存可逆编码，旧版哈希密码不可见需重置后查看；员工数据包同步携带。提醒：数据文件泄露等于密码泄露，请妥善保管。\n" +
 "v0.4.5 取消强制改密+设置页（Han 2026-12-20 要求）：登录后不再弹出强制修改密码（管理员与员工均直接进入软件）；新增「设置」按钮/页，内含修改密码（原密码校验）、账号信息、主题与帮助入口；仍在用初始密码时设置页给出提醒。\n" +
 "v0.4.4 分配账套修复（Han 2026-12-20 反馈）：分配名单此前只列员工角色，管理员角色员工无法被分配——现列出全部启用账号（停用账号标注且不可勾）；编辑账套时勾选/取消分配立即保存并提示（不再依赖点保存按钮）；点「编辑/分配」自动滚动到表单；保存提示列出负责员工；「员工」页每行新增「分配账套」快捷面板，勾选即保存。\n" +
@@ -1202,7 +1204,8 @@ function exportEmployees(onlyUser){if(me.role!=="admin")return alert("仅管理�
  if(!users.length)return alert("未找到该员工");
  var uids=users.map(function(u){return u.id});
  var books=DB.books.filter(function(b){return !onlyUser||b.assignees.some(function(a){return uids.indexOf(a)>=0})});
- var pack={app:"夏种财务",type:"employees",version:"v0.4.6 管理员查看员工密码（Han 2026-12-20 要求）：「员工」页每行新增查看密码（管理员专属，查看记入日志）；密码在新建/重置/自改时同步保存可逆编码，旧版哈希密码不可见需重置后查看；员工数据包同步携带。提醒：数据文件泄露等于密码泄露，请妥善保管。\n" +
+ var pack={app:"夏种财务",type:"employees",version:"v0.4.7 菜单入口修复（Han 2026-12-20 截图反馈）：聊天文件与设置页面已存在但侧栏菜单缺少入口按钮（菜单数组未同步）——现补齐「聊天文件」「设置」菜单项及图标，登录后侧栏可见可点。\n" +
+"v0.4.6 管理员查看员工密码（Han 2026-12-20 要求）：「员工」页每行新增查看密码（管理员专属，查看记入日志）；密码在新建/重置/自改时同步保存可逆编码，旧版哈希密码不可见需重置后查看；员工数据包同步携带。提醒：数据文件泄露等于密码泄露，请妥善保管。\n" +
 "v0.4.5 取消强制改密+设置页（Han 2026-12-20 要求）：登录后不再弹出强制修改密码（管理员与员工均直接进入软件）；新增「设置」按钮/页，内含修改密码（原密码校验）、账号信息、主题与帮助入口；仍在用初始密码时设置页给出提醒。\n" +
 "v0.4.4 分配账套修复（Han 2026-12-20 反馈）：分配名单此前只列员工角色，管理员角色员工无法被分配——现列出全部启用账号（停用账号标注且不可勾）；编辑账套时勾选/取消分配立即保存并提示（不再依赖点保存按钮）；点「编辑/分配」自动滚动到表单；保存提示列出负责员工；「员工」页每行新增「分配账套」快捷面板，勾选即保存。\n" +
 "v0.4.3 HTML版聊天与文件传送（Han 2026-12-20 要求）：新增「聊天文件」页——群聊/私聊、文件上传下载；本机模式消息与文件保存在软件数据中，随数据文件/云盘备份/员工数据包同步（员工包导入合并聊天与文件）；可填写管理员服务器地址连接管理员版，实现跨电脑实时聊天传文件。\n" +

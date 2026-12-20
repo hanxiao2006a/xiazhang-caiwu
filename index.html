@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>夏种财务 v0.4.1 本地多账套版</title></head><body><style>
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>夏种财务 v0.4.2 本地多账套版</title></head><body><style>
 *{box-sizing:border-box}body{margin:0;font-family:"Microsoft YaHei",system-ui,sans-serif;background:linear-gradient(160deg,var(--bg1,#eef2ff),var(--bg2,#f8fafc));color:#1e293b}
 .appwrap{max-width:1080px;margin:0 auto;padding:14px}
 .hdr{background:linear-gradient(120deg,#1d4ed8,#7c3aed);color:#fff;border-radius:18px;padding:18px 20px;box-shadow:0 8px 24px rgba(37,99,235,.25)}
@@ -276,7 +276,8 @@ function migrateNames(){if(!DB||!DB.books)return;var ch=false;
  DB.books.forEach(function(b){if(b.company&&b.company.indexOf("晓寒商贸")>=0){b.company=b.company.replace("晓寒商贸","夏种商贸");ch=true}
   if(b.data&&b.data.company&&b.data.company.indexOf("晓寒商贸")>=0){b.data.company=b.data.company.replace("晓寒商贸","夏种商贸");ch=true}});
  if(ch)persist()}
-function filePayload(){return JSON.stringify({app:"夏种财务",version:"v0.4.1 初始管理员账号变更（Han 2026-12-20 决定）：初始管理员改为 hecunzhen，初始密码 nan 开头（登录页只提示前3位 nan、其余隐藏），首次登录须改密；忘记密码重置与系统自愈同步新账号；旧数据中的 admin 账号启动时自动迁移为 hecunzhen（已改过的密码保留，未改的初始密码同步更换）。本版发布到 GitHub。\n" +
+function filePayload(){return JSON.stringify({app:"夏种财务",version:"v0.4.2 员工数据包导出升级（Han 2026-12-20 要求）：导出员工数据包现包含账号/权限/分配+账套完整数据（全部导出或按单个员工导出，员工列表每行有导出按钮）；导入时合并账套数据（同名更新、新账套新增）并恢复分配，员工导入后登录即可看账套，不再需要另行同步账目。\n" +
+"v0.4.1 初始管理员账号变更（Han 2026-12-20 决定）：初始管理员改为 hecunzhen，初始密码 nan 开头（登录页只提示前3位 nan、其余隐藏），首次登录须改密；忘记密码重置与系统自愈同步新账号；旧数据中的 admin 账号启动时自动迁移为 hecunzhen（已改过的密码保留，未改的初始密码同步更换）。本版发布到 GitHub。\n" +
 "v0.4.0 员工数据导出/导入（Han 2026-12-20 要求把员工数据导出去让新建员工可登录）：「员工」页新增导出员工登录包（全部账号哈希密码/权限/账套分配）与导入员工包（新增/更新账号、按公司名恢复分配、未匹配账套提示）；员工在其他电脑导入后可用原账号密码登录；账目数据仍走数据文件/云盘备份同步，包内不含账目。\n" +
 "v0.3.9 员工登录修复（Han 2026-12-20 反馈新建员工账号登录不上）：根因是未分配账套的员工首次登录时，强制改密页被「无账套跳转账套列表」规则误拦，永远进不了改密页、看似登录失败——现改密页豁免该跳转；员工无分配账套时账套页明确提示联系管理员分配；创建员工后弹窗提醒去账套页分配。说明：单机版账号只存在本机浏览器数据里，员工在其他电脑登录需用数据文件/云盘备份同步数据（云端版待后续）。\n" +
 "v0.3.8",savedAt:new Date().toISOString(),theme:themePref(),db:DB},null,1)}
@@ -933,7 +934,7 @@ var HELP=[
 ["账套管理","「账套」页新建/编辑/停用账套，搜索分页浏览（支持 999+ 账套），点「进入」切换账套，各账套数据完全隔离。"],
 ["账套分配","管理员编辑账套时勾选负责员工；员工登录后只能看到分配给自己的账套。"],
 ["员工与权限","管理员在「员工」页增删改员工、启用停用、重置密码，并分别开关凭证审核/结账/导出/账套管理权限。"],
-["员工跨电脑登录","「员工」页「导出员工登录包」生成文件，发到员工电脑后在那边「导入员工包」，员工即可用原账号密码登录；账目数据需另用数据文件/云盘备份同步。"],
+["员工跨电脑登录","「员工」页「导出员工数据包」生成文件（含账号、权限、分配及账套完整数据；也可按员工单独导出），发到员工电脑后在那边「导入员工数据包」，员工即可用原账号密码登录并查看账套。"],
 ["凭证锁定","已审核凭证不能直接修改或删除，须先反审核；已结账月份的凭证不能修改、删除或改期移出。科目与期初余额的改动需要账套管理权限。"],
 ["操作日志","管理员在「日志」页查看谁在何时对哪个账套做了什么。"],
 ["账套备份","账套页可导出单账套 JSON 备份、导入为新账套；管理员还可整库备份/恢复。"],
@@ -950,7 +951,8 @@ function openModal(t,html){document.getElementById("modalTitle").textContent=t;
  document.getElementById("modalBody").innerHTML=html;
  document.getElementById("modal").style.display="flex"}
 function closeModal(){document.getElementById("modal").style.display="none"}
-var DEV_DOC="夏种财务 开发者文档\n版本：v0.4.1 本地多账套版（2026-12-20）\n开发进度：\n"+
+var DEV_DOC="夏种财务 开发者文档\n版本：v0.4.2 本地多账套版（2026-12-20）\n开发进度：\n"+
+"v0.4.2 员工数据包导出升级（Han 2026-12-20 要求）：导出员工数据包现包含账号/权限/分配+账套完整数据（全部导出或按单个员工导出，员工列表每行有导出按钮）；导入时合并账套数据（同名更新、新账套新增）并恢复分配，员工导入后登录即可看账套，不再需要另行同步账目。\n" +
 "v0.4.1 初始管理员账号变更（Han 2026-12-20 决定）：初始管理员改为 hecunzhen，初始密码 nan 开头（登录页只提示前3位 nan、其余隐藏），首次登录须改密；忘记密码重置与系统自愈同步新账号；旧数据中的 admin 账号启动时自动迁移为 hecunzhen（已改过的密码保留，未改的初始密码同步更换）。本版发布到 GitHub。\n" +
 "v0.4.0 员工数据导出/导入（Han 2026-12-20 要求把员工数据导出去让新建员工可登录）：「员工」页新增导出员工登录包（全部账号哈希密码/权限/账套分配）与导入员工包（新增/更新账号、按公司名恢复分配、未匹配账套提示）；员工在其他电脑导入后可用原账号密码登录；账目数据仍走数据文件/云盘备份同步，包内不含账目。\n" +
 "v0.3.9 员工登录修复（Han 2026-12-20 反馈新建员工账号登录不上）：根因是未分配账套的员工首次登录时，强制改密页被「无账套跳转账套列表」规则误拦，永远进不了改密页、看似登录失败——现改密页豁免该跳转；员工无分配账套时账套页明确提示联系管理员分配；创建员工后弹窗提醒去账套页分配。说明：单机版账号只存在本机浏览器数据里，员工在其他电脑登录需用数据文件/云盘备份同步数据（云端版待后续）。\n" +
@@ -1175,33 +1177,40 @@ function clearTest(){if(!gate("books","账套管理"))return;
 /* ---- 员工 ---- */
 var editUserId=null;
 /* ---------- 员工数据导出/导入 ---------- */
-function exportEmployees(){if(me.role!=="admin")return alert("仅管理员可导出员工数据");
+function exportEmployees(onlyUser){if(me.role!=="admin")return alert("仅管理员可导出员工数据");
  if(!gate("export","导出"))return;
- var pack={app:"夏种财务",type:"employees",version:"v0.4.1 初始管理员账号变更（Han 2026-12-20 决定）：初始管理员改为 hecunzhen，初始密码 nan 开头（登录页只提示前3位 nan、其余隐藏），首次登录须改密；忘记密码重置与系统自愈同步新账号；旧数据中的 admin 账号启动时自动迁移为 hecunzhen（已改过的密码保留，未改的初始密码同步更换）。本版发布到 GitHub。\n" +
-"v0.4.0",exportedAt:new Date().toISOString(),
-  users:DB.users.map(function(u){return{username:u.username,name:u.name,pass:u.pass,role:u.role,enabled:u.enabled,mustChange:u.mustChange,perms:u.perms}}),
-  assignments:DB.books.map(function(b){return{company:b.company,taxNo:b.taxNo||"",
-   usernames:b.assignees.map(function(id){var u=DB.users.find(function(x){return x.id===id});return u?u.username:null}).filter(Boolean)}})};
+ var users=onlyUser?DB.users.filter(function(u){return u.username===onlyUser}):DB.users;
+ if(!users.length)return alert("未找到该员工");
+ var uids=users.map(function(u){return u.id});
+ var books=DB.books.filter(function(b){return !onlyUser||b.assignees.some(function(a){return uids.indexOf(a)>=0})});
+ var pack={app:"夏种财务",type:"employees",version:"v0.4.2",exportedAt:new Date().toISOString(),
+  users:users.map(function(u){return{username:u.username,name:u.name,pass:u.pass,role:u.role,enabled:u.enabled,mustChange:u.mustChange,perms:u.perms}}),
+  assignments:books.map(function(b){return{company:b.company,taxNo:b.taxNo||"",
+   usernames:b.assignees.map(function(id){var u=DB.users.find(function(x){return x.id===id});return u?u.username:null}).filter(Boolean)}}),
+  books:books.map(function(b){return{company:b.company,taxNo:b.taxNo||"",industry:b.industry||"",enabled:b.enabled,data:b.data}})};
  var d=new Date();var stamp=d.getFullYear()+String(d.getMonth()+1).padStart(2,"0")+String(d.getDate()).padStart(2,"0");
- download("夏种财务员工登录包-"+stamp+".json",JSON.stringify(pack,null,1),"application/json;charset=utf-8");
- logAct("导出员工包",pack.users.length+"人");save();
- alert("员工登录包已导出（"+pack.users.length+" 个账号）。\n用法：把文件发到员工电脑，在那边夏种财务「员工」页点「导入员工包」选择该文件，员工即可用原账号密码登录。\n注意：员工包只含账号与账套分配，不含账套账目数据；账目数据请用数据文件/云盘备份同步。")}
+ download("夏种财务员工数据包-"+(onlyUser?onlyUser+"-":"全部-")+stamp+".json",JSON.stringify(pack,null,1),"application/json;charset=utf-8");
+ logAct("导出员工数据包",(onlyUser||"全部")+" "+users.length+"人/"+books.length+"账套");save();
+ alert("员工数据包已导出（"+users.length+" 个账号、"+books.length+" 个账套完整数据）。\n用法：把文件发到员工电脑，在那边夏种财务「员工」页点「导入员工包」选择该文件，员工即可用原账号密码登录并看到账套数据。")}
 function importEmployees(input){if(me.role!=="admin")return alert("仅管理员可导入员工数据");
  var f=input.files&&input.files[0];if(!f)return;
  f.text().then(function(txt){var pack=null;try{pack=JSON.parse(txt)}catch(e){}
   if(!pack||pack.type!=="employees"||!Array.isArray(pack.users))return alert("该文件不是夏种财务员工登录包，未导入。");
-  if(!confirm("导入员工包？将新增/更新 "+pack.users.length+" 个账号（同名账号以包内密码与权限为准），并按公司名恢复账套分配。"))return;
+  if(!confirm("导入员工数据包？将新增/更新 "+pack.users.length+" 个账号（同名账号以包内密码与权限为准），并合并包内账套数据、恢复分配。"))return;
   var added=0,updated=0;
   pack.users.forEach(function(pu){var ex=DB.users.find(function(x){return x.username.toLowerCase()===String(pu.username).toLowerCase()});
    if(ex){ex.name=pu.name;ex.pass=pu.pass;ex.role=pu.role;ex.enabled=pu.enabled;ex.mustChange=pu.mustChange;ex.perms=pu.perms;updated++}
    else{var nu=mkUser(pu.username,pu.name,"tmp",pu.role,pu.perms);nu.pass=pu.pass;nu.enabled=pu.enabled;nu.mustChange=pu.mustChange;DB.users.push(nu);added++}});
-  var matched=0,unmatched=[];
+  var matched=0,unmatched=[],booksAdded=0,booksUpdated=0;
+  (pack.books||[]).forEach(function(pb){var b=DB.books.find(function(x){return x.company===pb.company});
+   if(b){b.data=pb.data;b.taxNo=pb.taxNo||b.taxNo;b.industry=pb.industry||b.industry;booksUpdated++}
+   else{DB.books.push({id:uid("b"),company:pb.company,taxNo:pb.taxNo||"",industry:pb.industry||"",enabled:pb.enabled!==false,assignees:[],data:pb.data});booksAdded++}});
   (pack.assignments||[]).forEach(function(a){var b=DB.books.find(function(x){return x.company===a.company});
    if(!b){unmatched.push(a.company);return}
    a.usernames.forEach(function(un){var u=DB.users.find(function(x){return x.username.toLowerCase()===String(un).toLowerCase()});
     if(u&&b.assignees.indexOf(u.id)<0)b.assignees.push(u.id)});matched++});
   logAct("导入员工包","新增"+added+" 更新"+updated);save();vUsers();
-  alert("导入完成：新增账号 "+added+" 个，更新 "+updated+" 个；恢复分配账套 "+matched+" 个"+(unmatched.length?"；未匹配账套（本机没有同名账套）："+unmatched.join("、"):"")+"。\n员工现在可用原账号密码登录。")})
+  alert("导入完成：新增账号 "+added+" 个，更新 "+updated+" 个；账套数据新增 "+booksAdded+" 个、更新 "+booksUpdated+" 个；恢复分配 "+matched+" 个"+(unmatched.length?"；未匹配账套："+unmatched.join("、"):"")+"。\n员工现在可用原账号密码登录并查看账套数据。")})
  .catch(function(){alert("读取文件失败，请重试。")});
  input.value=""}
 function vUsers(){if(me.role!=="admin")return alert("仅管理员可管理员工");
@@ -1220,9 +1229,9 @@ function vUsers(){if(me.role!=="admin")return alert("仅管理员可管理员工
  '<div class="row" style="margin-top:12px"><button class="btn2" onclick="saveUser()">'+(eu?"保存修改":"创建员工")+'</button>'+
  (eu?'<button class="btn2" onclick="editUserId=null;vUsers()">取消编辑</button>':"")+'</div>'+
  '<h3>员工数据导出 / 导入（让员工在其他电脑登录）</h3><div class="row">'+
- '<button class="btn2" onclick="exportEmployees()">导出员工登录包</button>'+
- '<label class="btn2" style="cursor:pointer">导入员工包<input type="file" accept=".json" style="display:none" onchange="importEmployees(this)"></label></div>'+
- '<p style="font-size:12px;color:#64748b">导出包含全部账号（密码以加密哈希保存）、权限与账套分配。发到员工电脑后，在那边以管理员登录「员工」页导入，员工即可用原账号密码登录。账目数据不在包内，请用数据文件/云盘备份同步。</p></div>'+
+  '<button class="btn2" onclick="exportEmployees()">导出员工数据包（全部）</button>'+
+  '<label class="btn2" style="cursor:pointer">导入员工数据包<input type="file" accept=".json" style="display:none" onchange="importEmployees(this)"></label></div>'+
+ '<p style="font-size:12px;color:#64748b">数据包包含账号（密码以加密哈希保存）、权限、账套分配及账套完整数据。发到员工电脑后，在那边以管理员登录「员工」页导入，员工即可用原账号密码登录并查看账套。员工列表每行也可单独导出该员工的数据包。</p></div>'+
  '<div class="card"><h2>员工列表</h2><div class="tblwrap"><table><thead><tr><th>账号</th><th>姓名</th><th>角色</th><th>权限</th><th>负责账套</th><th>状态</th><th>操作</th></tr></thead><tbody>'+
  DB.users.map(function(u){var perms=u.role==="admin"?"全部":
    ["audit:审核","close:结账","export:导出","books:账套管理"].filter(function(x){
@@ -1234,6 +1243,7 @@ function vUsers(){if(me.role!=="admin")return alert("仅管理员可管理员工
    '<button class="btn2" onclick="editUserId=\''+u.id+'\';vUsers()">编辑</button> '+
    '<button class="btn2" onclick="toggleUser(\''+u.id+'\')">'+(u.enabled?"停用":"启用")+'</button> '+
    '<button class="btn2" onclick="resetPass(\''+u.id+'\')">重置密码</button> '+
+   '<button class="btn2" onclick="exportEmployees(\''+esc(u.username)+'\')">导出数据包</button> '+
    '<button class="btn2 danger" onclick="delUser(\''+u.id+'\')">删除</button></td></tr>'}).join("")+
  '</tbody></table></div></div>'}
 function saveUser(){if(me.role!=="admin")return;

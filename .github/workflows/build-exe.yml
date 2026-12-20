@@ -1,0 +1,65 @@
+name: build-exe
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: pip install pyinstaller
+      - name: Build admin
+        run: pyinstaller --onefile --name XiazhangCaiwu-Admin --add-data "ui.html;." admin_app.py
+      - name: Build employee
+        run: pyinstaller --onefile --name XiazhangCaiwu-Employee --add-data "ui.html;." employee_app.py
+      - name: Make installers
+        shell: pwsh
+        run: |
+          $issAdmin = @"
+          [Setup]
+          AppName=夏种财务管理员版
+          AppVersion=0.5.0
+          DefaultDirName={autopf}\XiazhangCaiwuAdmin
+          OutputBaseFilename=XiazhangCaiwu-Admin-Setup
+          Compression=lzma
+          SolidCompression=yes
+          [Files]
+          Source: "dist\XiazhangCaiwu-Admin.exe"; DestDir: "{app}"; Flags: ignoreversion
+          [Icons]
+          Name: "{autodesktop}\夏种财务管理员版"; Filename: "{app}\XiazhangCaiwu-Admin.exe"
+          Name: "{autoprograms}\夏种财务管理员版"; Filename: "{app}\XiazhangCaiwu-Admin.exe"
+          "@
+          $issEmp = @"
+          [Setup]
+          AppName=夏种财务员工版
+          AppVersion=0.5.0
+          DefaultDirName={autopf}\XiazhangCaiwuEmployee
+          OutputBaseFilename=XiazhangCaiwu-Employee-Setup
+          Compression=lzma
+          SolidCompression=yes
+          [Files]
+          Source: "dist\XiazhangCaiwu-Employee.exe"; DestDir: "{app}"; Flags: ignoreversion
+          [Icons]
+          Name: "{autodesktop}\夏种财务员工版"; Filename: "{app}\XiazhangCaiwu-Employee.exe"
+          Name: "{autoprograms}\夏种财务员工版"; Filename: "{app}\XiazhangCaiwu-Employee.exe"
+          "@
+          Set-Content admin.iss $issAdmin -Encoding UTF8
+          Set-Content employee.iss $issEmp -Encoding UTF8
+          & "C:\Program Files (x86)\Inno Setup 6\ISCC.exe" admin.iss
+          & "C:\Program Files (x86)\Inno Setup 6\ISCC.exe" employee.iss
+      - uses: actions/upload-artifact@v4
+        with:
+          name: xiazhang-exe
+          path: |
+            Output/*.exe
+            dist/*.exe
+      - name: Publish release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v0.5.0
+          name: 夏种财务 v0.5.0 EXE版
+          files: |
+            Output/XiazhangCaiwu-Admin-Setup.exe
+            Output/XiazhangCaiwu-Employee-Setup.exe
+            dist/XiazhangCaiwu-Admin.exe
+            dist/XiazhangCaiwu-Employee.exe

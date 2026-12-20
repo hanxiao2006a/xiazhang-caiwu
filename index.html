@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>夏种财务 v0.4.2 本地多账套版</title></head><body><style>
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>夏种财务 v0.4.3 本地多账套版</title></head><body><style>
 *{box-sizing:border-box}body{margin:0;font-family:"Microsoft YaHei",system-ui,sans-serif;background:linear-gradient(160deg,var(--bg1,#eef2ff),var(--bg2,#f8fafc));color:#1e293b}
 .appwrap{max-width:1080px;margin:0 auto;padding:14px}
 .hdr{background:linear-gradient(120deg,#1d4ed8,#7c3aed);color:#fff;border-radius:18px;padding:18px 20px;box-shadow:0 8px 24px rgba(37,99,235,.25)}
@@ -217,8 +217,8 @@ function renderNav(){var nav=NAV.filter(function(n){
  return '<button class="btn'+(curView===n[0]?" on":"")+'" onclick="go(\''+n[0]+'\')"><span>'+(IC[n[0]]||"•")+'</span><span class="bi-en">'+n[1]+'</span><span class="bi-zh">'+n[2]+'</span></button>'}).join("")}
 function go(v){if(!me){renderNav();vLogin();renderFileStatus();return}
  if(me.mustChange&&v!=="changepass"){renderNav();vChangePass(true);return}
- if(!curBook()&&v!=="bookset"&&v!=="users"&&v!=="logs"&&v!=="help"&&v!=="changepass")v="bookset";
- curView=v;renderNav();({home:vHome,bookset:vBookset,voucher:vVoucher,books:vBooks,report:vReport,invoice:vInvoice,subject:vSubject,close:vClose,users:vUsers,logs:vLogs,theme:vTheme,help:vHelp,changepass:function(){vChangePass(!!(me&&me.mustChange))}}[v]||vHome)();
+ if(!curBook()&&v!=="bookset"&&v!=="users"&&v!=="logs"&&v!=="help"&&v!=="changepass"&&v!=="chat")v="bookset";
+ curView=v;renderNav();({home:vHome,bookset:vBookset,voucher:vVoucher,books:vBooks,report:vReport,invoice:vInvoice,subject:vSubject,close:vClose,users:vUsers,logs:vLogs,chat:vChat,theme:vTheme,help:vHelp,changepass:function(){vChangePass(!!(me&&me.mustChange))}}[v]||vHome)();
  applyTheme();renderFileStatus();window.scrollTo(0,0)}
 function msg(t,cls){return '<div class="msg '+(cls||"")+'">'+esc(t)+'</div>'}
 function download(name,text,type){var b=new Blob(["\ufeff"+text],{type:type||"text/plain;charset=utf-8"});
@@ -276,7 +276,8 @@ function migrateNames(){if(!DB||!DB.books)return;var ch=false;
  DB.books.forEach(function(b){if(b.company&&b.company.indexOf("晓寒商贸")>=0){b.company=b.company.replace("晓寒商贸","夏种商贸");ch=true}
   if(b.data&&b.data.company&&b.data.company.indexOf("晓寒商贸")>=0){b.data.company=b.data.company.replace("晓寒商贸","夏种商贸");ch=true}});
  if(ch)persist()}
-function filePayload(){return JSON.stringify({app:"夏种财务",version:"v0.4.2 员工数据包导出升级（Han 2026-12-20 要求）：导出员工数据包现包含账号/权限/分配+账套完整数据（全部导出或按单个员工导出，员工列表每行有导出按钮）；导入时合并账套数据（同名更新、新账套新增）并恢复分配，员工导入后登录即可看账套，不再需要另行同步账目。\n" +
+function filePayload(){return JSON.stringify({app:"夏种财务",version:"v0.4.3 HTML版聊天与文件传送（Han 2026-12-20 要求）：新增「聊天文件」页——群聊/私聊、文件上传下载；本机模式消息与文件保存在软件数据中，随数据文件/云盘备份/员工数据包同步（员工包导入合并聊天与文件）；可填写管理员服务器地址连接管理员版，实现跨电脑实时聊天传文件。\n" +
+"v0.4.2 员工数据包导出升级（Han 2026-12-20 要求）：导出员工数据包现包含账号/权限/分配+账套完整数据（全部导出或按单个员工导出，员工列表每行有导出按钮）；导入时合并账套数据（同名更新、新账套新增）并恢复分配，员工导入后登录即可看账套，不再需要另行同步账目。\n" +
 "v0.4.1 初始管理员账号变更（Han 2026-12-20 决定）：初始管理员改为 hecunzhen，初始密码 nan 开头（登录页只提示前3位 nan、其余隐藏），首次登录须改密；忘记密码重置与系统自愈同步新账号；旧数据中的 admin 账号启动时自动迁移为 hecunzhen（已改过的密码保留，未改的初始密码同步更换）。本版发布到 GitHub。\n" +
 "v0.4.0 员工数据导出/导入（Han 2026-12-20 要求把员工数据导出去让新建员工可登录）：「员工」页新增导出员工登录包（全部账号哈希密码/权限/账套分配）与导入员工包（新增/更新账号、按公司名恢复分配、未匹配账套提示）；员工在其他电脑导入后可用原账号密码登录；账目数据仍走数据文件/云盘备份同步，包内不含账目。\n" +
 "v0.3.9 员工登录修复（Han 2026-12-20 反馈新建员工账号登录不上）：根因是未分配账套的员工首次登录时，强制改密页被「无账套跳转账套列表」规则误拦，永远进不了改密页、看似登录失败——现改密页豁免该跳转；员工无分配账套时账套页明确提示联系管理员分配；创建员工后弹窗提醒去账套页分配。说明：单机版账号只存在本机浏览器数据里，员工在其他电脑登录需用数据文件/云盘备份同步数据（云端版待后续）。\n" +
@@ -934,6 +935,7 @@ var HELP=[
 ["账套管理","「账套」页新建/编辑/停用账套，搜索分页浏览（支持 999+ 账套），点「进入」切换账套，各账套数据完全隔离。"],
 ["账套分配","管理员编辑账套时勾选负责员工；员工登录后只能看到分配给自己的账套。"],
 ["员工与权限","管理员在「员工」页增删改员工、启用停用、重置密码，并分别开关凭证审核/结账/导出/账套管理权限。"],
+["聊天与文件传送","「聊天文件」页可群聊/私聊并上传下载文件：本机模式下文件保存在软件数据中，随数据文件/云盘备份/员工数据包同步；填写管理员服务器地址并连接后，可跨电脑实时聊天传文件。"],
 ["员工跨电脑登录","「员工」页「导出员工数据包」生成文件（含账号、权限、分配及账套完整数据；也可按员工单独导出），发到员工电脑后在那边「导入员工数据包」，员工即可用原账号密码登录并查看账套。"],
 ["凭证锁定","已审核凭证不能直接修改或删除，须先反审核；已结账月份的凭证不能修改、删除或改期移出。科目与期初余额的改动需要账套管理权限。"],
 ["操作日志","管理员在「日志」页查看谁在何时对哪个账套做了什么。"],
@@ -951,7 +953,8 @@ function openModal(t,html){document.getElementById("modalTitle").textContent=t;
  document.getElementById("modalBody").innerHTML=html;
  document.getElementById("modal").style.display="flex"}
 function closeModal(){document.getElementById("modal").style.display="none"}
-var DEV_DOC="夏种财务 开发者文档\n版本：v0.4.2 本地多账套版（2026-12-20）\n开发进度：\n"+
+var DEV_DOC="夏种财务 开发者文档\n版本：v0.4.3 本地多账套版（2026-12-20）\n开发进度：\n"+
+"v0.4.3 HTML版聊天与文件传送（Han 2026-12-20 要求）：新增「聊天文件」页——群聊/私聊、文件上传下载；本机模式消息与文件保存在软件数据中，随数据文件/云盘备份/员工数据包同步（员工包导入合并聊天与文件）；可填写管理员服务器地址连接管理员版，实现跨电脑实时聊天传文件。\n" +
 "v0.4.2 员工数据包导出升级（Han 2026-12-20 要求）：导出员工数据包现包含账号/权限/分配+账套完整数据（全部导出或按单个员工导出，员工列表每行有导出按钮）；导入时合并账套数据（同名更新、新账套新增）并恢复分配，员工导入后登录即可看账套，不再需要另行同步账目。\n" +
 "v0.4.1 初始管理员账号变更（Han 2026-12-20 决定）：初始管理员改为 hecunzhen，初始密码 nan 开头（登录页只提示前3位 nan、其余隐藏），首次登录须改密；忘记密码重置与系统自愈同步新账号；旧数据中的 admin 账号启动时自动迁移为 hecunzhen（已改过的密码保留，未改的初始密码同步更换）。本版发布到 GitHub。\n" +
 "v0.4.0 员工数据导出/导入（Han 2026-12-20 要求把员工数据导出去让新建员工可登录）：「员工」页新增导出员工登录包（全部账号哈希密码/权限/账套分配）与导入员工包（新增/更新账号、按公司名恢复分配、未匹配账套提示）；员工在其他电脑导入后可用原账号密码登录；账目数据仍走数据文件/云盘备份同步，包内不含账目。\n" +
@@ -1183,11 +1186,12 @@ function exportEmployees(onlyUser){if(me.role!=="admin")return alert("仅管理�
  if(!users.length)return alert("未找到该员工");
  var uids=users.map(function(u){return u.id});
  var books=DB.books.filter(function(b){return !onlyUser||b.assignees.some(function(a){return uids.indexOf(a)>=0})});
- var pack={app:"夏种财务",type:"employees",version:"v0.4.2",exportedAt:new Date().toISOString(),
+ var pack={app:"夏种财务",type:"employees",version:"v0.4.3 HTML版聊天与文件传送（Han 2026-12-20 要求）：新增「聊天文件」页——群聊/私聊、文件上传下载；本机模式消息与文件保存在软件数据中，随数据文件/云盘备份/员工数据包同步（员工包导入合并聊天与文件）；可填写管理员服务器地址连接管理员版，实现跨电脑实时聊天传文件。\n" +
+"v0.4.2",exportedAt:new Date().toISOString(),
   users:users.map(function(u){return{username:u.username,name:u.name,pass:u.pass,role:u.role,enabled:u.enabled,mustChange:u.mustChange,perms:u.perms}}),
   assignments:books.map(function(b){return{company:b.company,taxNo:b.taxNo||"",
    usernames:b.assignees.map(function(id){var u=DB.users.find(function(x){return x.id===id});return u?u.username:null}).filter(Boolean)}}),
-  books:books.map(function(b){return{company:b.company,taxNo:b.taxNo||"",industry:b.industry||"",enabled:b.enabled,data:b.data}})};
+  books:books.map(function(b){return{company:b.company,taxNo:b.taxNo||"",industry:b.industry||"",enabled:b.enabled,data:b.data}}),chat:DB.chat||[],files:DB.files||[]};
  var d=new Date();var stamp=d.getFullYear()+String(d.getMonth()+1).padStart(2,"0")+String(d.getDate()).padStart(2,"0");
  download("夏种财务员工数据包-"+(onlyUser?onlyUser+"-":"全部-")+stamp+".json",JSON.stringify(pack,null,1),"application/json;charset=utf-8");
  logAct("导出员工数据包",(onlyUser||"全部")+" "+users.length+"人/"+books.length+"账套");save();
@@ -1209,10 +1213,79 @@ function importEmployees(input){if(me.role!=="admin")return alert("仅管理员�
    if(!b){unmatched.push(a.company);return}
    a.usernames.forEach(function(un){var u=DB.users.find(function(x){return x.username.toLowerCase()===String(un).toLowerCase()});
     if(u&&b.assignees.indexOf(u.id)<0)b.assignees.push(u.id)});matched++});
+  if(Array.isArray(pack.chat)){if(!Array.isArray(DB.chat))DB.chat=[];var cids={};DB.chat.forEach(function(m){cids[m.id+'|'+m.ts]=1});pack.chat.forEach(function(m){if(!cids[m.id+'|'+m.ts])DB.chat.push(m)})}
+  if(Array.isArray(pack.files)){if(!Array.isArray(DB.files))DB.files=[];var fids={};DB.files.forEach(function(f){fids[f.id]=1});pack.files.forEach(function(f){if(!fids[f.id])DB.files.push(f)})}
   logAct("导入员工包","新增"+added+" 更新"+updated);save();vUsers();
   alert("导入完成：新增账号 "+added+" 个，更新 "+updated+" 个；账套数据新增 "+booksAdded+" 个、更新 "+booksUpdated+" 个；恢复分配 "+matched+" 个"+(unmatched.length?"；未匹配账套："+unmatched.join("、"):"")+"。\n员工现在可用原账号密码登录并查看账套数据。")})
  .catch(function(){alert("读取文件失败，请重试。")});
  input.value=""}
+/* ---------- 聊天与文件传送（HTML版：本机聊天 + 可连接管理员服务器） ---------- */
+var chatTo="all",chatTimer=null,chatSince=0,SRV={base:"",token:"",on:false};
+try{var _srv=JSON.parse(localStorage.getItem("xzc_chat_server")||"null");if(_srv&&_srv.base){SRV.base=_srv.base;SRV.token=_srv.token||""}}catch(e){}
+function chatUsersLocal(){return DB.users.filter(function(u){return u.enabled})}
+function vChat(){var users=chatUsersLocal();
+ document.getElementById("view").innerHTML=
+ '<div class="card"><h2>聊天与文件传送</h2>'+
+ '<div class="row"><label>聊天对象<select id="chatTo" onchange="chatTo=this.value;chatSince=0;renderChat(true)"><option value="all">全体群聊</option>'+
+ users.filter(function(u){return u.username!==me.username}).map(function(u){return '<option value="'+esc(u.username)+'">'+esc(u.name)+'（'+esc(u.username)+'）</option>'}).join("")+
+ '</select></label><button class="btn2" onclick="renderChat(true)">刷新</button>'+
+ '<span style="font-size:12px;color:#64748b">'+(SRV.on?"已连接管理员服务器：跨电脑聊天/文件":"本机模式：本电脑账号之间聊天/文件；跨电脑请连接管理员服务器")+'</span></div>'+
+ '<div id="chatBox" style="height:300px;overflow:auto;border:1px solid var(--line);border-radius:10px;padding:10px;margin-top:10px"></div>'+
+ '<div class="row" style="margin-top:10px"><input id="chatText" class="grow" placeholder="输入消息，回车发送" onkeydown="if(event.key===\'Enter\')sendChat()"><button class="btn2" onclick="sendChat()">发送</button></div></div>'+
+ '<div class="card"><h2>文件传送</h2><div class="row"><label class="btn2" style="cursor:pointer">上传文件<input type="file" style="display:none" onchange="uploadFileLocal(this)"></label><button class="btn2" onclick="renderFiles()">刷新文件列表</button></div><div id="fileList" style="margin-top:10px"></div>'+
+ '<p style="font-size:12px;color:#64748b">本机模式文件保存在软件数据中（单个文件建议不超过 2MB），随数据文件/云盘备份/员工数据包一起同步；连接管理员服务器后文件保存在管理员电脑。</p></div>'+
+ '<div class="card"><h2>连接管理员服务器（跨电脑聊天/文件）</h2><div class="row">'+
+ '<label class="grow">服务器地址<input id="srvAddr" placeholder="如 http://192.168.1.10:8765" value="'+esc(SRV.base)+'"></label>'+
+ '<button class="btn2" onclick="connectServer()">连接</button><button class="btn2" onclick="disconnectServer()">断开</button></div>'+
+ '<div id="srvMsg"></div></div>';
+ renderChat(true);renderFiles();
+ if(chatTimer)clearInterval(chatTimer);chatTimer=setInterval(function(){if(curView==="chat")renderChat(false)},3000)}
+function srvApi(path,opt){opt=opt||{};opt.headers=opt.headers||{};if(SRV.token)opt.headers["X-Token"]=SRV.token;
+ return fetch(SRV.base+path,opt).then(function(r){return r.json()})}
+function connectServer(){var a=document.getElementById("srvAddr").value.trim().replace(/\/$/,"");
+ if(!a)return alert("请输入管理员服务器地址");
+ if(!/^https?:\/\//.test(a))a="http://"+a;
+ var p=prompt("请输入你在管理员服务器上的密码（账号 "+me.username+"）：","");if(p===null)return;
+ fetch(a+"/api/login",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({username:me.username,password:p})})
+ .then(function(r){return r.json()}).then(function(r){if(!r.ok)return alert("连接失败："+(r.err||""));
+  SRV={base:a,token:r.token,on:true};localStorage.setItem("xzc_chat_server",JSON.stringify({base:a,token:r.token}));
+  chatSince=0;vChat();alert("已连接管理员服务器，聊天与文件将跨电脑同步")})
+ .catch(function(){alert("无法连接该地址，请确认管理员版已启动、地址正确、同一网络")})}
+function disconnectServer(){SRV={base:"",token:"",on:false};localStorage.removeItem("xzc_chat_server");chatSince=0;vChat()}
+function renderChat(reset){var box=document.getElementById("chatBox");if(!box)return;
+ var draw=function(msgs){if(reset)box.innerHTML="";
+  msgs.forEach(function(m){chatSince=Math.max(chatSince,m.id);
+   var mine=m.from===me.username;var nm=(DB.users.find(function(u){return u.username===m.from})||{}).name||m.from;
+   box.innerHTML+='<div style="margin:6px 0;text-align:'+(mine?"right":"left")+'"><span style="display:inline-block;padding:6px 10px;border-radius:10px;background:'+(mine?"var(--accent)":"var(--card)")+';color:'+(mine?"#fff":"var(--ink)")+'"><b>'+esc(mine?"我":nm)+'</b> '+esc(m.text)+'</span><div style="font-size:11px;color:#94a3b8">'+new Date(m.ts).toLocaleTimeString()+'</div></div>'});
+  box.scrollTop=box.scrollHeight};
+ if(SRV.on){srvApi("/api/chat?since="+(reset?0:chatSince)).then(function(r){if(!r.ok)return;
+   draw(r.msgs.filter(function(m){return chatTo==="all"?m.to==="all":(m.to===chatTo&&m.from===me.username)||(m.from===chatTo&&m.to===me.username)}))}).catch(function(){})}
+ else{if(!Array.isArray(DB.chat))DB.chat=[];
+  draw(DB.chat.filter(function(m){return m.id>(reset?0:chatSince)&&(chatTo==="all"?m.to==="all":(m.to===chatTo&&m.from===me.username)||(m.from===chatTo&&m.to===me.username))}))}}
+function sendChat(){var t=document.getElementById("chatText");var v=t.value.trim();if(!v)return;
+ if(SRV.on){srvApi("/api/chat",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({to:chatTo,text:v})})
+  .then(function(r){if(r.ok){t.value="";renderChat(false)}else alert(r.err||"发送失败")}).catch(function(){alert("发送失败：服务器连接中断")});return}
+ if(!Array.isArray(DB.chat))DB.chat=[];
+ var id=DB.chat.reduce(function(a,m){return Math.max(a,m.id)},0)+1;
+ DB.chat.push({id:id,from:me.username,to:chatTo,text:v,ts:Date.now()});save();t.value="";renderChat(false)}
+function uploadFileLocal(input){var f=input.files&&input.files[0];if(!f)return;
+ if(SRV.on){fetch(SRV.base+"/api/files/upload?name="+encodeURIComponent(f.name),{method:"POST",headers:{"X-Token":SRV.token},body:f})
+  .then(function(r){return r.json()}).then(function(r){if(r.ok){alert("文件已传送到管理员服务器");renderFiles()}else alert(r.err||"上传失败")});input.value="";return}
+ if(f.size>2*1024*1024)return alert("本机模式单个文件请不超过 2MB（大文件请连接管理员服务器传送）");
+ var rd=new FileReader();rd.onload=function(){if(!Array.isArray(DB.files))DB.files=[];
+  DB.files.unshift({id:uid("f"),name:f.name,size:f.size,from:me.username,ts:Date.now(),data:rd.result});
+  save();renderFiles();alert("文件已保存到软件数据中，其他账号登录本机即可下载")};
+ rd.readAsDataURL(f);input.value=""}
+function renderFiles(){var el=document.getElementById("fileList");if(!el)return;
+ var draw=function(files){el.innerHTML=files.length?files.map(function(f){
+  return '<div class="row" style="justify-content:space-between;border-bottom:1px solid var(--line);padding:6px 0"><span>'+esc(f.name)+' <small style="color:#94a3b8">'+Math.round(f.size/1024)+' KB · 来自 '+esc(f.from)+' · '+new Date(f.ts).toLocaleString()+'</small></span><button class="btn2" onclick="dlFileLocal(\''+f.id+'\')">下载</button></div>'}).join(""):'<p style="color:#64748b">暂无文件</p>'};
+ if(SRV.on){srvApi("/api/files").then(function(r){if(r.ok)draw(r.files)}).catch(function(){})}
+ else draw(DB.files||[])}
+function dlFileLocal(id){if(SRV.on){fetch(SRV.base+"/api/files/download?id="+id,{headers:{"X-Token":SRV.token}})
+  .then(function(r){return r.blob()}).then(function(b){var a=document.createElement("a");a.href=URL.createObjectURL(b);
+   a.download=(id);a.click()});return}
+ var f=(DB.files||[]).find(function(x){return x.id===id});if(!f)return;
+ var a=document.createElement("a");a.href=f.data;a.download=f.name;a.click()}
 function vUsers(){if(me.role!=="admin")return alert("仅管理员可管理员工");
  var eu=editUserId?DB.users.find(function(u){return u.id===editUserId}):null;
  var permBox=function(k,label){return '<label><input type="checkbox" id="up_'+k+'"'+

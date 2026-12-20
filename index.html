@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>夏种财务 v0.4.4 本地多账套版</title></head><body><style>
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>夏种财务 v0.4.5 本地多账套版</title></head><body><style>
 *{box-sizing:border-box}body{margin:0;font-family:"Microsoft YaHei",system-ui,sans-serif;background:linear-gradient(160deg,var(--bg1,#eef2ff),var(--bg2,#f8fafc));color:#1e293b}
 .appwrap{max-width:1080px;margin:0 auto;padding:14px}
 .hdr{background:linear-gradient(120deg,#1d4ed8,#7c3aed);color:#fff;border-radius:18px;padding:18px 20px;box-shadow:0 8px 24px rgba(37,99,235,.25)}
@@ -216,9 +216,9 @@ function renderNav(){var nav=NAV.filter(function(n){
  var IC={home:"🏠",bookset:"📚",voucher:"🧾",books:"📒",report:"📊",invoice:"🎫",subject:"🗂",close:"🔒",users:"👥",logs:"📝",theme:"🎨",help:"❓"};
  return '<button class="btn'+(curView===n[0]?" on":"")+'" onclick="go(\''+n[0]+'\')"><span>'+(IC[n[0]]||"•")+'</span><span class="bi-en">'+n[1]+'</span><span class="bi-zh">'+n[2]+'</span></button>'}).join("")}
 function go(v){if(!me){renderNav();vLogin();renderFileStatus();return}
- if(me.mustChange&&v!=="changepass"){renderNav();vChangePass(true);return}
- if(!curBook()&&v!=="bookset"&&v!=="users"&&v!=="logs"&&v!=="help"&&v!=="changepass"&&v!=="chat")v="bookset";
- curView=v;renderNav();({home:vHome,bookset:vBookset,voucher:vVoucher,books:vBooks,report:vReport,invoice:vInvoice,subject:vSubject,close:vClose,users:vUsers,logs:vLogs,chat:vChat,theme:vTheme,help:vHelp,changepass:function(){vChangePass(!!(me&&me.mustChange))}}[v]||vHome)();
+
+ if(!curBook()&&v!=="bookset"&&v!=="users"&&v!=="logs"&&v!=="help"&&v!=="changepass"&&v!=="chat"&&v!=="settings")v="bookset";
+ curView=v;renderNav();({home:vHome,bookset:vBookset,voucher:vVoucher,books:vBooks,report:vReport,invoice:vInvoice,subject:vSubject,close:vClose,users:vUsers,logs:vLogs,chat:vChat,settings:vSettings,theme:vTheme,help:vHelp,changepass:function(){vChangePass(!!(me&&me.mustChange))}}[v]||vHome)();
  applyTheme();renderFileStatus();window.scrollTo(0,0)}
 function msg(t,cls){return '<div class="msg '+(cls||"")+'">'+esc(t)+'</div>'}
 function download(name,text,type){var b=new Blob(["\ufeff"+text],{type:type||"text/plain;charset=utf-8"});
@@ -276,7 +276,8 @@ function migrateNames(){if(!DB||!DB.books)return;var ch=false;
  DB.books.forEach(function(b){if(b.company&&b.company.indexOf("晓寒商贸")>=0){b.company=b.company.replace("晓寒商贸","夏种商贸");ch=true}
   if(b.data&&b.data.company&&b.data.company.indexOf("晓寒商贸")>=0){b.data.company=b.data.company.replace("晓寒商贸","夏种商贸");ch=true}});
  if(ch)persist()}
-function filePayload(){return JSON.stringify({app:"夏种财务",version:"v0.4.4 分配账套修复（Han 2026-12-20 反馈）：分配名单此前只列员工角色，管理员角色员工无法被分配——现列出全部启用账号（停用账号标注且不可勾）；编辑账套时勾选/取消分配立即保存并提示（不再依赖点保存按钮）；点「编辑/分配」自动滚动到表单；保存提示列出负责员工；「员工」页每行新增「分配账套」快捷面板，勾选即保存。\n" +
+function filePayload(){return JSON.stringify({app:"夏种财务",version:"v0.4.5 取消强制改密+设置页（Han 2026-12-20 要求）：登录后不再弹出强制修改密码（管理员与员工均直接进入软件）；新增「设置」按钮/页，内含修改密码（原密码校验）、账号信息、主题与帮助入口；仍在用初始密码时设置页给出提醒。\n" +
+"v0.4.4 分配账套修复（Han 2026-12-20 反馈）：分配名单此前只列员工角色，管理员角色员工无法被分配——现列出全部启用账号（停用账号标注且不可勾）；编辑账套时勾选/取消分配立即保存并提示（不再依赖点保存按钮）；点「编辑/分配」自动滚动到表单；保存提示列出负责员工；「员工」页每行新增「分配账套」快捷面板，勾选即保存。\n" +
 "v0.4.3 HTML版聊天与文件传送（Han 2026-12-20 要求）：新增「聊天文件」页——群聊/私聊、文件上传下载；本机模式消息与文件保存在软件数据中，随数据文件/云盘备份/员工数据包同步（员工包导入合并聊天与文件）；可填写管理员服务器地址连接管理员版，实现跨电脑实时聊天传文件。\n" +
 "v0.4.2 员工数据包导出升级（Han 2026-12-20 要求）：导出员工数据包现包含账号/权限/分配+账套完整数据（全部导出或按单个员工导出，员工列表每行有导出按钮）；导入时合并账套数据（同名更新、新账套新增）并恢复分配，员工导入后登录即可看账套，不再需要另行同步账目。\n" +
 "v0.4.1 初始管理员账号变更（Han 2026-12-20 决定）：初始管理员改为 hecunzhen，初始密码 nan 开头（登录页只提示前3位 nan、其余隐藏），首次登录须改密；忘记密码重置与系统自愈同步新账号；旧数据中的 admin 账号启动时自动迁移为 hecunzhen（已改过的密码保留，未改的初始密码同步更换）。本版发布到 GitHub。\n" +
@@ -932,7 +933,7 @@ var HELP=[
 ["数据文件（缓存位置）","登录页与首页都有「数据文件」卡，登录前即可加载。点「指定数据文件位置」选一个 JSON 文件（如 D 盘），之后每次保存自动写入；关闭再打开时在登录页点「加载数据文件」授权一次即可恢复全部数据，再用文件里的账号登录；换电脑/清浏览器缓存后先点「打开已有数据文件」选文件。状态分三种：未指定（数据只存浏览器缓存，换浏览器/清缓存会丢）；已指定未授权（自动写入暂停，请先点「加载数据文件」授权恢复再录入）；已授权同步中（保存自动写入，显示最近写入时间）。需电脑版 Chrome/Edge。"],
 ["首页财务指标","首页指标面板按当前账套与月份计算：货币资金、应收账款、存货、固定资产账面价值、应付账款、应交税费、营业收入、净利润；综合税负率=销项税额/营业收入。"],
 ["联系作者","点页面底部联系作者可复制 QQ；开发者文档隐藏入口见说明。"],
-["登录与账号","初始管理员 hecunzhen / nan•••（完整初始密码请向管理员索取），首次登录必须改密；员工账号由管理员在「员工」页建立。账号不区分大小写，密码可点「显示」核对。忘记管理员密码：登录页点「忘记管理员密码？重置为初始密码」，按提示输入「重置」确认（记入日志，重置后须改密）。如打开时长时间停在「正在加载账套数据」，点页面上的重新加载，或换系统浏览器打开。"],
+["登录与账号","初始管理员 hecunzhen / nan•••（完整初始密码请向管理员索取）；修改密码在「设置」页（登录不再强制改密，但建议尽快修改初始密码）；员工账号由管理员在「员工」页建立。账号不区分大小写，密码可点「显示」核对。忘记管理员密码：登录页点「忘记管理员密码？重置为初始密码」，按提示输入「重置」确认（记入日志，重置后须改密）。如打开时长时间停在「正在加载账套数据」，点页面上的重新加载，或换系统浏览器打开。"],
 ["账套管理","「账套」页新建/编辑/停用账套，搜索分页浏览（支持 999+ 账套），点「进入」切换账套，各账套数据完全隔离。"],
 ["账套分配","管理员编辑账套时勾选负责员工；员工登录后只能看到分配给自己的账套。"],
 ["分配账套","「账套」页点「编辑/分配」勾选员工即立即保存；也可在「员工」页每行点「分配账套」按员工勾选账套。分配后员工重新登录即可看到账套。"],
@@ -955,7 +956,8 @@ function openModal(t,html){document.getElementById("modalTitle").textContent=t;
  document.getElementById("modalBody").innerHTML=html;
  document.getElementById("modal").style.display="flex"}
 function closeModal(){document.getElementById("modal").style.display="none"}
-var DEV_DOC="夏种财务 开发者文档\n版本：v0.4.4 本地多账套版（2026-12-20）\n开发进度：\n"+
+var DEV_DOC="夏种财务 开发者文档\n版本：v0.4.5 本地多账套版（2026-12-20）\n开发进度：\n"+
+"v0.4.5 取消强制改密+设置页（Han 2026-12-20 要求）：登录后不再弹出强制修改密码（管理员与员工均直接进入软件）；新增「设置」按钮/页，内含修改密码（原密码校验）、账号信息、主题与帮助入口；仍在用初始密码时设置页给出提醒。\n" +
 "v0.4.4 分配账套修复（Han 2026-12-20 反馈）：分配名单此前只列员工角色，管理员角色员工无法被分配——现列出全部启用账号（停用账号标注且不可勾）；编辑账套时勾选/取消分配立即保存并提示（不再依赖点保存按钮）；点「编辑/分配」自动滚动到表单；保存提示列出负责员工；「员工」页每行新增「分配账套」快捷面板，勾选即保存。\n" +
 "v0.4.3 HTML版聊天与文件传送（Han 2026-12-20 要求）：新增「聊天文件」页——群聊/私聊、文件上传下载；本机模式消息与文件保存在软件数据中，随数据文件/云盘备份/员工数据包同步（员工包导入合并聊天与文件）；可填写管理员服务器地址连接管理员版，实现跨电脑实时聊天传文件。\n" +
 "v0.4.2 员工数据包导出升级（Han 2026-12-20 要求）：导出员工数据包现包含账号/权限/分配+账套完整数据（全部导出或按单个员工导出，员工列表每行有导出按钮）；导入时合并账套数据（同名更新、新账套新增）并恢复分配，员工导入后登录即可看账套，不再需要另行同步账目。\n" +
@@ -999,7 +1001,7 @@ function vLogin(){document.body.classList.add("notlogin");
  '<label style="margin-top:10px">密码<span class="pwwrap"><input id="lgPass" type="password" placeholder="请输入密码" autocomplete="current-password"><button type="button" onclick="togglePw(\'lgPass\',this)">显示</button></span></label>'+
  '<button class="btn" style="width:100%;margin-top:16px;background:linear-gradient(135deg,#16a34a,#0b4d33)" onclick="doLogin()">'+
  '<span class="bi-en">Login</span><span class="bi-zh">登 录</span></button>'+
- '<p style="font-size:13px;color:#64748b">初始管理员：hecunzhen / nan•••（首次登录须改密）<br>'+
+ '<p style="font-size:13px;color:#64748b">初始管理员：hecunzhen / nan•••（登录后请在「设置」里修改密码）<br>'+
  '示例员工：zhangsan / 123456（张三）、lisi / 123456（李四）<br>'+
  '本地多账套版：数据存本机浏览器，10 人在本机轮流登录使用。</p>'+
  '<p style="text-align:center"><a href="javascript:void(0)" onclick="resetAdminPass()" style="color:#166534;font-size:13px">忘记管理员密码？重置为初始密码</a></p></div>'+
@@ -1033,7 +1035,6 @@ function doLogin(){var bad=function(t){var m=document.getElementById("loginMsg")
  if(vis.length){curBookId=vis[0].id;S=vis[0].data;
   if(!S.subjects)S.subjects=defState().subjects;curMonth=S.startYM||"2026-01"}
  save();renderHdr();
- if(me.mustChange){go("changepass");return}
  go(curBook()?"home":"bookset")}
 function logout(){logAct("退出登录","");document.body.classList.add("notlogin");me=null;curBookId=null;save();renderHdr();go("home")}
 function changePass(){go("changepass")}
@@ -1045,7 +1046,8 @@ function vChangePass(force){
  '<label style="margin-top:10px">再输一次新密码<input id="cpNew2" type="password"></label>'+
  '<button class="btn" style="width:100%;margin-top:16px" onclick="doChangePass()">'+
  '<span class="bi-en">Change Password</span><span class="bi-zh">确认修改</span></button></div>'}
-function doChangePass(){var o=document.getElementById("cpOld").value,
+function doChangePass(){var _m=document.getElementById("cpMsg");var bad2=function(t){if(_m)_m.innerHTML=msg(t,"err");else alert(t)};
+ var o=document.getElementById("cpOld").value,
  n=document.getElementById("cpNew").value,n2=document.getElementById("cpNew2").value;
  var bad=function(t){document.getElementById("cpMsg").innerHTML=msg(t,"err")};
  if(hashPass(o)!==me.pass)return bad("原密码不正确");
@@ -1195,7 +1197,8 @@ function exportEmployees(onlyUser){if(me.role!=="admin")return alert("仅管理�
  if(!users.length)return alert("未找到该员工");
  var uids=users.map(function(u){return u.id});
  var books=DB.books.filter(function(b){return !onlyUser||b.assignees.some(function(a){return uids.indexOf(a)>=0})});
- var pack={app:"夏种财务",type:"employees",version:"v0.4.4 分配账套修复（Han 2026-12-20 反馈）：分配名单此前只列员工角色，管理员角色员工无法被分配——现列出全部启用账号（停用账号标注且不可勾）；编辑账套时勾选/取消分配立即保存并提示（不再依赖点保存按钮）；点「编辑/分配」自动滚动到表单；保存提示列出负责员工；「员工」页每行新增「分配账套」快捷面板，勾选即保存。\n" +
+ var pack={app:"夏种财务",type:"employees",version:"v0.4.5 取消强制改密+设置页（Han 2026-12-20 要求）：登录后不再弹出强制修改密码（管理员与员工均直接进入软件）；新增「设置」按钮/页，内含修改密码（原密码校验）、账号信息、主题与帮助入口；仍在用初始密码时设置页给出提醒。\n" +
+"v0.4.4 分配账套修复（Han 2026-12-20 反馈）：分配名单此前只列员工角色，管理员角色员工无法被分配——现列出全部启用账号（停用账号标注且不可勾）；编辑账套时勾选/取消分配立即保存并提示（不再依赖点保存按钮）；点「编辑/分配」自动滚动到表单；保存提示列出负责员工；「员工」页每行新增「分配账套」快捷面板，勾选即保存。\n" +
 "v0.4.3 HTML版聊天与文件传送（Han 2026-12-20 要求）：新增「聊天文件」页——群聊/私聊、文件上传下载；本机模式消息与文件保存在软件数据中，随数据文件/云盘备份/员工数据包同步（员工包导入合并聊天与文件）；可填写管理员服务器地址连接管理员版，实现跨电脑实时聊天传文件。\n" +
 "v0.4.2",exportedAt:new Date().toISOString(),
   users:users.map(function(u){return{username:u.username,name:u.name,pass:u.pass,role:u.role,enabled:u.enabled,mustChange:u.mustChange,perms:u.perms}}),
@@ -1296,6 +1299,17 @@ function dlFileLocal(id){if(SRV.on){fetch(SRV.base+"/api/files/download?id="+id,
    a.download=(id);a.click()});return}
  var f=(DB.files||[]).find(function(x){return x.id===id});if(!f)return;
  var a=document.createElement("a");a.href=f.data;a.download=f.name;a.click()}
+/* ---------- 设置 ---------- */
+function vSettings(){document.getElementById("view").innerHTML=
+ '<div class="card"><h2>设置</h2><p>当前账号：<b>'+esc(me.name)+'（'+esc(me.username)+'）</b> · '+(me.role==="admin"?"管理员":"员工")+'</p>'+
+ (me.mustChange?msg("你还在使用初始密码，建议在下方修改密码。","err"):"")+'</div>'+
+ '<div class="card"><h2>修改密码</h2><div class="row">'+
+ '<label>原密码<input id="cpOld" type="password" placeholder="原密码"></label>'+
+ '<label>新密码<input id="cpNew" type="password" placeholder="至少 6 位"></label>'+
+ '<label>确认新密码<input id="cpNew2" type="password" placeholder="再输入一次"></label></div>'+
+ '<div id="cpMsg"></div><div class="row" style="margin-top:12px"><button class="btn2" onclick="doChangePass()">修改密码</button></div></div>'+
+ '<div class="card"><h2>其他设置</h2><div class="row"><button class="btn2" onclick="go(\'theme\')">主题颜色与透明度</button>'+
+ '<button class="btn2" onclick="go(\'help\')">帮助文档</button></div></div>'}
 function vUsers(){if(me.role!=="admin")return alert("仅管理员可管理员工");
  var eu=editUserId?DB.users.find(function(u){return u.id===editUserId}):null;
  var permBox=function(k,label){return '<label><input type="checkbox" id="up_'+k+'"'+

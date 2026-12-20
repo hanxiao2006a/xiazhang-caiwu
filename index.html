@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>夏种财务 v0.4.9 本地多账套版</title></head><body><style>
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>夏种财务 v0.5.0 本地多账套版</title></head><body><style>
 *{box-sizing:border-box}body{margin:0;font-family:"Microsoft YaHei",system-ui,sans-serif;background:linear-gradient(160deg,var(--bg1,#eef2ff),var(--bg2,#f8fafc));color:#1e293b}
 .appwrap{max-width:1080px;margin:0 auto;padding:14px}
 .hdr{background:linear-gradient(120deg,#1d4ed8,#7c3aed);color:#fff;border-radius:18px;padding:18px 20px;box-shadow:0 8px 24px rgba(37,99,235,.25)}
@@ -278,7 +278,8 @@ function migrateNames(){if(!DB||!DB.books)return;var ch=false;
  DB.books.forEach(function(b){if(b.company&&b.company.indexOf("晓寒商贸")>=0){b.company=b.company.replace("晓寒商贸","夏种商贸");ch=true}
   if(b.data&&b.data.company&&b.data.company.indexOf("晓寒商贸")>=0){b.data.company=b.data.company.replace("晓寒商贸","夏种商贸");ch=true}});
  if(ch)persist()}
-function filePayload(){return JSON.stringify({app:"夏种财务",version:"v0.4.9 登录页文件接收（Han 2026-12-20 要求）：登录页面新增「文件接收」卡——不用登录即可下载本机文件；填管理员服务器地址并用账号密码连接后，可直接接收服务器上的文件。\n" +
+function filePayload(){return JSON.stringify({app:"夏种财务",version:"v0.5.0 登录页接收文件+连接聊天（Han 2026-12-20 要求）：登录页文件接收卡上移至数据文件卡上方；新增连接聊天——填账号密码连接管理员服务器后，不进软件即可在登录页群聊/私聊收发消息。\n" +
+"v0.4.9 登录页文件接收（Han 2026-12-20 要求）：登录页面新增「文件接收」卡——不用登录即可下载本机文件；填管理员服务器地址并用账号密码连接后，可直接接收服务器上的文件。\n" +
 "v0.4.8 本机文件上限调整（Han 2026-12-20 要求）：HTML本机模式单个文件传送上限由 2MB 提高到 10MB（服务器模式仍为 50MB）。\n" +
 "v0.4.7 菜单入口修复（Han 2026-12-20 截图反馈）：聊天文件与设置页面已存在但侧栏菜单缺少入口按钮（菜单数组未同步）——现补齐「聊天文件」「设置」菜单项及图标，登录后侧栏可见可点。\n" +
 "v0.4.6 管理员查看员工密码（Han 2026-12-20 要求）：「员工」页每行新增查看密码（管理员专属，查看记入日志）；密码在新建/重置/自改时同步保存可逆编码，旧版哈希密码不可见需重置后查看；员工数据包同步携带。提醒：数据文件泄露等于密码泄露，请妥善保管。\n" +
@@ -963,7 +964,8 @@ function openModal(t,html){document.getElementById("modalTitle").textContent=t;
  document.getElementById("modalBody").innerHTML=html;
  document.getElementById("modal").style.display="flex"}
 function closeModal(){document.getElementById("modal").style.display="none"}
-var DEV_DOC="夏种财务 开发者文档\n版本：v0.4.9 本地多账套版（2026-12-20）\n开发进度：\n"+
+var DEV_DOC="夏种财务 开发者文档\n版本：v0.5.0 本地多账套版（2026-12-20）\n开发进度：\n"+
+"v0.5.0 登录页接收文件+连接聊天（Han 2026-12-20 要求）：登录页文件接收卡上移至数据文件卡上方；新增连接聊天——填账号密码连接管理员服务器后，不进软件即可在登录页群聊/私聊收发消息。\n" +
 "v0.4.9 登录页文件接收（Han 2026-12-20 要求）：登录页面新增「文件接收」卡——不用登录即可下载本机文件；填管理员服务器地址并用账号密码连接后，可直接接收服务器上的文件。\n" +
 "v0.4.8 本机文件上限调整（Han 2026-12-20 要求）：HTML本机模式单个文件传送上限由 2MB 提高到 10MB（服务器模式仍为 50MB）。\n" +
 "v0.4.7 菜单入口修复（Han 2026-12-20 截图反馈）：聊天文件与设置页面已存在但侧栏菜单缺少入口按钮（菜单数组未同步）——现补齐「聊天文件」「设置」菜单项及图标，登录后侧栏可见可点。\n" +
@@ -1009,7 +1011,11 @@ function loginFileCardHtml(){return '<div class="card"><h2>文件接收</h2>'+
  '<p style="font-size:12px;color:#64748b">不用登录即可接收文件：本机文件直接下载；管理员服务器上的文件，填地址并用你的账号密码连接后下载。</p>'+
  '<div class="row"><label class="grow">管理员服务器地址<input id="rcvAddr" placeholder="如 http://192.168.1.10:8765" value="'+esc(SRV.base)+'"></label>'+
  '<button class="btn2" onclick="rcvConnect()">连接服务器</button><button class="btn2" onclick="renderLoginFiles()">刷新</button></div>'+
- '<div id="rcvMsg"></div><div id="rcvList" style="margin-top:10px"></div></div>'}
+ '<div id="rcvMsg"></div><div id="rcvList" style="margin-top:10px"></div>'+
+ '<h3 style="margin-top:14px">连接聊天</h3>'+
+ '<div class="row"><label>聊天对象<select id="lgChatTo"><option value="all">全体群聊</option></select></label><button class="btn2" onclick="lgPollChat(true)">刷新消息</button></div>'+
+ '<div id="lgChatBox" style="height:220px;overflow:auto;border:1px solid var(--line);border-radius:10px;padding:10px;margin-top:10px"><p style="color:#64748b">连接管理员服务器后可在此聊天（先填上方账号密码，点「连接服务器」）</p></div>'+
+ '<div class="row" style="margin-top:10px"><input id="lgChatText" class="grow" placeholder="输入消息，回车发送" onkeydown="if(event.key===\'Enter\')lgSendChat()"><button class="btn2" onclick="lgSendChat()">发送</button></div></div>'}
 function rcvConnect(){var a=document.getElementById("rcvAddr").value.trim().replace(/\/$/,"");
  var u=document.getElementById("lgUser").value.trim(),p=document.getElementById("lgPass").value;
  if(!a)return alert("请输入管理员服务器地址");
@@ -1018,13 +1024,31 @@ function rcvConnect(){var a=document.getElementById("rcvAddr").value.trim().repl
  fetch(a+"/api/login",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({username:u,password:p})})
  .then(function(r){return r.json()}).then(function(r){if(!r.ok)return alert("连接失败："+(r.err||""));
   SRV={base:a,token:r.token,on:true};localStorage.setItem("xzc_chat_server",JSON.stringify({base:a,token:r.token}));
-  document.getElementById("rcvMsg").innerHTML=msg("已连接管理员服务器，下面是可接收的文件","ok");renderLoginFiles()})
+  document.getElementById("rcvMsg").innerHTML=msg("已连接管理员服务器，可接收文件并在下方聊天","ok");renderLoginFiles();lgPollChat(true)})
  .catch(function(){alert("无法连接该地址，请确认管理员版已启动、地址正确")})}
 function renderLoginFiles(){var el=document.getElementById("rcvList");if(!el)return;
  var draw=function(files,src){el.innerHTML=(files.length?files.map(function(f){
   return '<div class="row" style="justify-content:space-between;border-bottom:1px solid var(--line);padding:6px 0"><span>'+esc(f.name)+' <small style="color:#94a3b8">'+Math.round(f.size/1024)+' KB · 来自 '+esc(f.from)+' · '+new Date(f.ts).toLocaleString()+'</small></span><button class="btn2" onclick="rcvDownload(\''+f.id+'\',\''+src+'\')">接收下载</button></div>'}).join(""):'<p style="color:#64748b">暂无可接收文件</p>')};
  if(SRV.on&&SRV.token){srvApi("/api/files").then(function(r){if(r.ok)draw(r.files,"srv");else draw(DB.files||[],"local")}).catch(function(){draw(DB.files||[],"local")})}
  else draw((DB&&DB.files)||[],"local")}
+var lgSince=0,lgUsers=[];
+function lgPollChat(reset){var box=document.getElementById("lgChatBox");if(!box)return;
+ if(!SRV.on){box.innerHTML='<p style="color:#64748b">连接管理员服务器后可在此聊天（先填上方账号密码，点「连接服务器」）</p>';return}
+ srvApi("/api/chat?since="+(reset?0:lgSince)).then(function(r){if(!r.ok)return;
+  lgUsers=r.users||lgUsers;
+  var sel=document.getElementById("lgChatTo");var cur=sel.value;
+  sel.innerHTML='<option value="all">全体群聊</option>'+lgUsers.filter(function(u){return u.username!==document.getElementById("lgUser").value.trim()}).map(function(u){return '<option value="'+esc(u.username)+'">'+esc(u.name)+'（'+esc(u.username)+'）</option>'}).join("");
+  sel.value=cur||"all";
+  var me2=document.getElementById("lgUser").value.trim();var to=sel.value;
+  if(reset)box.innerHTML="";
+  r.msgs.filter(function(m){return to==="all"?m.to==="all":(m.to===to&&m.from===me2)||(m.from===to&&m.to===me2)}).forEach(function(m){lgSince=Math.max(lgSince,m.id);
+   var mine=m.from===me2;var nm=(lgUsers.find(function(u){return u.username===m.from})||{}).name||m.from;
+   box.innerHTML+='<div style="margin:6px 0;text-align:'+(mine?"right":"left")+'"><span style="display:inline-block;padding:6px 10px;border-radius:10px;background:'+(mine?"var(--accent)":"var(--card)")+';color:'+(mine?"#fff":"var(--ink)")+'"><b>'+esc(mine?"我":nm)+'</b> '+esc(m.text)+'</span><div style="font-size:11px;color:#94a3b8">'+new Date(m.ts).toLocaleTimeString()+'</div></div>'});
+  box.scrollTop=box.scrollHeight}).catch(function(){})}
+function lgSendChat(){if(!SRV.on)return alert("请先连接管理员服务器");
+ var t=document.getElementById("lgChatText");var v=t.value.trim();if(!v)return;
+ srvApi("/api/chat",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({to:document.getElementById("lgChatTo").value,text:v})})
+ .then(function(r){if(r.ok){t.value="";lgPollChat(false)}else alert(r.err||"发送失败")}).catch(function(){alert("发送失败：连接中断")})}
 function rcvDownload(id,src){if(src==="srv"){fetch(SRV.base+"/api/files/download?id="+id,{headers:{"X-Token":SRV.token}})
   .then(function(r){return r.blob()}).then(function(b){var a=document.createElement("a");a.href=URL.createObjectURL(b);
    srvApi("/api/files").then(function(r){var f=(r.files||[]).find(function(x){return x.id===id});a.download=f?f.name:id;a.click()})});return}
@@ -1042,7 +1066,7 @@ function vLogin(){document.body.classList.add("notlogin");
  '示例员工：zhangsan / 123456（张三）、lisi / 123456（李四）<br>'+
  '本地多账套版：数据存本机浏览器，10 人在本机轮流登录使用。</p>'+
  '<p style="text-align:center"><a href="javascript:void(0)" onclick="resetAdminPass()" style="color:#166534;font-size:13px">忘记管理员密码？重置为初始密码</a></p></div>'+
- '<div class="loginwrap" style="margin:14px auto">'+fileCardHtml()+loginFileCardHtml()+'</div>';
+ '<div class="loginwrap" style="margin:14px auto">'+loginFileCardHtml()+fileCardHtml()+'</div>';
  renderLoginFiles();
  ["lgUser","lgPass"].forEach(function(id){var el=document.getElementById(id);
   el.addEventListener("keydown",function(e){if(e.key==="Enter")doLogin()})});
@@ -1235,7 +1259,8 @@ function exportEmployees(onlyUser){if(me.role!=="admin")return alert("仅管理�
  if(!users.length)return alert("未找到该员工");
  var uids=users.map(function(u){return u.id});
  var books=DB.books.filter(function(b){return !onlyUser||b.assignees.some(function(a){return uids.indexOf(a)>=0})});
- var pack={app:"夏种财务",type:"employees",version:"v0.4.9 登录页文件接收（Han 2026-12-20 要求）：登录页面新增「文件接收」卡——不用登录即可下载本机文件；填管理员服务器地址并用账号密码连接后，可直接接收服务器上的文件。\n" +
+ var pack={app:"夏种财务",type:"employees",version:"v0.5.0 登录页接收文件+连接聊天（Han 2026-12-20 要求）：登录页文件接收卡上移至数据文件卡上方；新增连接聊天——填账号密码连接管理员服务器后，不进软件即可在登录页群聊/私聊收发消息。\n" +
+"v0.4.9 登录页文件接收（Han 2026-12-20 要求）：登录页面新增「文件接收」卡——不用登录即可下载本机文件；填管理员服务器地址并用账号密码连接后，可直接接收服务器上的文件。\n" +
 "v0.4.8 本机文件上限调整（Han 2026-12-20 要求）：HTML本机模式单个文件传送上限由 2MB 提高到 10MB（服务器模式仍为 50MB）。\n" +
 "v0.4.7 菜单入口修复（Han 2026-12-20 截图反馈）：聊天文件与设置页面已存在但侧栏菜单缺少入口按钮（菜单数组未同步）——现补齐「聊天文件」「设置」菜单项及图标，登录后侧栏可见可点。\n" +
 "v0.4.6 管理员查看员工密码（Han 2026-12-20 要求）：「员工」页每行新增查看密码（管理员专属，查看记入日志）；密码在新建/重置/自改时同步保存可逆编码，旧版哈希密码不可见需重置后查看；员工数据包同步携带。提醒：数据文件泄露等于密码泄露，请妥善保管。\n" +

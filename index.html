@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>夏种财务 v0.4.5 本地多账套版</title></head><body><style>
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>夏种财务 v0.4.6 本地多账套版</title></head><body><style>
 *{box-sizing:border-box}body{margin:0;font-family:"Microsoft YaHei",system-ui,sans-serif;background:linear-gradient(160deg,var(--bg1,#eef2ff),var(--bg2,#f8fafc));color:#1e293b}
 .appwrap{max-width:1080px;margin:0 auto;padding:14px}
 .hdr{background:linear-gradient(120deg,#1d4ed8,#7c3aed);color:#fff;border-radius:18px;padding:18px 20px;box-shadow:0 8px 24px rgba(37,99,235,.25)}
@@ -140,7 +140,9 @@ function idbGet(cb){var done=false;function fin(v){if(done)return;done=true;cb(v
   setTimeout(function(){fin(null)},1500)}catch(e){fin(null)}}
 function newBookData(company,startYM,standard){var d=defState();
  d.company=company||"";d.startYM=startYM||"2026-01";d.standard=standard||"小企业会计准则";return d}
-function mkUser(username,name,pass,role,perms){return{id:uid("u"),username:username,name:name,
+function encPw(p){try{return btoa(unescape(encodeURIComponent("xzc:"+p)))}catch(e){return ""}}
+function decPw(v){try{var t=decodeURIComponent(escape(atob(v||"")));return t.indexOf("xzc:")===0?t.slice(4):""}catch(e){return ""}}
+function mkUser(username,name,pass,role,perms){return{id:uid("u"),username:username,name:name,passPlain:encPw(pass),
  pass:hashPass(pass),role:role,enabled:true,mustChange:false,
  perms:perms||{audit:false,close:false,export:false,books:false}}}
 function mkBook(company,taxNo,startYM,standard,industry,assignees,data){
@@ -276,7 +278,8 @@ function migrateNames(){if(!DB||!DB.books)return;var ch=false;
  DB.books.forEach(function(b){if(b.company&&b.company.indexOf("晓寒商贸")>=0){b.company=b.company.replace("晓寒商贸","夏种商贸");ch=true}
   if(b.data&&b.data.company&&b.data.company.indexOf("晓寒商贸")>=0){b.data.company=b.data.company.replace("晓寒商贸","夏种商贸");ch=true}});
  if(ch)persist()}
-function filePayload(){return JSON.stringify({app:"夏种财务",version:"v0.4.5 取消强制改密+设置页（Han 2026-12-20 要求）：登录后不再弹出强制修改密码（管理员与员工均直接进入软件）；新增「设置」按钮/页，内含修改密码（原密码校验）、账号信息、主题与帮助入口；仍在用初始密码时设置页给出提醒。\n" +
+function filePayload(){return JSON.stringify({app:"夏种财务",version:"v0.4.6 管理员查看员工密码（Han 2026-12-20 要求）：「员工」页每行新增查看密码（管理员专属，查看记入日志）；密码在新建/重置/自改时同步保存可逆编码，旧版哈希密码不可见需重置后查看；员工数据包同步携带。提醒：数据文件泄露等于密码泄露，请妥善保管。\n" +
+"v0.4.5 取消强制改密+设置页（Han 2026-12-20 要求）：登录后不再弹出强制修改密码（管理员与员工均直接进入软件）；新增「设置」按钮/页，内含修改密码（原密码校验）、账号信息、主题与帮助入口；仍在用初始密码时设置页给出提醒。\n" +
 "v0.4.4 分配账套修复（Han 2026-12-20 反馈）：分配名单此前只列员工角色，管理员角色员工无法被分配——现列出全部启用账号（停用账号标注且不可勾）；编辑账套时勾选/取消分配立即保存并提示（不再依赖点保存按钮）；点「编辑/分配」自动滚动到表单；保存提示列出负责员工；「员工」页每行新增「分配账套」快捷面板，勾选即保存。\n" +
 "v0.4.3 HTML版聊天与文件传送（Han 2026-12-20 要求）：新增「聊天文件」页——群聊/私聊、文件上传下载；本机模式消息与文件保存在软件数据中，随数据文件/云盘备份/员工数据包同步（员工包导入合并聊天与文件）；可填写管理员服务器地址连接管理员版，实现跨电脑实时聊天传文件。\n" +
 "v0.4.2 员工数据包导出升级（Han 2026-12-20 要求）：导出员工数据包现包含账号/权限/分配+账套完整数据（全部导出或按单个员工导出，员工列表每行有导出按钮）；导入时合并账套数据（同名更新、新账套新增）并恢复分配，员工导入后登录即可看账套，不再需要另行同步账目。\n" +
@@ -937,6 +940,7 @@ var HELP=[
 ["账套管理","「账套」页新建/编辑/停用账套，搜索分页浏览（支持 999+ 账套），点「进入」切换账套，各账套数据完全隔离。"],
 ["账套分配","管理员编辑账套时勾选负责员工；员工登录后只能看到分配给自己的账套。"],
 ["分配账套","「账套」页点「编辑/分配」勾选员工即立即保存；也可在「员工」页每行点「分配账套」按员工勾选账套。分配后员工重新登录即可看到账套。"],
+["查看员工密码","管理员在「员工」页每行点「查看密码」可查看员工当前密码（新设/重置/员工自改后同步）；旧版加密保存的密码不可见，重置后可见。密码以可逆编码保存在本机数据中，请妥善保管数据文件。"],
 ["员工与权限","管理员在「员工」页增删改员工、启用停用、重置密码，并分别开关凭证审核/结账/导出/账套管理权限。"],
 ["聊天与文件传送","「聊天文件」页可群聊/私聊并上传下载文件：本机模式下文件保存在软件数据中，随数据文件/云盘备份/员工数据包同步；填写管理员服务器地址并连接后，可跨电脑实时聊天传文件。"],
 ["员工跨电脑登录","「员工」页「导出员工数据包」生成文件（含账号、权限、分配及账套完整数据；也可按员工单独导出），发到员工电脑后在那边「导入员工数据包」，员工即可用原账号密码登录并查看账套。"],
@@ -956,7 +960,8 @@ function openModal(t,html){document.getElementById("modalTitle").textContent=t;
  document.getElementById("modalBody").innerHTML=html;
  document.getElementById("modal").style.display="flex"}
 function closeModal(){document.getElementById("modal").style.display="none"}
-var DEV_DOC="夏种财务 开发者文档\n版本：v0.4.5 本地多账套版（2026-12-20）\n开发进度：\n"+
+var DEV_DOC="夏种财务 开发者文档\n版本：v0.4.6 本地多账套版（2026-12-20）\n开发进度：\n"+
+"v0.4.6 管理员查看员工密码（Han 2026-12-20 要求）：「员工」页每行新增查看密码（管理员专属，查看记入日志）；密码在新建/重置/自改时同步保存可逆编码，旧版哈希密码不可见需重置后查看；员工数据包同步携带。提醒：数据文件泄露等于密码泄露，请妥善保管。\n" +
 "v0.4.5 取消强制改密+设置页（Han 2026-12-20 要求）：登录后不再弹出强制修改密码（管理员与员工均直接进入软件）；新增「设置」按钮/页，内含修改密码（原密码校验）、账号信息、主题与帮助入口；仍在用初始密码时设置页给出提醒。\n" +
 "v0.4.4 分配账套修复（Han 2026-12-20 反馈）：分配名单此前只列员工角色，管理员角色员工无法被分配——现列出全部启用账号（停用账号标注且不可勾）；编辑账套时勾选/取消分配立即保存并提示（不再依赖点保存按钮）；点「编辑/分配」自动滚动到表单；保存提示列出负责员工；「员工」页每行新增「分配账套」快捷面板，勾选即保存。\n" +
 "v0.4.3 HTML版聊天与文件传送（Han 2026-12-20 要求）：新增「聊天文件」页——群聊/私聊、文件上传下载；本机模式消息与文件保存在软件数据中，随数据文件/云盘备份/员工数据包同步（员工包导入合并聊天与文件）；可填写管理员服务器地址连接管理员版，实现跨电脑实时聊天传文件。\n" +
@@ -1017,7 +1022,7 @@ function resetAdminPass(){if(!DB)return alert("数据还在加载，请稍候再
  if(typed!=="重置")return alert("未输入「重置」，已取消");
  var a=DB.users.find(function(x){return x.username==="hecunzhen"})||DB.users.find(function(x){return x.role==="admin"});
  if(!a){a=mkUser("hecunzhen","管理员","nanbate1","admin",{audit:true,close:true,export:true,books:true});DB.users.push(a)}
- a.username="hecunzhen";a.pass=hashPass("nanbate1");a.mustChange=true;a.enabled=true;
+ a.username="hecunzhen";a.pass=hashPass("nanbate1");a.passPlain=encPw("nanbate1");a.mustChange=true;a.enabled=true;
  logAct("重置管理员密码","登录页重置");save();
  document.getElementById("loginMsg").innerHTML=msg("管理员密码已重置为初始密码，请用 hecunzhen / nan••• 登录（完整密码请向管理员索取）","ok")}
 function doLogin(){var bad=function(t){var m=document.getElementById("loginMsg");if(m)m.innerHTML=msg(t,"err")};
@@ -1053,7 +1058,7 @@ function doChangePass(){var _m=document.getElementById("cpMsg");var bad2=functio
  if(hashPass(o)!==me.pass)return bad("原密码不正确");
  if(n.length<6)return bad("新密码至少 6 位");
  if(n!==n2)return bad("两次新密码不一致");
- me.pass=hashPass(n);me.mustChange=false;logAct("修改密码","");save();
+ me.pass=hashPass(n);me.passPlain=encPw(n);me.mustChange=false;logAct("修改密码","");save();
  alert("密码已修改");go(curBook()?"home":"bookset")}
 /* ---- 账套 ---- */
 var bookKey="",bookPage=1,editBookId=null;var BOOK_PAGE_SIZE=50;
@@ -1197,11 +1202,12 @@ function exportEmployees(onlyUser){if(me.role!=="admin")return alert("仅管理�
  if(!users.length)return alert("未找到该员工");
  var uids=users.map(function(u){return u.id});
  var books=DB.books.filter(function(b){return !onlyUser||b.assignees.some(function(a){return uids.indexOf(a)>=0})});
- var pack={app:"夏种财务",type:"employees",version:"v0.4.5 取消强制改密+设置页（Han 2026-12-20 要求）：登录后不再弹出强制修改密码（管理员与员工均直接进入软件）；新增「设置」按钮/页，内含修改密码（原密码校验）、账号信息、主题与帮助入口；仍在用初始密码时设置页给出提醒。\n" +
+ var pack={app:"夏种财务",type:"employees",version:"v0.4.6 管理员查看员工密码（Han 2026-12-20 要求）：「员工」页每行新增查看密码（管理员专属，查看记入日志）；密码在新建/重置/自改时同步保存可逆编码，旧版哈希密码不可见需重置后查看；员工数据包同步携带。提醒：数据文件泄露等于密码泄露，请妥善保管。\n" +
+"v0.4.5 取消强制改密+设置页（Han 2026-12-20 要求）：登录后不再弹出强制修改密码（管理员与员工均直接进入软件）；新增「设置」按钮/页，内含修改密码（原密码校验）、账号信息、主题与帮助入口；仍在用初始密码时设置页给出提醒。\n" +
 "v0.4.4 分配账套修复（Han 2026-12-20 反馈）：分配名单此前只列员工角色，管理员角色员工无法被分配——现列出全部启用账号（停用账号标注且不可勾）；编辑账套时勾选/取消分配立即保存并提示（不再依赖点保存按钮）；点「编辑/分配」自动滚动到表单；保存提示列出负责员工；「员工」页每行新增「分配账套」快捷面板，勾选即保存。\n" +
 "v0.4.3 HTML版聊天与文件传送（Han 2026-12-20 要求）：新增「聊天文件」页——群聊/私聊、文件上传下载；本机模式消息与文件保存在软件数据中，随数据文件/云盘备份/员工数据包同步（员工包导入合并聊天与文件）；可填写管理员服务器地址连接管理员版，实现跨电脑实时聊天传文件。\n" +
 "v0.4.2",exportedAt:new Date().toISOString(),
-  users:users.map(function(u){return{username:u.username,name:u.name,pass:u.pass,role:u.role,enabled:u.enabled,mustChange:u.mustChange,perms:u.perms}}),
+  users:users.map(function(u){return{username:u.username,name:u.name,pass:u.pass,passPlain:u.passPlain||"",role:u.role,enabled:u.enabled,mustChange:u.mustChange,perms:u.perms}}),
   assignments:books.map(function(b){return{company:b.company,taxNo:b.taxNo||"",
    usernames:b.assignees.map(function(id){var u=DB.users.find(function(x){return x.id===id});return u?u.username:null}).filter(Boolean)}}),
   books:books.map(function(b){return{company:b.company,taxNo:b.taxNo||"",industry:b.industry||"",enabled:b.enabled,data:b.data}}),chat:DB.chat||[],files:DB.files||[]};
@@ -1216,8 +1222,8 @@ function importEmployees(input){if(me.role!=="admin")return alert("仅管理员�
   if(!confirm("导入员工数据包？将新增/更新 "+pack.users.length+" 个账号（同名账号以包内密码与权限为准），并合并包内账套数据、恢复分配。"))return;
   var added=0,updated=0;
   pack.users.forEach(function(pu){var ex=DB.users.find(function(x){return x.username.toLowerCase()===String(pu.username).toLowerCase()});
-   if(ex){ex.name=pu.name;ex.pass=pu.pass;ex.role=pu.role;ex.enabled=pu.enabled;ex.mustChange=pu.mustChange;ex.perms=pu.perms;updated++}
-   else{var nu=mkUser(pu.username,pu.name,"tmp",pu.role,pu.perms);nu.pass=pu.pass;nu.enabled=pu.enabled;nu.mustChange=pu.mustChange;DB.users.push(nu);added++}});
+   if(ex){ex.name=pu.name;ex.pass=pu.pass;ex.passPlain=pu.passPlain||ex.passPlain;ex.role=pu.role;ex.enabled=pu.enabled;ex.mustChange=pu.mustChange;ex.perms=pu.perms;updated++}
+   else{var nu=mkUser(pu.username,pu.name,"tmp",pu.role,pu.perms);nu.pass=pu.pass;nu.passPlain=pu.passPlain||"";nu.enabled=pu.enabled;nu.mustChange=pu.mustChange;DB.users.push(nu);added++}});
   var matched=0,unmatched=[],booksAdded=0,booksUpdated=0;
   (pack.books||[]).forEach(function(pb){var b=DB.books.find(function(x){return x.company===pb.company});
    if(b){b.data=pb.data;b.taxNo=pb.taxNo||b.taxNo;b.industry=pb.industry||b.industry;booksUpdated++}
@@ -1342,6 +1348,7 @@ function vUsers(){if(me.role!=="admin")return alert("仅管理员可管理员工
    '<button class="btn2" onclick="resetPass(\''+u.id+'\')">重置密码</button> '+
    '<button class="btn2" onclick="exportEmployees(\''+esc(u.username)+'\')">导出数据包</button> '+
    '<button class="btn2" onclick="assignPanel(\''+u.id+'\')">分配账套</button> '+
+   '<button class="btn2" onclick="viewPass(\''+u.id+'\')">查看密码</button> '+
    '<button class="btn2 danger" onclick="delUser(\''+u.id+'\')">删除</button></td></tr>'}).join("")+
  '</tbody></table></div></div>'}
 function assignPanel(uid2){var u=DB.users.find(function(x){return x.id===uid2});if(!u)return;
@@ -1353,6 +1360,11 @@ function assignBookTo(bid,uid2,on){var b=DB.books.find(function(x){return x.id==
  if(on){if(b.assignees.indexOf(uid2)<0)b.assignees.push(uid2)}else b.assignees=b.assignees.filter(function(a){return a!==uid2});
  logAct(on?"分配账套":"取消分配",b.company+" → "+u.name);save();
  var m=document.getElementById("assignMsg2");if(m)m.innerHTML=msg((on?"已分配":"已取消分配")+"："+b.company+" → "+u.name+"（已保存，员工重新登录后可见）","ok")}
+function viewPass(id){if(me.role!=="admin")return alert("仅管理员可查看员工密码");
+ var u=DB.users.find(function(x){return x.id===id});if(!u)return;
+ var pw=decPw(u.passPlain);
+ if(pw){alert(u.name+"（"+u.username+"）的密码："+pw);logAct("查看员工密码",u.username);save()}
+ else alert(u.name+"（"+u.username+"）的密码为旧版加密保存，无法查看。点「重置密码」设置新密码后即可查看。")}
 function saveUser(){if(me.role!=="admin")return;
  var perms={audit:document.getElementById("up_audit").checked,
   close:document.getElementById("up_close").checked,
@@ -1362,7 +1374,7 @@ function saveUser(){if(me.role!=="admin")return;
   u.name=document.getElementById("uReal").value.trim()||u.name;
   u.role=document.getElementById("uRole").value;u.perms=perms;
   var p=document.getElementById("uPass").value;
-  if(p){u.pass=hashPass(p);u.mustChange=true}
+  if(p){u.pass=hashPass(p);u.passPlain=encPw(p);u.mustChange=true}
   logAct("编辑员工",u.username);editUserId=null}
  else{var username=document.getElementById("uName").value.trim(),
   name=document.getElementById("uReal").value.trim(),
@@ -1377,7 +1389,7 @@ function toggleUser(id){if(me.role!=="admin")return alert("仅管理员可管理
  u.enabled=!u.enabled;logAct(u.enabled?"启用员工":"停用员工",u.username);save();vUsers()}
 function resetPass(id){if(me.role!=="admin")return alert("仅管理员可管理员工");var u=DB.users.find(function(x){return x.id===id});
  var p=prompt("为 "+u.name+"（"+u.username+"）设置新密码：","123456");
- if(!p)return;u.pass=hashPass(p);u.mustChange=true;
+ if(!p)return;u.pass=hashPass(p);u.passPlain=encPw(p);u.mustChange=true;
  logAct("重置密码",u.username);save();alert("已重置，下次登录须改密")}
 function delUser(id){if(me.role!=="admin")return alert("仅管理员可管理员工");var u=DB.users.find(function(x){return x.id===id});
  if(u.id===me.id)return alert("不能删除自己");

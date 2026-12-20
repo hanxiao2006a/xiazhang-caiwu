@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>夏种财务 v0.5.4 服务器版（管理员版/员工版）</title></head><body><style>
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>夏种财务 v0.5.6 服务器版（管理员版/员工版）</title></head><body><style>
 *{box-sizing:border-box}body{margin:0;font-family:"Microsoft YaHei",system-ui,sans-serif;background:linear-gradient(160deg,var(--bg1,#eef2ff),var(--bg2,#f8fafc));color:#1e293b}
 .appwrap{max-width:1080px;margin:0 auto;padding:14px}
 .hdr{background:linear-gradient(120deg,#1d4ed8,#7c3aed);color:#fff;border-radius:18px;padding:18px 20px;box-shadow:0 8px 24px rgba(37,99,235,.25)}
@@ -311,8 +311,8 @@ function migrateNames(){if(!DB||!DB.books)return;var ch=false;
  DB.books.forEach(function(b){if(b.company&&b.company.indexOf("晓寒商贸")>=0){b.company=b.company.replace("晓寒商贸","夏种商贸");ch=true}
   if(b.data&&b.data.company&&b.data.company.indexOf("晓寒商贸")>=0){b.data.company=b.data.company.replace("晓寒商贸","夏种商贸");ch=true}});
  if(ch)persist()}
-function filePayload(){return JSON.stringify({app:"夏种财务",version:"v0.5.4 员工版连接修复（Han 2026-12-20 真机截图：员工版卡在加载页）：连接管理员服务器加4秒超时，连接失败不再无限加载，改为明确提示页（检查管理员版是否启动/地址/防火墙）+重新连接按钮；员工版启动时自动检测服务器并给出中文指引。\n" +
-"v0.5.3 EXE版同步HTML v0.5.0：登录页文件接收与连接聊天、查看员工密码、取消强制改密、菜单入口修复。\n" +
+function filePayload(){return JSON.stringify({app:"夏种财务",version:"v0.5.6 EXE版同步HTML v0.5.1：账套删除按钮（管理员双重确认）。\n" +
+"v0.5.1 删除账套（Han 2026-12-20 反馈：账套不能删除）：账套列表新增「删除」按钮（仅管理员），双重确认（弹窗+输入公司全称）后删除账套及其全部数据，记入操作日志；删除前建议先备份。\n" +
 "v0.5.0 登录页接收文件+连接聊天（Han 2026-12-20 要求）：登录页文件接收卡上移至数据文件卡上方；新增连接聊天——填账号密码连接管理员服务器后，不进软件即可在登录页群聊/私聊收发消息。\n" +
 "v0.4.9 登录页文件接收（Han 2026-12-20 要求）：登录页面新增「文件接收」卡——不用登录即可下载本机文件；填管理员服务器地址并用账号密码连接后，可直接接收服务器上的文件。\n" +
 "v0.4.8 本机文件上限调整（Han 2026-12-20 要求）：HTML本机模式单个文件传送上限由 2MB 提高到 10MB（服务器模式仍为 50MB）。\n" +
@@ -999,9 +999,9 @@ function openModal(t,html){document.getElementById("modalTitle").textContent=t;
  document.getElementById("modalBody").innerHTML=html;
  document.getElementById("modal").style.display="flex"}
 function closeModal(){document.getElementById("modal").style.display="none"}
-var DEV_DOC="夏种财务 开发者文档\n版本：v0.5.4 服务器版（2026-12-20）\n开发进度：\n"+
-"v0.5.4 员工版连接修复（Han 2026-12-20 真机截图：员工版卡在加载页）：连接管理员服务器加4秒超时，连接失败不再无限加载，改为明确提示页（检查管理员版是否启动/地址/防火墙）+重新连接按钮；员工版启动时自动检测服务器并给出中文指引。\n" +
-"v0.5.3 EXE版同步HTML v0.5.0：登录页文件接收与连接聊天、查看员工密码、取消强制改密、菜单入口修复。\n" +
+var DEV_DOC="夏种财务 开发者文档\n版本：v0.5.6 服务器版（2026-12-20）\n开发进度：\n"+
+"v0.5.6 EXE版同步HTML v0.5.1：账套删除按钮（管理员双重确认）。\n" +
+"v0.5.1 删除账套（Han 2026-12-20 反馈：账套不能删除）：账套列表新增「删除」按钮（仅管理员），双重确认（弹窗+输入公司全称）后删除账套及其全部数据，记入操作日志；删除前建议先备份。\n" +
 "v0.5.0 登录页接收文件+连接聊天（Han 2026-12-20 要求）：登录页文件接收卡上移至数据文件卡上方；新增连接聊天——填账号密码连接管理员服务器后，不进软件即可在登录页群聊/私聊收发消息。\n" +
 "v0.4.9 登录页文件接收（Han 2026-12-20 要求）：登录页面新增「文件接收」卡——不用登录即可下载本机文件；填管理员服务器地址并用账号密码连接后，可直接接收服务器上的文件。\n" +
 "v0.4.8 本机文件上限调整（Han 2026-12-20 要求）：HTML本机模式单个文件传送上限由 2MB 提高到 10MB（服务器模式仍为 50MB）。\n" +
@@ -1214,9 +1214,19 @@ function renderBookRows(){
   '<button class="btn2" onclick="switchBook(\''+b.id+'\')">进入</button> '+
   (can("books")? '<button class="btn2" onclick="editBook(\''+b.id+'\')">编辑/分配</button> '+
   '<button class="btn2" onclick="toggleBook(\''+b.id+'\')">'+(b.enabled?"停用":"启用")+'</button> '+
-  '<button class="btn2" onclick="exportBook(\''+b.id+'\')">备份</button>':"")+
+  '<button class="btn2" onclick="exportBook(\''+b.id+'\')">备份</button> '+
+  (me.role==="admin"?'<button class="btn2 danger" onclick="deleteBook(\''+b.id+'\')">删除</button>':""):"")+
   "</td></tr>"}).join("")+
  '</tbody></table></div>'}
+function deleteBook(id){if(!me||me.role!=="admin")return alert("只有管理员可以删除账套");
+ var b=DB.books.find(function(x){return x.id===id});if(!b)return;
+ if(!confirm("确定删除账套「"+b.company+"」吗？该账套的全部凭证、账簿、报表数据将被删除，此操作不可恢复！\n建议先点「备份」导出一份。"))return;
+ var typed=prompt("为防误删，请输入公司全称「"+b.company+"」确认删除：","");
+ if(typed!==b.company)return alert("输入不一致，已取消删除");
+ DB.books=DB.books.filter(function(x){return x.id!==id});
+ if(curBookId===id){curBookId=null;S=defState()}
+ logAct("删除账套",b.company);save();renderBookRows();renderHdr();
+ alert("账套「"+b.company+"」已删除（操作已记入日志）")}
 function assignNow(c){if(!editBookId)return;var b=DB.books.find(function(x){return x.id===editBookId});if(!b)return;
  var u=DB.users.find(function(x){return x.id===c.value});if(!u)return;
  if(c.checked){if(b.assignees.indexOf(c.value)<0)b.assignees.push(c.value)}else b.assignees=b.assignees.filter(function(a){return a!==c.value});
@@ -1299,8 +1309,8 @@ function exportEmployees(onlyUser){if(me.role!=="admin")return alert("仅管理�
  if(!users.length)return alert("未找到该员工");
  var uids=users.map(function(u){return u.id});
  var books=DB.books.filter(function(b){return !onlyUser||b.assignees.some(function(a){return uids.indexOf(a)>=0})});
- var pack={app:"夏种财务",type:"employees",version:"v0.5.4 员工版连接修复（Han 2026-12-20 真机截图：员工版卡在加载页）：连接管理员服务器加4秒超时，连接失败不再无限加载，改为明确提示页（检查管理员版是否启动/地址/防火墙）+重新连接按钮；员工版启动时自动检测服务器并给出中文指引。\n" +
-"v0.5.3 EXE版同步HTML v0.5.0：登录页文件接收与连接聊天、查看员工密码、取消强制改密、菜单入口修复。\n" +
+ var pack={app:"夏种财务",type:"employees",version:"v0.5.6 EXE版同步HTML v0.5.1：账套删除按钮（管理员双重确认）。\n" +
+"v0.5.1 删除账套（Han 2026-12-20 反馈：账套不能删除）：账套列表新增「删除」按钮（仅管理员），双重确认（弹窗+输入公司全称）后删除账套及其全部数据，记入操作日志；删除前建议先备份。\n" +
 "v0.5.0 登录页接收文件+连接聊天（Han 2026-12-20 要求）：登录页文件接收卡上移至数据文件卡上方；新增连接聊天——填账号密码连接管理员服务器后，不进软件即可在登录页群聊/私聊收发消息。\n" +
 "v0.4.9 登录页文件接收（Han 2026-12-20 要求）：登录页面新增「文件接收」卡——不用登录即可下载本机文件；填管理员服务器地址并用账号密码连接后，可直接接收服务器上的文件。\n" +
 "v0.4.8 本机文件上限调整（Han 2026-12-20 要求）：HTML本机模式单个文件传送上限由 2MB 提高到 10MB（服务器模式仍为 50MB）。\n" +

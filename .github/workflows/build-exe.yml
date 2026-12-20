@@ -18,7 +18,7 @@ jobs:
           $issAdmin = @"
           [Setup]
           AppName=夏种财务管理员版
-          AppVersion=0.5.5
+          AppVersion=0.5.6
           PrivilegesRequired=lowest
           DefaultDirName={localappdata}\Programs\XiazhangCaiwuAdmin
           OutputBaseFilename=XiazhangCaiwu-Admin-Setup
@@ -33,7 +33,7 @@ jobs:
           $issEmp = @"
           [Setup]
           AppName=夏种财务员工版
-          AppVersion=0.5.5
+          AppVersion=0.5.6
           PrivilegesRequired=lowest
           DefaultDirName={localappdata}\Programs\XiazhangCaiwuEmployee
           OutputBaseFilename=XiazhangCaiwu-Employee-Setup
@@ -58,8 +58,8 @@ jobs:
       - name: Publish release
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v0.5.5
-          name: 夏种财务 v0.5.5 EXE版
+          tag_name: v0.5.6
+          name: 夏种财务 v0.5.6 EXE版
           files: |
             Output/XiazhangCaiwu-Admin-Setup.exe
             Output/XiazhangCaiwu-Employee-Setup.exe

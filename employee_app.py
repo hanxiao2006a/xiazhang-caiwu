@@ -3,6 +3,10 @@ import os, sys, json, threading, webbrowser, time, urllib.request, urllib.error
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 BASE=os.path.dirname(os.path.abspath(sys.executable if getattr(sys,'frozen',False) else __file__))
 CFG=os.path.join(BASE,'employee-config.json')
+try:
+    _t=os.path.join(BASE,'.wtest'); open(_t,'w').write('1'); os.remove(_t)
+except Exception:
+    _ad=os.path.join(os.environ.get('APPDATA') or os.path.expanduser('~'),'XiazhangCaiwu'); os.makedirs(_ad,exist_ok=True); CFG=os.path.join(_ad,'employee-config.json')
 _uip=os.path.join(getattr(sys,'_MEIPASS',BASE),'ui.html')
 UI=open(_uip,'rb').read() if os.path.exists(_uip) else b''
 def load_cfg():

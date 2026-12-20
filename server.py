@@ -4,7 +4,16 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import urlparse, parse_qs, unquote, quote
 
 BASE = os.path.dirname(os.path.abspath(sys.executable if getattr(sys,'frozen',False) else __file__))
+def _writable(d):
+    try:
+        os.makedirs(d, exist_ok=True)
+        t=os.path.join(d,'.wtest'); open(t,'w').write('1'); os.remove(t); return True
+    except Exception:
+        return False
 DATA_DIR = os.path.join(BASE, 'xiazhang-data')
+if not _writable(DATA_DIR):
+    _alt = os.path.join(os.environ.get('APPDATA') or os.path.expanduser('~'), 'XiazhangCaiwu', 'xiazhang-data')
+    if _writable(_alt): DATA_DIR = _alt
 os.makedirs(os.path.join(DATA_DIR,'files'), exist_ok=True)
 DB_FILE = os.path.join(DATA_DIR,'data.json')
 UI_FILE = os.path.join(getattr(sys,'_MEIPASS',BASE),'ui.html')

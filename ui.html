@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>夏种财务 v0.5.6 服务器版（管理员版/员工版）</title></head><body><style>
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>夏种财务 v0.5.7 服务器版（管理员版/员工版）</title></head><body><style>
 *{box-sizing:border-box}body{margin:0;font-family:"Microsoft YaHei",system-ui,sans-serif;background:linear-gradient(160deg,var(--bg1,#eef2ff),var(--bg2,#f8fafc));color:#1e293b}
 .appwrap{max-width:1080px;margin:0 auto;padding:14px}
 .hdr{background:linear-gradient(120deg,#1d4ed8,#7c3aed);color:#fff;border-radius:18px;padding:18px 20px;box-shadow:0 8px 24px rgba(37,99,235,.25)}
@@ -311,7 +311,8 @@ function migrateNames(){if(!DB||!DB.books)return;var ch=false;
  DB.books.forEach(function(b){if(b.company&&b.company.indexOf("晓寒商贸")>=0){b.company=b.company.replace("晓寒商贸","夏种商贸");ch=true}
   if(b.data&&b.data.company&&b.data.company.indexOf("晓寒商贸")>=0){b.data.company=b.data.company.replace("晓寒商贸","夏种商贸");ch=true}});
  if(ch)persist()}
-function filePayload(){return JSON.stringify({app:"夏种财务",version:"v0.5.6 EXE版同步HTML v0.5.1：账套删除按钮（管理员双重确认）。\n" +
+function filePayload(){return JSON.stringify({app:"夏种财务",version:"v0.5.7 EXE版同步HTML v0.5.2：删除账套修复（删除正在编辑的账套后保存不再报错无反应，删除当前账套自动切换下一个，确认输入忽略首尾空格）。\n" +
+"v0.5.6 EXE版同步HTML v0.5.1：账套删除按钮（管理员双重确认）。\n" +
 "v0.5.1 删除账套（Han 2026-12-20 反馈：账套不能删除）：账套列表新增「删除」按钮（仅管理员），双重确认（弹窗+输入公司全称）后删除账套及其全部数据，记入操作日志；删除前建议先备份。\n" +
 "v0.5.0 登录页接收文件+连接聊天（Han 2026-12-20 要求）：登录页文件接收卡上移至数据文件卡上方；新增连接聊天——填账号密码连接管理员服务器后，不进软件即可在登录页群聊/私聊收发消息。\n" +
 "v0.4.9 登录页文件接收（Han 2026-12-20 要求）：登录页面新增「文件接收」卡——不用登录即可下载本机文件；填管理员服务器地址并用账号密码连接后，可直接接收服务器上的文件。\n" +
@@ -976,7 +977,8 @@ var HELP=[
 ["首页财务指标","首页指标面板按当前账套与月份计算：货币资金、应收账款、存货、固定资产账面价值、应付账款、应交税费、营业收入、净利润；综合税负率=销项税额/营业收入。"],
 ["联系作者","点页面底部联系作者可复制 QQ；开发者文档隐藏入口见说明。"],
 ["登录与账号","初始管理员 hecunzhen / nan•••（完整初始密码请向管理员索取）；修改密码在「设置」页（登录不再强制改密，但建议尽快修改初始密码）；员工账号由管理员在「员工」页建立。账号不区分大小写，密码可点「显示」核对。忘记管理员密码：登录页点「忘记管理员密码？重置为初始密码」，按提示输入「重置」确认（记入日志，重置后须改密）。如打开时长时间停在「正在加载账套数据」，点页面上的重新加载，或换系统浏览器打开。"],
-["账套管理","「账套」页新建/编辑/停用账套，搜索分页浏览（支持 999+ 账套），点「进入」切换账套，各账套数据完全隔离。"],
+["账套管理","「账套」页新建/编辑/停用/删除账套，搜索分页浏览（支持 999+ 账套），点「进入」切换账套，各账套数据完全隔离。"],
+["删除账套","账套列表每行有红色「删除」按钮（仅管理员可见）：先弹窗确认，再输入公司全称才真正删除，删除该账套全部凭证/账簿/报表数据并记入操作日志，不可恢复，删除前建议先点「备份」。删除当前账套后会自动切换到下一个可用账套；删除正在编辑的账套后，编辑表单自动清空。"],
 ["账套分配","管理员编辑账套时勾选负责员工；员工登录后只能看到分配给自己的账套。"],
 ["分配账套","「账套」页点「编辑/分配」勾选员工即立即保存；也可在「员工」页每行点「分配账套」按员工勾选账套。分配后员工重新登录即可看到账套。"],
 ["查看员工密码","管理员在「员工」页每行点「查看密码」可查看员工当前密码（新设/重置/员工自改后同步）；旧版加密保存的密码不可见，重置后可见。密码以可逆编码保存在本机数据中，请妥善保管数据文件。"],
@@ -999,7 +1001,8 @@ function openModal(t,html){document.getElementById("modalTitle").textContent=t;
  document.getElementById("modalBody").innerHTML=html;
  document.getElementById("modal").style.display="flex"}
 function closeModal(){document.getElementById("modal").style.display="none"}
-var DEV_DOC="夏种财务 开发者文档\n版本：v0.5.6 服务器版（2026-12-20）\n开发进度：\n"+
+var DEV_DOC="夏种财务 开发者文档\n版本：v0.5.7 服务器版（2026-12-20）\n开发进度：\n"+
+"v0.5.7 EXE版同步HTML v0.5.2：删除账套修复（删除正在编辑的账套后保存不再报错无反应，删除当前账套自动切换下一个，确认输入忽略首尾空格）。\n"+
 "v0.5.6 EXE版同步HTML v0.5.1：账套删除按钮（管理员双重确认）。\n" +
 "v0.5.1 删除账套（Han 2026-12-20 反馈：账套不能删除）：账套列表新增「删除」按钮（仅管理员），双重确认（弹窗+输入公司全称）后删除账套及其全部数据，记入操作日志；删除前建议先备份。\n" +
 "v0.5.0 登录页接收文件+连接聊天（Han 2026-12-20 要求）：登录页文件接收卡上移至数据文件卡上方；新增连接聊天——填账号密码连接管理员服务器后，不进软件即可在登录页群聊/私聊收发消息。\n" +
@@ -1222,11 +1225,16 @@ function deleteBook(id){if(!me||me.role!=="admin")return alert("只有管理员�
  var b=DB.books.find(function(x){return x.id===id});if(!b)return;
  if(!confirm("确定删除账套「"+b.company+"」吗？该账套的全部凭证、账簿、报表数据将被删除，此操作不可恢复！\n建议先点「备份」导出一份。"))return;
  var typed=prompt("为防误删，请输入公司全称「"+b.company+"」确认删除：","");
- if(typed!==b.company)return alert("输入不一致，已取消删除");
+ if(typed===null||typed.trim()!==b.company)return alert("输入不一致，已取消删除");
  DB.books=DB.books.filter(function(x){return x.id!==id});
- if(curBookId===id){curBookId=null;S=defState()}
- logAct("删除账套",b.company);save();renderBookRows();renderHdr();
- alert("账套「"+b.company+"」已删除（操作已记入日志）")}
+ if(editBookId===id)editBookId=null;
+ logAct("删除账套",b.company);
+ var switched="";
+ if(curBookId===id){var vis=visibleBooks().filter(function(x){return x.enabled});
+  if(vis.length){curBookId=vis[0].id;S=vis[0].data;if(!S.subjects)S.subjects=defState().subjects;curMonth=S.startYM||"2026-01";switched="，已自动切换到「"+vis[0].company+"」"}
+  else{curBookId=null;S=defState()}}
+ save();vBookset();
+ alert("账套「"+b.company+"」已删除（操作已记入日志）"+switched)}
 function assignNow(c){if(!editBookId)return;var b=DB.books.find(function(x){return x.id===editBookId});if(!b)return;
  var u=DB.users.find(function(x){return x.id===c.value});if(!u)return;
  if(c.checked){if(b.assignees.indexOf(c.value)<0)b.assignees.push(c.value)}else b.assignees=b.assignees.filter(function(a){return a!==c.value});
@@ -1239,6 +1247,7 @@ function saveBook(){if(!gate("books","账套管理"))return;
  var assignees=[];document.querySelectorAll(".bkAssign").forEach(function(c){
   if(c.checked)assignees.push(c.value)});
  if(editBookId){var b=DB.books.find(function(x){return x.id===editBookId});
+  if(!b){editBookId=null;alert("该账套已被删除，无法保存");vBookset();return}
   b.company=company;b.taxNo=document.getElementById("bkTax").value.trim();
   b.startYM=document.getElementById("bkYM").value||b.startYM;
   b.standard=document.getElementById("bkStd").value;
@@ -1251,7 +1260,7 @@ function saveBook(){if(!gate("books","账套管理"))return;
   DB.books.push(nb);logAct("新建账套",company)}
  save();vBookset();alert("账套已保存。负责员工："+(assignees.map(function(id){var u=DB.users.find(function(x){return x.id===id});return u?u.name:id}).join("、")||"未分配"))}
 function toggleBook(id){if(!gate("books","账套管理"))return;
- var b=DB.books.find(function(x){return x.id===id});b.enabled=!b.enabled;
+ var b=DB.books.find(function(x){return x.id===id});if(!b)return;b.enabled=!b.enabled;
  logAct(b.enabled?"启用账套":"停用账套",b.company);save();renderBookRows()}
 function exportBook(id){if(!gate("export","导出"))return;
  var b=DB.books.find(function(x){return x.id===id});
@@ -1309,7 +1318,8 @@ function exportEmployees(onlyUser){if(me.role!=="admin")return alert("仅管理�
  if(!users.length)return alert("未找到该员工");
  var uids=users.map(function(u){return u.id});
  var books=DB.books.filter(function(b){return !onlyUser||b.assignees.some(function(a){return uids.indexOf(a)>=0})});
- var pack={app:"夏种财务",type:"employees",version:"v0.5.6 EXE版同步HTML v0.5.1：账套删除按钮（管理员双重确认）。\n" +
+ var pack={app:"夏种财务",type:"employees",version:"v0.5.7 EXE版同步HTML v0.5.2：删除账套修复（删除正在编辑的账套后保存不再报错无反应，删除当前账套自动切换下一个，确认输入忽略首尾空格）。\n" +
+"v0.5.6 EXE版同步HTML v0.5.1：账套删除按钮（管理员双重确认）。\n" +
 "v0.5.1 删除账套（Han 2026-12-20 反馈：账套不能删除）：账套列表新增「删除」按钮（仅管理员），双重确认（弹窗+输入公司全称）后删除账套及其全部数据，记入操作日志；删除前建议先备份。\n" +
 "v0.5.0 登录页接收文件+连接聊天（Han 2026-12-20 要求）：登录页文件接收卡上移至数据文件卡上方；新增连接聊天——填账号密码连接管理员服务器后，不进软件即可在登录页群聊/私聊收发消息。\n" +
 "v0.4.9 登录页文件接收（Han 2026-12-20 要求）：登录页面新增「文件接收」卡——不用登录即可下载本机文件；填管理员服务器地址并用账号密码连接后，可直接接收服务器上的文件。\n" +

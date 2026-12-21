@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>夏种财务 v0.5.7 服务器版（管理员版/员工版）</title></head><body><style>
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>夏种财务 v0.5.8 服务器版（管理员版/员工版）</title></head><body><style>
 *{box-sizing:border-box}body{margin:0;font-family:"Microsoft YaHei",system-ui,sans-serif;background:linear-gradient(160deg,var(--bg1,#eef2ff),var(--bg2,#f8fafc));color:#1e293b}
 .appwrap{max-width:1080px;margin:0 auto;padding:14px}
 .hdr{background:linear-gradient(120deg,#1d4ed8,#7c3aed);color:#fff;border-radius:18px;padding:18px 20px;box-shadow:0 8px 24px rgba(37,99,235,.25)}
@@ -311,7 +311,7 @@ function migrateNames(){if(!DB||!DB.books)return;var ch=false;
  DB.books.forEach(function(b){if(b.company&&b.company.indexOf("晓寒商贸")>=0){b.company=b.company.replace("晓寒商贸","夏种商贸");ch=true}
   if(b.data&&b.data.company&&b.data.company.indexOf("晓寒商贸")>=0){b.data.company=b.data.company.replace("晓寒商贸","夏种商贸");ch=true}});
  if(ch)persist()}
-function filePayload(){return JSON.stringify({app:"夏种财务",version:"v0.5.7 EXE版同步HTML v0.5.2：删除账套修复（删除正在编辑的账套后保存不再报错无反应，删除当前账套自动切换下一个，确认输入忽略首尾空格）。\n" +
+function filePayload(){return JSON.stringify({app:"夏种财务",version:"v0.5.8 EXE版 网盘同步文件夹自动探测（Han 2026-12-21 同意）：管理员版「设置」新增缓存同步——自动探测本机百度网盘/微云/夸克/阿里云盘同步文件夹，探测到一键选用，探测不到可手动填写路径；选定后每次保存自动把整库快照（与 HTML 版缓存文件同格式）写入同步文件夹的「夏种财务缓存.json」，由网盘客户端自动同步上传；设置页显示同步状态与最近写入时间，员工版只读查看。字段与 HTML 版 v0.5.4 缓存设置（syncMode/syncConfirmed/syncFolderNote）对齐。\nv0.5.7 EXE版同步HTML v0.5.2：删除账套修复（删除正在编辑的账套后保存不再报错无反应，删除当前账套自动切换下一个，确认输入忽略首尾空格）。\n" +
 "v0.5.6 EXE版同步HTML v0.5.1：账套删除按钮（管理员双重确认）。\n" +
 "v0.5.1 删除账套（Han 2026-12-20 反馈：账套不能删除）：账套列表新增「删除」按钮（仅管理员），双重确认（弹窗+输入公司全称）后删除账套及其全部数据，记入操作日志；删除前建议先备份。\n" +
 "v0.5.0 登录页接收文件+连接聊天（Han 2026-12-20 要求）：登录页文件接收卡上移至数据文件卡上方；新增连接聊天——填账号密码连接管理员服务器后，不进软件即可在登录页群聊/私聊收发消息。\n" +
@@ -972,6 +972,7 @@ var HELP=[
 ["期末结账","结账页一键结转损益并锁定月份；反结账可解锁（结转凭证保留）。"],
 ["导出与备份","凭证、余额表、发票台账可导出 CSV；资产负债表与利润表分别导出 Excel/CSV；首页可备份导出/导入 JSON。"],
 ["云盘备份","首页「缓存文件一键备份到云盘」：百度/微云/夸克/阿里云盘，点按生成带日期备份文件并打开网盘，登录后上传即备份，卡片显示上次备份时间；恢复时从网盘下载文件后点「从云盘备份恢复」选择它（手机/电脑均可，仅管理员，主题随备份恢复）；电脑 Chrome/Edge 也可用「打开已有数据文件」。"],
+["网盘同步文件夹自动同步","管理员版「设置」页「缓存同步（网盘同步文件夹）」卡：点「自动探测同步文件夹」，软件会自动查找本机百度网盘/微云/夸克/阿里云盘的同步文件夹，找到后点「选用」一键开启；探测不到时先安装登录网盘电脑客户端并开启同步空间，或在卡片下方手动填写同步文件夹路径。开启后每次保存数据，全部账套快照会自动写入同步文件夹的「夏种财务缓存.json」，网盘客户端自动同步上传到网盘；卡片显示同步状态与最近写入时间，也可点「立即写入一次」。恢复时从网盘下载缓存文件，在本软件用恢复/加载数据文件选择它即可。员工版只读查看状态，设置由管理员操作。"],
 ["主题与透明度","左侧「主题」大菜单下两个子目录：主题颜色（深绿/深蓝/紫晶/墨黑/暖橙5种，侧栏/登录页/背景同步变色）；透明度调节（滑杆30–100%，越低卡片/首页四卡/顶部栏越透、模糊越强，输入框保持不透）。主题设置随数据文件与云盘备份保存，恢复备份后主题跟着回来。"],
 ["数据文件（缓存位置）","登录页与首页都有「数据文件」卡，登录前即可加载。点「指定数据文件位置」选一个 JSON 文件（如 D 盘），之后每次保存自动写入；关闭再打开时在登录页点「加载数据文件」授权一次即可恢复全部数据，再用文件里的账号登录；换电脑/清浏览器缓存后先点「打开已有数据文件」选文件。状态分三种：未指定（数据只存浏览器缓存，换浏览器/清缓存会丢）；已指定未授权（自动写入暂停，请先点「加载数据文件」授权恢复再录入）；已授权同步中（保存自动写入，显示最近写入时间）。需电脑版 Chrome/Edge。"],
 ["首页财务指标","首页指标面板按当前账套与月份计算：货币资金、应收账款、存货、固定资产账面价值、应付账款、应交税费、营业收入、净利润；综合税负率=销项税额/营业收入。"],
@@ -1001,7 +1002,7 @@ function openModal(t,html){document.getElementById("modalTitle").textContent=t;
  document.getElementById("modalBody").innerHTML=html;
  document.getElementById("modal").style.display="flex"}
 function closeModal(){document.getElementById("modal").style.display="none"}
-var DEV_DOC="夏种财务 开发者文档\n版本：v0.5.7 服务器版（2026-12-20）\n开发进度：\n"+
+var DEV_DOC="夏种财务 开发者文档\n版本：v0.5.8 服务器版（2026-12-21）\n开发进度：\nv0.5.8 EXE版 网盘同步文件夹自动探测（Han 2026-12-21 同意）：管理员版「设置」新增缓存同步——自动探测本机百度网盘/微云/夸克/阿里云盘同步文件夹，探测到一键选用，探测不到可手动填写路径；选定后每次保存自动把整库快照（与 HTML 版缓存文件同格式）写入同步文件夹的「夏种财务缓存.json」，由网盘客户端自动同步上传；设置页显示同步状态与最近写入时间，员工版只读查看。字段与 HTML 版 v0.5.4 缓存设置（syncMode/syncConfirmed/syncFolderNote）对齐。\n"+
 "v0.5.7 EXE版同步HTML v0.5.2：删除账套修复（删除正在编辑的账套后保存不再报错无反应，删除当前账套自动切换下一个，确认输入忽略首尾空格）。\n"+
 "v0.5.6 EXE版同步HTML v0.5.1：账套删除按钮（管理员双重确认）。\n" +
 "v0.5.1 删除账套（Han 2026-12-20 反馈：账套不能删除）：账套列表新增「删除」按钮（仅管理员），双重确认（弹窗+输入公司全称）后删除账套及其全部数据，记入操作日志；删除前建议先备份。\n" +
@@ -1318,7 +1319,7 @@ function exportEmployees(onlyUser){if(me.role!=="admin")return alert("仅管理�
  if(!users.length)return alert("未找到该员工");
  var uids=users.map(function(u){return u.id});
  var books=DB.books.filter(function(b){return !onlyUser||b.assignees.some(function(a){return uids.indexOf(a)>=0})});
- var pack={app:"夏种财务",type:"employees",version:"v0.5.7 EXE版同步HTML v0.5.2：删除账套修复（删除正在编辑的账套后保存不再报错无反应，删除当前账套自动切换下一个，确认输入忽略首尾空格）。\n" +
+ var pack={app:"夏种财务",type:"employees",version:"v0.5.8 EXE版 网盘同步文件夹自动探测（Han 2026-12-21 同意）：管理员版「设置」新增缓存同步——自动探测本机百度网盘/微云/夸克/阿里云盘同步文件夹，探测到一键选用，探测不到可手动填写路径；选定后每次保存自动把整库快照（与 HTML 版缓存文件同格式）写入同步文件夹的「夏种财务缓存.json」，由网盘客户端自动同步上传；设置页显示同步状态与最近写入时间，员工版只读查看。字段与 HTML 版 v0.5.4 缓存设置（syncMode/syncConfirmed/syncFolderNote）对齐。\nv0.5.7 EXE版同步HTML v0.5.2：删除账套修复（删除正在编辑的账套后保存不再报错无反应，删除当前账套自动切换下一个，确认输入忽略首尾空格）。\n" +
 "v0.5.6 EXE版同步HTML v0.5.1：账套删除按钮（管理员双重确认）。\n" +
 "v0.5.1 删除账套（Han 2026-12-20 反馈：账套不能删除）：账套列表新增「删除」按钮（仅管理员），双重确认（弹窗+输入公司全称）后删除账套及其全部数据，记入操作日志；删除前建议先备份。\n" +
 "v0.5.0 登录页接收文件+连接聊天（Han 2026-12-20 要求）：登录页文件接收卡上移至数据文件卡上方；新增连接聊天——填账号密码连接管理员服务器后，不进软件即可在登录页群聊/私聊收发消息。\n" +
@@ -1438,8 +1439,56 @@ function vSettings(){document.getElementById("view").innerHTML=
  '<label>新密码<input id="cpNew" type="password" placeholder="至少 6 位"></label>'+
  '<label>确认新密码<input id="cpNew2" type="password" placeholder="再输入一次"></label></div>'+
  '<div id="cpMsg"></div><div class="row" style="margin-top:12px"><button class="btn2" onclick="doChangePass()">修改密码</button></div></div>'+
+ '<div id="syncCard"></div>'+
  '<div class="card"><h2>其他设置</h2><div class="row"><button class="btn2" onclick="go(\'theme\')">主题颜色与透明度</button>'+
- '<button class="btn2" onclick="go(\'help\')">帮助文档</button></div></div>'}
+ '<button class="btn2" onclick="go(\'help\')">帮助文档</button></div></div>';loadSyncCard()}
+var SYNC_ST=null;
+function syncStatusText(c){if(!c)return "未设置";
+ if(c.syncMode==="sync"&&c.syncConfirmed)return "已开启（"+(c.cloudName||"网盘")+"同步文件夹自动同步）";
+ if(c.syncMode==="local")return "未开启（只用本地数据）";return "未设置"}
+function loadSyncCard(){var el=document.getElementById("syncCard");if(!el)return;
+ if(!SERVER){el.innerHTML="";return}
+ el.innerHTML='<div class="card"><h2>缓存同步（网盘同步文件夹）</h2><p>正在读取同步状态…</p></div>';
+ api("/api/sync/status").then(function(r){if(!r.ok){el.innerHTML='<div class="card"><h2>缓存同步（网盘同步文件夹）</h2>'+msg(r.err||"读取失败","err")+"</div>";return}
+  SYNC_ST=r;drawSyncCard()}).catch(function(){el.innerHTML='<div class="card"><h2>缓存同步（网盘同步文件夹）</h2>'+msg("连接服务器失败","err")+"</div>"})}
+function drawSyncCard(){var el=document.getElementById("syncCard");if(!el||!SYNC_ST)return;
+ var c=SYNC_ST.config||{};var admin=me&&me.role==="admin";
+ var h='<div class="card"><h2>缓存同步（网盘同步文件夹）</h2>';
+ h+='<p>同步状态：<b>'+esc(syncStatusText(c))+'</b></p>';
+ if(c.syncMode==="sync"){h+='<p style="font-size:13px;color:#64748b">同步文件夹：'+esc(c.syncFolder||"")+(c.folderExists?"":"（文件夹不存在，请检查网盘客户端）")+'<br>缓存文件：'+esc(c.cacheFile||"夏种财务缓存.json")+'<br>最近写入：'+(c.lastWriteAt?new Date(c.lastWriteAt).toLocaleString("zh-CN"):"尚未写入")+'</p>';
+  if(c.lastWriteErr)h+=msg(c.lastWriteErr,"err")}
+ h+='<p style="font-size:13px;color:#64748b">开启后，每次保存数据都会自动把全部账套快照写入同步文件夹的缓存文件，由网盘客户端自动同步上传到网盘。恢复时从网盘下载缓存文件，在本软件用「从云盘备份恢复/加载数据文件」选择它即可。</p>';
+ if(!admin){h+='<p style="font-size:13px;color:#64748b">缓存同步由管理员在管理员版设置，员工版此处只读查看状态。</p></div>';el.innerHTML=h;return}
+ h+='<div class="row"><button class="btn2" onclick="syncDetect()">自动探测同步文件夹</button>'+
+ '<button class="btn2" onclick="syncWriteNow()">立即写入一次</button>'+
+ '<button class="btn2" onclick="syncSetLocal()">暂不用网盘同步</button></div><div id="syncMsg"></div><div id="syncCands"></div>';
+ h+='<div class="row" style="margin-top:10px"><label>网盘<select id="syncCloud"><option value="baidu">百度网盘</option><option value="weiyun">微云</option><option value="quark">夸克网盘</option><option value="aliyun">阿里云盘</option><option value="other">其他网盘</option></select></label>'+
+ '<label style="flex:1">同步文件夹路径（手动指定）<input id="syncPath" value="'+esc(c.syncFolder||"")+'" placeholder="如 C:\\Users\\我\\BaiduSyncdisk"></label></div>'+
+ '<div class="row" style="margin-top:10px"><button class="btn2" onclick="syncSaveManual()">使用此文件夹开启同步</button></div></div>';
+ el.innerHTML=h;drawSyncCands()}
+function drawSyncCands(){var el=document.getElementById("syncCands");if(!el||!SYNC_ST)return;
+ var list=SYNC_ST.candidates||[];
+ if(!list.length){el.innerHTML='<p style="font-size:13px;color:#64748b;margin-top:8px">未探测到网盘同步文件夹：请先安装并登录网盘电脑客户端、开启同步空间/同步文件夹，或在下方手动填写同步文件夹路径。</p>';return}
+ el.innerHTML='<p style="margin-top:8px"><b>探测到的同步文件夹（点「选用」一键开启）：</b></p>'+list.map(function(x,i){
+  return '<div class="row" style="margin-top:6px"><span class="grow">'+esc(x.cloudName)+'：'+esc(x.path)+(x.writable?"":"（不可写）")+'</span><button class="btn2" '+(x.writable?"":"disabled")+' onclick="syncPick('+i+')">选用</button></div>'}).join("")}
+function syncMsg(t,err){var el=document.getElementById("syncMsg");if(el)el.innerHTML=t?msg(t,err?"err":"ok"):""}
+function syncDetect(){syncMsg("正在探测…");api("/api/sync/status").then(function(r){if(r.ok){SYNC_ST=r;drawSyncCard();syncMsg((r.candidates&&r.candidates.length)?"探测完成，共找到 "+r.candidates.length+" 个同步文件夹。":"未探测到同步文件夹，可手动填写路径。",!(r.candidates&&r.candidates.length))}else syncMsg(r.err||"探测失败",1)}).catch(function(){syncMsg("连接服务器失败",1)})}
+function syncApply(cfg){api("/api/sync/config",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(cfg)}).then(function(r){
+ if(!r.ok){syncMsg(r.err||"设置失败",1);return}
+ SYNC_ST.config=r.config;
+ me.cacheSetup={done:true,mode:"server",fileName:r.config.cacheFile||"夏种财务缓存.json",filePathNote:r.config.syncFolder||"",
+  syncMode:r.config.syncMode,cloudId:r.config.cloudId||"",cloudName:r.config.cloudName||"",
+  syncConfirmed:!!r.config.syncConfirmed,syncFolderNote:r.config.syncFolderNote||""};
+ persist();drawSyncCard();
+ syncMsg(r.config.syncMode==="sync"?"已开启网盘同步，缓存文件已写入同步文件夹，网盘客户端将自动同步上传。":"已设为只用本地数据，未开启网盘同步。")}).catch(function(){syncMsg("连接服务器失败",1)})}
+function syncPick(i){var x=(SYNC_ST.candidates||[])[i];if(!x)return;
+ syncApply({syncMode:"sync",cloudId:x.cloudId,syncFolder:x.path,syncFolderNote:x.path})}
+function syncSaveManual(){var p=document.getElementById("syncPath").value.trim();var cid=document.getElementById("syncCloud").value;
+ if(!p){syncMsg("请填写同步文件夹路径",1);return}
+ syncApply({syncMode:"sync",cloudId:cid,syncFolder:p,syncFolderNote:p})}
+function syncSetLocal(){syncApply({syncMode:"local",syncFolderNote:""})}
+function syncWriteNow(){api("/api/sync/write-now",{method:"POST"}).then(function(r){
+ if(r.ok){SYNC_ST.config=r.config;drawSyncCard();syncMsg("缓存文件已写入同步文件夹。")}else syncMsg(r.err||"写入失败",1)}).catch(function(){syncMsg("连接服务器失败",1)})}
 function vUsers(){if(me.role!=="admin")return alert("仅管理员可管理员工");
  var eu=editUserId?DB.users.find(function(u){return u.id===editUserId}):null;
  var permBox=function(k,label){return '<label><input type="checkbox" id="up_'+k+'"'+

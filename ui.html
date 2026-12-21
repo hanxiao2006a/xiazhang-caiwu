@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>夏种财务 v0.5.8 服务器版（管理员版/员工版）</title></head><body><style>
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>夏种财务 v0.5.9 服务器版（管理员版/员工版）</title></head><body><style>
 *{box-sizing:border-box}body{margin:0;font-family:"Microsoft YaHei",system-ui,sans-serif;background:linear-gradient(160deg,var(--bg1,#eef2ff),var(--bg2,#f8fafc));color:#1e293b}
 .appwrap{max-width:1080px;margin:0 auto;padding:14px}
 .hdr{background:linear-gradient(120deg,#1d4ed8,#7c3aed);color:#fff;border-radius:18px;padding:18px 20px;box-shadow:0 8px 24px rgba(37,99,235,.25)}
@@ -72,6 +72,7 @@ body.notlogin .loginwrap{margin:9vh auto;box-shadow:0 18px 50px rgba(0,0,0,.35)}
 .pwwrap{position:relative}.pwwrap button{position:absolute;right:6px;top:50%;transform:translateY(-50%);border:0;background:#f0fdf4;color:#166534;border-radius:8px;padding:4px 10px;cursor:pointer;font-weight:700}
 .pwwrap input{width:100%;padding-right:64px}
 
+.qrbox{margin:12px 0;text-align:center}.qrbox svg{width:220px;height:220px;background:#fff;padding:8px;border-radius:10px;box-shadow:0 4px 16px rgba(0,0,0,.18)}@media(max-width:640px){.qrbox svg{width:200px;height:200px}.loginwrap{margin:16px 10px}.card{padding:14px}}
 </style>
 <div class="sidebar"><div class="logo">夏种财务<span class="ver">本地版</span></div><div class="nav" id="nav"></div></div>
 <div class="mainwrap">
@@ -115,13 +116,107 @@ function serverBoot(){var done=false;
  if(!h.ok)throw 0;SERVER=true;document.body.classList.add("servermode");
  DB={users:[],books:[],logs:[],seq:1};renderNav();renderHdr();go("home");
  var m=document.getElementById("loginMsg");if(m)m.innerHTML=msg("已连接管理员版服务器，数据保存在管理员电脑上","ok");
+ var qs=new URLSearchParams(location.search);
+ var scCode=qs.get("scanconfirm");
+ if(scCode){try{history.replaceState(null,"",location.pathname)}catch(e){}vScanConfirm(scCode);return}
+ var qrTok=qs.get("qr");
+ if(qrTok){try{history.replaceState(null,"",location.pathname)}catch(e){}qrAutoLogin(qrTok)}
 }).catch(function(){if(done)return;done=true;clearTimeout(timer);serverFail()})}
+function qrAutoLogin(tok){var m=document.getElementById("loginMsg");if(m)m.innerHTML=msg("正在扫码登录…","ok");
+ api("/api/qr/login?token="+encodeURIComponent(tok)).then(function(r){
+ if(!r.ok){if(m)m.innerHTML=msg(r.err||"扫码登录失败","err");return}
+ TOKEN=r.token;localStorage.setItem("xzc_token",TOKEN);
+ api("/api/db").then(function(d){if(!d.ok){if(m)m.innerHTML=msg(d.err||"登录失败","err");return}
+  DB=d.db;REV=d.rev;
+  if(!Array.isArray(DB.logs))DB.logs=[];if(!DB.seq)DB.seq=1;if(!Array.isArray(DB.books))DB.books=[];
+  me=DB.users.find(function(x){return x.username.toLowerCase()===r.user.username.toLowerCase()});
+  document.body.classList.remove("notlogin");logAct("登录","扫码登录");renderHdr();
+  var vis=visibleBooks().filter(function(b){return b.enabled});
+  if(vis.length){curBookId=vis[0].id;S=vis[0].data;if(!S.subjects)S.subjects=defState().subjects;curMonth=S.startYM||"2026-01"}
+  go(curBook()?"home":"bookset")})}).catch(function(){if(m)m.innerHTML=msg("无法连接服务器","err")})}
 function serverFail(){document.getElementById("view").innerHTML=
  '<div class="card" style="max-width:560px;margin:40px auto"><h2>无法连接管理员版服务器</h2>'+
  '<p>员工版需要管理员版先运行。请确认：</p>'+
  '<p>1. 管理员电脑上的「夏种财务管理员版」已启动（黑窗口开着）；<br>2. 员工版首次运行时填写的服务器地址正确（如 http://192.168.1.10:8765，同一台电脑填 http://127.0.0.1:8765）；<br>3. 两台电脑在同一局域网，管理员电脑防火墙已允许（首次运行弹窗点「允许访问」）。</p>'+
  '<div class="row"><button class="btn" onclick="location.reload()">重新连接</button></div>'+
  '<p style="font-size:12px;color:#64748b">地址填错时：关闭员工版，删除员工版同目录下的 employee-config.json 后重新运行，即可重新填写地址。</p></div>'}
+function enterWithToken(tok,uname,viaText){TOKEN=tok;localStorage.setItem("xzc_token",TOKEN);
+ return api("/api/db").then(function(d){if(!d.ok)return d;DB=d.db;REV=d.rev;
+  if(!Array.isArray(DB.logs))DB.logs=[];if(!DB.seq)DB.seq=1;if(!Array.isArray(DB.books))DB.books=[];
+  me=DB.users.find(function(x){return x.username.toLowerCase()===String(uname).toLowerCase()});
+  document.body.classList.remove("notlogin");logAct("登录",viaText||"");renderHdr();
+  var vis=visibleBooks().filter(function(b){return b.enabled});
+  if(vis.length){curBookId=vis[0].id;S=vis[0].data;if(!S.subjects)S.subjects=defState().subjects;curMonth=S.startYM||"2026-01"}
+  go(curBook()?"home":"bookset");return{ok:true}})}
+var scanTimer=null,scanLeft=0;
+function scanTab(on){var a=document.getElementById("tabAcct"),b=document.getElementById("tabScan"),
+ pa=document.getElementById("paneAcct"),pb=document.getElementById("paneScan");
+ if(!a||!b)return;
+ a.className=on?"btn2":"btn";b.className=on?"btn":"btn2";
+ pa.style.display=on?"none":"";pb.style.display=on?"":"none";
+ if(on)scanStart();else if(scanTimer){clearInterval(scanTimer);scanTimer=null}}
+function scanStart(){var q=document.getElementById("scanQr"),m=document.getElementById("scanMsg");
+ if(q)q.innerHTML="<p>正在生成二维码…</p>";if(m)m.innerHTML="";
+ if(scanTimer){clearInterval(scanTimer);scanTimer=null}
+ api("/api/scan/new",{method:"POST"}).then(function(r){
+  if(!r.ok){if(m)m.innerHTML=msg(r.err||"生成失败","err");return}
+  if(q)q.innerHTML=r.qrSvg||"";
+  scanLeft=r.expiresIn||120;
+  var tick=function(){var el=document.getElementById("scanLeft");if(el)el.textContent=scanLeft;
+   if(scanLeft<=0){clearInterval(scanTimer);scanTimer=null;
+    if(m)m.innerHTML=msg("二维码已过期，请点「刷新二维码」重新生成","err");
+    if(q)q.innerHTML="";return}scanLeft--};
+  tick();
+  scanTimer=setInterval(function(){tick();
+   api("/api/scan/status?code="+encodeURIComponent(r.code)).then(function(st){
+    if(st.status==="authorized"){clearInterval(scanTimer);scanTimer=null;
+     if(m)m.innerHTML=msg("扫码确认成功，正在登录…","ok");
+     enterWithToken(st.token,st.user.username,"管理员扫码登录").then(function(rr){
+      if(!rr.ok&&m)m.innerHTML=msg(rr.err||"登录失败","err")})}
+    else if(st.status==="expired"){clearInterval(scanTimer);scanTimer=null;
+     if(m)m.innerHTML=msg("二维码已过期，请点「刷新二维码」重新生成","err");if(q)q.innerHTML=""}}).catch(function(){})},2000)
+ }).catch(function(){if(m)m.innerHTML=msg("无法连接服务器","err")})}
+function vScanConfirm(code){document.body.classList.add("notlogin");
+ document.getElementById("view").innerHTML=
+ '<div class="card loginwrap" style="margin-bottom:14px"><h2 style="text-align:center;font-size:22px">确认登录 PC 端管理？</h2>'+
+ '<p style="text-align:center;color:#64748b;margin:0 0 14px">确认后，电脑端将以管理员身份自动登录</p><div id="scMsg"></div>'+
+ '<div id="scBody"><p>正在检查手机端登录状态…</p></div></div>';
+ var body=document.getElementById("scBody");
+ var showConfirm=function(u){body.innerHTML=msg("手机端已登录管理员："+esc(u.name)+"（"+esc(u.username)+"）","ok")+
+  '<button class="btn" style="width:100%;margin-top:12px;background:linear-gradient(135deg,#16a34a,#0b4d33)" onclick="scanConfirmDo(\''+code+'\')">确认登录 PC 端</button>'+
+  '<div class="row" style="margin-top:10px"><button class="btn2" style="flex:1" onclick="scanCancel()">取消</button>'+
+  '<button class="btn2" style="flex:1" onclick="scanSwitchAcct(\''+code+'\')">切换账号</button></div>'};
+ var showLogin=function(note){body.innerHTML=(note?msg(note,"err"):"")+
+  '<p style="font-size:13px;color:#64748b">请先在手机端登录管理员账号，登录后将自动回到确认。</p>'+
+  '<label>管理员账号<input id="scUser" value="hecunzhen" autocomplete="username"></label>'+
+  '<label style="margin-top:10px">管理员密码<span class="pwwrap"><input id="scPass" type="password" placeholder="请输入管理员密码" autocomplete="current-password"><button type="button" onclick="togglePw(\'scPass\',this)">显示</button></span></label>'+
+  '<button class="btn" style="width:100%;margin-top:16px" onclick="scanPhoneLogin(\''+code+'\')">登录管理员账号</button>';
+  var pw=document.getElementById("scPass");if(pw){pw.focus();pw.addEventListener("keydown",function(e){if(e.key==="Enter")scanPhoneLogin(code)})}};
+ window._scShowConfirm=showConfirm;window._scShowLogin=showLogin;
+ if(TOKEN){api("/api/whoami").then(function(r){
+   if(r.ok&&r.user&&r.user.role==="admin"&&r.user.enabled)showConfirm(r.user);
+   else if(r.ok&&r.user)showLogin("当前手机登录的是员工账号（"+esc(r.user.name)+"），扫码确认需管理员账号，请切换登录。");
+   else showLogin("")}).catch(function(){showLogin("")})}
+ else showLogin("")}
+function scanPhoneLogin(code){var m=document.getElementById("scMsg");
+ var u=document.getElementById("scUser"),pw=document.getElementById("scPass");
+ var uu=u?u.value.trim():"",pp=pw?pw.value:"";
+ if(!uu||!pp){if(m)m.innerHTML=msg("请输入管理员账号和密码","err");return}
+ if(m)m.innerHTML=msg("正在登录…","ok");
+ api("/api/login",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({username:uu,password:pp})}).then(function(r){
+  if(!r.ok){if(m)m.innerHTML=msg(r.err||"登录失败","err");return}
+  if(r.user.role!=="admin"){if(m)m.innerHTML=msg("该账号不是管理员，扫码确认需管理员账号，请换管理员账号登录。","err");return}
+  TOKEN=r.token;localStorage.setItem("xzc_token",TOKEN);
+  if(m)m.innerHTML="";
+  window._scShowConfirm(r.user)}).catch(function(){if(m)m.innerHTML=msg("无法连接服务器","err")})}
+function scanSwitchAcct(code){TOKEN="";localStorage.removeItem("xzc_token");window._scShowLogin("")}
+function scanCancel(){document.getElementById("scBody").innerHTML=msg("已取消本次扫码登录。如需登录，请在电脑端刷新二维码后重新扫码。","err")}
+function scanConfirmDo(code){var m=document.getElementById("scMsg");
+ if(m)m.innerHTML=msg("正在确认…","ok");
+ api("/api/scan/confirm",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({code:code})}).then(function(r){
+  if(!r.ok){if(m)m.innerHTML=msg(r.err||"确认失败","err");return}
+  document.getElementById("scBody").innerHTML=msg("✅ 已确认！电脑端正在自动登录，请回到电脑端查看。","ok");
+  if(m)m.innerHTML=""}).catch(function(){if(m)m.innerHTML=msg("无法连接服务器","err")})}
 function serverLogin(u,p){return api("/api/login",{method:"POST",headers:{"Content-Type":"application/json"},
  body:JSON.stringify({username:u,password:p})}).then(function(r){
  if(!r.ok)return r;TOKEN=r.token;localStorage.setItem("xzc_token",TOKEN);
@@ -311,7 +406,7 @@ function migrateNames(){if(!DB||!DB.books)return;var ch=false;
  DB.books.forEach(function(b){if(b.company&&b.company.indexOf("晓寒商贸")>=0){b.company=b.company.replace("晓寒商贸","夏种商贸");ch=true}
   if(b.data&&b.data.company&&b.data.company.indexOf("晓寒商贸")>=0){b.data.company=b.data.company.replace("晓寒商贸","夏种商贸");ch=true}});
  if(ch)persist()}
-function filePayload(){return JSON.stringify({app:"夏种财务",version:"v0.5.8 EXE版 网盘同步文件夹自动探测（Han 2026-12-21 同意）：管理员版「设置」新增缓存同步——自动探测本机百度网盘/微云/夸克/阿里云盘同步文件夹，探测到一键选用，探测不到可手动填写路径；选定后每次保存自动把整库快照（与 HTML 版缓存文件同格式）写入同步文件夹的「夏种财务缓存.json」，由网盘客户端自动同步上传；设置页显示同步状态与最近写入时间，员工版只读查看。字段与 HTML 版 v0.5.4 缓存设置（syncMode/syncConfirmed/syncFolderNote）对齐。\nv0.5.7 EXE版同步HTML v0.5.2：删除账套修复（删除正在编辑的账套后保存不再报错无反应，删除当前账套自动切换下一个，确认输入忽略首尾空格）。\n" +
+function filePayload(){return JSON.stringify({app:"夏种财务",version:"v0.5.9 EXE版 二维码扫描登录+局域网入口（Han 2026-12-21 要求）：管理员版「设置」新增「局域网入口」卡——显示本机局域网地址与二维码，员工手机连同一 WiFi 扫码即可打开登录页；「员工」页每行新增「登录二维码」按钮，管理员生成一次性登录二维码（5 分钟有效、用后失效、停用账号失效，生成与扫码登录均记日志），员工扫码后自动以本人身份登录，无需输密码。\nv0.5.8 EXE版 网盘同步文件夹自动探测（Han 2026-12-21 同意）：管理员版「设置」新增缓存同步——自动探测本机百度网盘/微云/夸克/阿里云盘同步文件夹，探测到一键选用，探测不到可手动填写路径；选定后每次保存自动把整库快照（与 HTML 版缓存文件同格式）写入同步文件夹的「夏种财务缓存.json」，由网盘客户端自动同步上传；设置页显示同步状态与最近写入时间，员工版只读查看。字段与 HTML 版 v0.5.4 缓存设置（syncMode/syncConfirmed/syncFolderNote）对齐。\nv0.5.7 EXE版同步HTML v0.5.2：删除账套修复（删除正在编辑的账套后保存不再报错无反应，删除当前账套自动切换下一个，确认输入忽略首尾空格）。\n" +
 "v0.5.6 EXE版同步HTML v0.5.1：账套删除按钮（管理员双重确认）。\n" +
 "v0.5.1 删除账套（Han 2026-12-20 反馈：账套不能删除）：账套列表新增「删除」按钮（仅管理员），双重确认（弹窗+输入公司全称）后删除账套及其全部数据，记入操作日志；删除前建议先备份。\n" +
 "v0.5.0 登录页接收文件+连接聊天（Han 2026-12-20 要求）：登录页文件接收卡上移至数据文件卡上方；新增连接聊天——填账号密码连接管理员服务器后，不进软件即可在登录页群聊/私聊收发消息。\n" +
@@ -973,6 +1068,8 @@ var HELP=[
 ["导出与备份","凭证、余额表、发票台账可导出 CSV；资产负债表与利润表分别导出 Excel/CSV；首页可备份导出/导入 JSON。"],
 ["云盘备份","首页「缓存文件一键备份到云盘」：百度/微云/夸克/阿里云盘，点按生成带日期备份文件并打开网盘，登录后上传即备份，卡片显示上次备份时间；恢复时从网盘下载文件后点「从云盘备份恢复」选择它（手机/电脑均可，仅管理员，主题随备份恢复）；电脑 Chrome/Edge 也可用「打开已有数据文件」。"],
 ["网盘同步文件夹自动同步","管理员版「设置」页「缓存同步（网盘同步文件夹）」卡：点「自动探测同步文件夹」，软件会自动查找本机百度网盘/微云/夸克/阿里云盘的同步文件夹，找到后点「选用」一键开启；探测不到时先安装登录网盘电脑客户端并开启同步空间，或在卡片下方手动填写同步文件夹路径。开启后每次保存数据，全部账套快照会自动写入同步文件夹的「夏种财务缓存.json」，网盘客户端自动同步上传到网盘；卡片显示同步状态与最近写入时间，也可点「立即写入一次」。恢复时从网盘下载缓存文件，在本软件用恢复/加载数据文件选择它即可。员工版只读查看状态，设置由管理员操作。"],
+["局域网入口与扫码登录","管理员版「设置」页「局域网入口」卡显示本机局域网地址（如 http://192.168.1.10:8765）和二维码：员工手机连同一 WiFi 后扫码即可打开登录页，用自己的账号密码登录；多个网卡时可在卡片里切换地址。员工免密登录：管理员在「员工」页点某员工的「登录二维码」，生成一次性二维码（5 分钟有效、扫一次即失效、账号停用后失效），员工用手机扫码后自动以本人身份登录，不用输密码。管理员扫码登录：电脑登录页点「管理员扫码登录」页签，页面显示二维码（2 分钟有效）；管理员先在手机浏览器打开局域网地址登录管理员账号，再用手机扫电脑上的二维码，手机弹出「确认登录 PC 端管理？」点确认，电脑端随即自动以管理员身份登录；手机未登录时扫码会先引导登录管理员账号，登录后自动回到确认。生成二维码、扫码确认与扫码登录都会记入操作日志。注意：管理员电脑需保持管理员版运行且防火墙已允许，手机与电脑须在同一局域网。"],
+
 ["主题与透明度","左侧「主题」大菜单下两个子目录：主题颜色（深绿/深蓝/紫晶/墨黑/暖橙5种，侧栏/登录页/背景同步变色）；透明度调节（滑杆30–100%，越低卡片/首页四卡/顶部栏越透、模糊越强，输入框保持不透）。主题设置随数据文件与云盘备份保存，恢复备份后主题跟着回来。"],
 ["数据文件（缓存位置）","登录页与首页都有「数据文件」卡，登录前即可加载。点「指定数据文件位置」选一个 JSON 文件（如 D 盘），之后每次保存自动写入；关闭再打开时在登录页点「加载数据文件」授权一次即可恢复全部数据，再用文件里的账号登录；换电脑/清浏览器缓存后先点「打开已有数据文件」选文件。状态分三种：未指定（数据只存浏览器缓存，换浏览器/清缓存会丢）；已指定未授权（自动写入暂停，请先点「加载数据文件」授权恢复再录入）；已授权同步中（保存自动写入，显示最近写入时间）。需电脑版 Chrome/Edge。"],
 ["首页财务指标","首页指标面板按当前账套与月份计算：货币资金、应收账款、存货、固定资产账面价值、应付账款、应交税费、营业收入、净利润；综合税负率=销项税额/营业收入。"],
@@ -1002,7 +1099,7 @@ function openModal(t,html){document.getElementById("modalTitle").textContent=t;
  document.getElementById("modalBody").innerHTML=html;
  document.getElementById("modal").style.display="flex"}
 function closeModal(){document.getElementById("modal").style.display="none"}
-var DEV_DOC="夏种财务 开发者文档\n版本：v0.5.8 服务器版（2026-12-21）\n开发进度：\nv0.5.8 EXE版 网盘同步文件夹自动探测（Han 2026-12-21 同意）：管理员版「设置」新增缓存同步——自动探测本机百度网盘/微云/夸克/阿里云盘同步文件夹，探测到一键选用，探测不到可手动填写路径；选定后每次保存自动把整库快照（与 HTML 版缓存文件同格式）写入同步文件夹的「夏种财务缓存.json」，由网盘客户端自动同步上传；设置页显示同步状态与最近写入时间，员工版只读查看。字段与 HTML 版 v0.5.4 缓存设置（syncMode/syncConfirmed/syncFolderNote）对齐。\n"+
+var DEV_DOC="夏种财务 开发者文档\n版本：v0.5.9 服务器版（2026-12-21）\n开发进度：\nv0.5.9 EXE版 二维码扫描登录+局域网入口（Han 2026-12-21 要求）：管理员版「设置」新增「局域网入口」卡——显示本机局域网地址与二维码，员工手机连同一 WiFi 扫码即可打开登录页；「员工」页每行新增「登录二维码」按钮，管理员生成一次性登录二维码（5 分钟有效、用后失效、停用账号失效，生成与扫码登录均记日志），员工扫码后自动以本人身份登录，无需输密码。\nv0.5.8 EXE版 网盘同步文件夹自动探测（Han 2026-12-21 同意）：管理员版「设置」新增缓存同步——自动探测本机百度网盘/微云/夸克/阿里云盘同步文件夹，探测到一键选用，探测不到可手动填写路径；选定后每次保存自动把整库快照（与 HTML 版缓存文件同格式）写入同步文件夹的「夏种财务缓存.json」，由网盘客户端自动同步上传；设置页显示同步状态与最近写入时间，员工版只读查看。字段与 HTML 版 v0.5.4 缓存设置（syncMode/syncConfirmed/syncFolderNote）对齐。\n"+
 "v0.5.7 EXE版同步HTML v0.5.2：删除账套修复（删除正在编辑的账套后保存不再报错无反应，删除当前账套自动切换下一个，确认输入忽略首尾空格）。\n"+
 "v0.5.6 EXE版同步HTML v0.5.1：账套删除按钮（管理员双重确认）。\n" +
 "v0.5.1 删除账套（Han 2026-12-20 反馈：账套不能删除）：账套列表新增「删除」按钮（仅管理员），双重确认（弹窗+输入公司全称）后删除账套及其全部数据，记入操作日志；删除前建议先备份。\n" +
@@ -1099,10 +1196,11 @@ function vLogin(){document.body.classList.add("notlogin");
  document.getElementById("view").innerHTML=
  '<div class="card loginwrap" style="margin-bottom:14px"><h2 style="text-align:center;font-size:24px">夏种财务</h2>'+
  '<p style="text-align:center;color:#64748b;margin:0 0 14px">本地多账套版 · 请登录</p><div id="loginMsg"></div>'+
+ (SERVER?'<div class="row" style="margin-bottom:12px"><button id="tabAcct" class="btn" style="flex:1" onclick="scanTab(false)">账号登录</button><button id="tabScan" class="btn2" style="flex:1" onclick="scanTab(true)">管理员扫码登录</button></div><div id="paneScan" style="display:none"><div class="qrbox" id="scanQr"></div><p style="text-align:center;font-size:13px;color:#64748b">管理员用手机扫码，在手机上确认后本机自动登录<br>二维码 <b id="scanLeft">120</b> 秒内有效</p><div id="scanMsg"></div><div class="row"><button class="btn2" style="flex:1" onclick="scanStart()">刷新二维码</button></div></div><div id="paneAcct">':"")+
  '<label>账号<input id="lgUser" value="hecunzhen" placeholder="如 hecunzhen" autocomplete="username"></label>'+
  '<label style="margin-top:10px">密码<span class="pwwrap"><input id="lgPass" type="password" placeholder="请输入密码" autocomplete="current-password"><button type="button" onclick="togglePw(\'lgPass\',this)">显示</button></span></label>'+
  '<button class="btn" style="width:100%;margin-top:16px;background:linear-gradient(135deg,#16a34a,#0b4d33)" onclick="doLogin()">'+
- '<span class="bi-en">Login</span><span class="bi-zh">登 录</span></button>'+
+ '<span class="bi-en">Login</span><span class="bi-zh">登 录</span></button>'+(SERVER?"</div>":"")+
  '<p style="font-size:13px;color:#64748b">初始管理员：hecunzhen / nan•••（登录后请在「设置」里修改密码）<br>'+
  '示例员工：zhangsan / 123456（张三）、lisi / 123456（李四）<br>'+
  '本地多账套版：数据存本机浏览器，10 人在本机轮流登录使用。</p>'+
@@ -1319,7 +1417,7 @@ function exportEmployees(onlyUser){if(me.role!=="admin")return alert("仅管理�
  if(!users.length)return alert("未找到该员工");
  var uids=users.map(function(u){return u.id});
  var books=DB.books.filter(function(b){return !onlyUser||b.assignees.some(function(a){return uids.indexOf(a)>=0})});
- var pack={app:"夏种财务",type:"employees",version:"v0.5.8 EXE版 网盘同步文件夹自动探测（Han 2026-12-21 同意）：管理员版「设置」新增缓存同步——自动探测本机百度网盘/微云/夸克/阿里云盘同步文件夹，探测到一键选用，探测不到可手动填写路径；选定后每次保存自动把整库快照（与 HTML 版缓存文件同格式）写入同步文件夹的「夏种财务缓存.json」，由网盘客户端自动同步上传；设置页显示同步状态与最近写入时间，员工版只读查看。字段与 HTML 版 v0.5.4 缓存设置（syncMode/syncConfirmed/syncFolderNote）对齐。\nv0.5.7 EXE版同步HTML v0.5.2：删除账套修复（删除正在编辑的账套后保存不再报错无反应，删除当前账套自动切换下一个，确认输入忽略首尾空格）。\n" +
+ var pack={app:"夏种财务",type:"employees",version:"v0.5.9 EXE版 二维码扫描登录+局域网入口（Han 2026-12-21 要求）：管理员版「设置」新增「局域网入口」卡——显示本机局域网地址与二维码，员工手机连同一 WiFi 扫码即可打开登录页；「员工」页每行新增「登录二维码」按钮，管理员生成一次性登录二维码（5 分钟有效、用后失效、停用账号失效，生成与扫码登录均记日志），员工扫码后自动以本人身份登录，无需输密码。\nv0.5.8 EXE版 网盘同步文件夹自动探测（Han 2026-12-21 同意）：管理员版「设置」新增缓存同步——自动探测本机百度网盘/微云/夸克/阿里云盘同步文件夹，探测到一键选用，探测不到可手动填写路径；选定后每次保存自动把整库快照（与 HTML 版缓存文件同格式）写入同步文件夹的「夏种财务缓存.json」，由网盘客户端自动同步上传；设置页显示同步状态与最近写入时间，员工版只读查看。字段与 HTML 版 v0.5.4 缓存设置（syncMode/syncConfirmed/syncFolderNote）对齐。\nv0.5.7 EXE版同步HTML v0.5.2：删除账套修复（删除正在编辑的账套后保存不再报错无反应，删除当前账套自动切换下一个，确认输入忽略首尾空格）。\n" +
 "v0.5.6 EXE版同步HTML v0.5.1：账套删除按钮（管理员双重确认）。\n" +
 "v0.5.1 删除账套（Han 2026-12-20 反馈：账套不能删除）：账套列表新增「删除」按钮（仅管理员），双重确认（弹窗+输入公司全称）后删除账套及其全部数据，记入操作日志；删除前建议先备份。\n" +
 "v0.5.0 登录页接收文件+连接聊天（Han 2026-12-20 要求）：登录页文件接收卡上移至数据文件卡上方；新增连接聊天——填账号密码连接管理员服务器后，不进软件即可在登录页群聊/私聊收发消息。\n" +
@@ -1439,9 +1537,46 @@ function vSettings(){document.getElementById("view").innerHTML=
  '<label>新密码<input id="cpNew" type="password" placeholder="至少 6 位"></label>'+
  '<label>确认新密码<input id="cpNew2" type="password" placeholder="再输入一次"></label></div>'+
  '<div id="cpMsg"></div><div class="row" style="margin-top:12px"><button class="btn2" onclick="doChangePass()">修改密码</button></div></div>'+
+ '<div id="lanCard"></div>'+
  '<div id="syncCard"></div>'+
  '<div class="card"><h2>其他设置</h2><div class="row"><button class="btn2" onclick="go(\'theme\')">主题颜色与透明度</button>'+
- '<button class="btn2" onclick="go(\'help\')">帮助文档</button></div></div>';loadSyncCard()}
+ '<button class="btn2" onclick="go(\'help\')">帮助文档</button></div></div>';loadLanCard();loadSyncCard()}
+var LAN_ST=null,LAN_BASE="";
+function loadLanCard(){var el=document.getElementById("lanCard");if(!el)return;
+ if(!SERVER){el.innerHTML="";return}
+ el.innerHTML='<div class="card"><h2>局域网入口（手机扫码打开）</h2><p>正在读取局域网地址…</p></div>';
+ api("/api/lan").then(function(r){if(!r.ok){el.innerHTML='<div class="card"><h2>局域网入口（手机扫码打开）</h2>'+msg(r.err||"读取失败","err")+"</div>";return}
+  LAN_ST=r;LAN_BASE=(r.urls&&r.urls[0])||"";drawLanCard()}).catch(function(){el.innerHTML='<div class="card"><h2>局域网入口（手机扫码打开）</h2>'+msg("连接服务器失败","err")+"</div>"})}
+function drawLanCard(){var el=document.getElementById("lanCard");if(!el||!LAN_ST)return;
+ var urls=LAN_ST.urls||[];
+ var h='<div class="card"><h2>局域网入口（手机扫码打开）</h2>';
+ if(!urls.length){h+=msg("未探测到局域网地址：请确认本机已连接 WiFi/网线，或在员工设备浏览器手动输入本机 IP 地址（如 http://192.168.1.10:8765）。","err")+"</div>";el.innerHTML=h;return}
+ h+='<p>员工手机连接<b>同一 WiFi</b>后，扫下方二维码或在浏览器打开地址，即可进入登录页：</p>';
+ h+='<p style="font-size:17px"><b>'+esc(LAN_BASE)+'</b></p>';
+ if(urls.length>1){h+='<div class="row"><label>本机多个网卡地址<select id="lanSel" onchange="lanPick(this.value)">'+
+  urls.map(function(u){return '<option value="'+esc(u)+'"'+(u===LAN_BASE?" selected":"")+'>'+esc(u)+"</option>"}).join("")+"</select></label></div>"}
+ h+='<div class="qrbox" id="lanQr">'+(LAN_ST.qrSvg||"")+"</div>";
+ h+='<p style="font-size:13px;color:#64748b">扫码后用自己的账号密码登录；免密登录请管理员在「员工」页为员工生成「登录二维码」。管理员电脑需保持管理员版运行，首次运行防火墙弹窗请点「允许访问」。</p></div>';
+ el.innerHTML=h}
+function lanPick(u){LAN_BASE=u;
+ var q=document.getElementById("lanQr");
+ if(q)q.innerHTML='<img alt="局域网入口二维码" style="width:220px;height:220px" src="/api/qr/image?text='+encodeURIComponent(u)+'&t='+Date.now()+'">';
+ var b=document.querySelector("#lanCard p b");if(b)b.textContent=u}
+function qrPanel(username){if(me.role!=="admin")return alert("仅管理员可生成登录二维码");
+ var u=DB.users.find(function(x){return x.username===username});if(!u)return;
+ if(!u.enabled)return alert("该账号已停用，不能生成登录二维码");
+ document.getElementById("view").innerHTML='<div class="card"><h2>登录二维码 · '+esc(u.name)+'（'+esc(u.username)+'）</h2><div id="qrMsg"><p>正在生成…</p></div>'+
+ '<div class="qrbox" id="qrBox"></div>'+
+ '<p style="font-size:13px;color:#64748b">让员工用手机扫码（手机需连接同一 WiFi），扫码后自动以该员工身份登录。二维码 <b>5 分钟有效、只能用一次</b>，过期或用后请重新生成。</p>'+
+ '<div class="row"><button class="btn2" onclick="qrPanel(\''+esc(u.username)+'\')">重新生成</button>'+
+ '<button class="btn2" onclick="vUsers()">返回员工列表</button></div></div>';
+ api("/api/qr/create",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({username:u.username,base:LAN_BASE})}).then(function(r){
+  var m=document.getElementById("qrMsg"),q=document.getElementById("qrBox");
+  if(!r.ok){if(m)m.innerHTML=msg(r.err||"生成失败","err");return}
+  if(q)q.innerHTML=r.qrSvg||"";
+  if(m)m.innerHTML=msg("已生成，5 分钟内有效。扫码地址："+r.url,"ok");
+  logAct("生成登录二维码","为 "+u.name+"（"+u.username+"）生成一次性登录二维码");save()}).catch(function(){
+  var m=document.getElementById("qrMsg");if(m)m.innerHTML=msg("连接服务器失败","err")})}
 var SYNC_ST=null;
 function syncStatusText(c){if(!c)return "未设置";
  if(c.syncMode==="sync"&&c.syncConfirmed)return "已开启（"+(c.cloudName||"网盘")+"同步文件夹自动同步）";
@@ -1521,6 +1656,7 @@ function vUsers(){if(me.role!=="admin")return alert("仅管理员可管理员工
    '<button class="btn2" onclick="resetPass(\''+u.id+'\')">重置密码</button> '+
    '<button class="btn2" onclick="exportEmployees(\''+esc(u.username)+'\')">导出数据包</button> '+
    '<button class="btn2" onclick="assignPanel(\''+u.id+'\')">分配账套</button> '+
+   (SERVER&&u.enabled?'<button class="btn2" onclick="qrPanel(\''+esc(u.username)+'\')">登录二维码</button> ':"")+
    '<button class="btn2" onclick="viewPass(\''+u.id+'\')">查看密码</button> '+
    '<button class="btn2 danger" onclick="delUser(\''+u.id+'\')">删除</button></td></tr>'}).join("")+
  '</tbody></table></div></div>'}

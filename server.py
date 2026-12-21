@@ -1,9 +1,9 @@
-# 夏种财务 管理员版服务器 (Python 标准库, 无第三方依赖)
-import json, os, sys, time, hashlib, secrets, threading, mimetypes, base64
+# 夏种财务 管理员版服务器 (Python 标准库 + qrcode 二维码生成, 无其他第三方依赖)
+import json, os, sys, time, hashlib, secrets, threading, mimetypes, base64, socket, io
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import urlparse, parse_qs, unquote, quote
 
-APP_VERSION = 'v0.5.8'
+APP_VERSION = 'v0.5.9'
 
 BASE = os.path.dirname(os.path.abspath(sys.executable if getattr(sys,'frozen',False) else __file__))
 def _writable(d):
@@ -141,7 +141,7 @@ def sync_enabled():
 def cache_snapshot_text():
     # 与 HTML 版 filePayload 同格式: {app,version,savedAt,theme?,db}
     payload={'app':'夏种财务',
-             'version':'v0.5.8 EXE版 网盘同步文件夹自动探测: 管理员版设置页自动探测百度网盘/微云/夸克/阿里云盘同步文件夹, 选定后每次保存自动写入本缓存文件, 网盘客户端自动同步上传。',
+             'version':'v0.5.9 EXE版 二维码扫描登录+局域网入口: 设置页显示局域网地址与二维码, 管理员可在员工页为员工生成一次性登录二维码(5分钟有效), 员工手机扫码自动登录。v0.5.8 网盘同步文件夹自动探测: 选定同步文件夹后每次保存自动写入本缓存文件, 网盘客户端自动同步上传。',
              'savedAt':time.strftime('%Y-%m-%dT%H:%M:%S.000Z',time.gmtime()),
              'db':DB}
     if isinstance(DB.get('theme'),dict): payload['theme']=DB['theme']
@@ -195,6 +195,77 @@ def find_user(name):
         if u['username'].lower()==str(name).lower(): return u
     return None
 
+# ---------- 局域网入口 + 二维码扫描登录 (v0.5.9) ----------
+qr_tokens = {}  # token -> {username, exp, used}
+QR_TTL = int(os.environ.get('XZC_QR_TTL','300'))  # 一次性登录令牌有效期 5 分钟
+
+def get_lan_ips():
+    """探测本机局域网 IPv4 地址列表 (去重, 私有网段优先)"""
+    ips=[]
+    # UDP connect 技巧: 取默认出口网卡地址 (不真正发包)
+    try:
+        s=socket.socket(socket.AF_INET,socket.SOCK_DGRAM); s.settimeout(0.5)
+        s.connect(('8.8.8.8',80)); ip=s.getsockname()[0]; s.close()
+        if ip and not ip.startswith('127.'): ips.append(ip)
+    except Exception: pass
+    try:
+        for info in socket.getaddrinfo(socket.gethostname(),None,socket.AF_INET):
+            ip=info[4][0]
+            if ip and not ip.startswith('127.') and ip not in ips: ips.append(ip)
+    except Exception: pass
+    def prio(ip):
+        if ip.startswith('192.168.'): return 0
+        if ip.startswith('10.'): return 1
+        if ip.startswith('172.'): return 2
+        return 3
+    ips.sort(key=prio)
+    return ips
+
+def lan_urls():
+    return ['http://%s:%d' % (ip,PORT) for ip in get_lan_ips()]
+
+def make_qr_svg(text):
+    """生成二维码 SVG 字符串; qrcode 库缺失时返回空串"""
+    try:
+        import qrcode
+        import qrcode.image.svg
+        img=qrcode.make(text,image_factory=qrcode.image.svg.SvgPathImage,border=2)
+        buf=io.BytesIO(); img.save(buf)
+        return buf.getvalue().decode('utf-8')
+    except Exception:
+        return ''
+
+def server_log(username,name,action,detail):
+    DB.setdefault('logs',[]).append({'t':time.strftime('%Y-%m-%dT%H:%M:%S.000Z',time.gmtime()),
+        'user':username,'name':name,'book':'-','action':action,'detail':detail})
+    if len(DB['logs'])>3000: DB['logs']=DB['logs'][-3000]
+    save_db(DB)
+
+def cleanup_qr_tokens():
+    now=time.time()
+    for t in [t for t,v in qr_tokens.items() if v['exp']<now or v.get('used')]:
+        qr_tokens.pop(t,None)
+
+# ---------- 管理员扫码登录 (v0.5.9 追加) ----------
+# 网页登录页请求扫码会话 -> 显示二维码 -> 管理员手机扫码打开确认页
+# -> 输管理员密码(或已登录管理员一键)确认 -> 网页端轮询到授权自动登录
+scan_sessions = {}  # code -> {exp, status: pending/authorized, username, session_token}
+SCAN_TTL = int(os.environ.get('XZC_SCAN_TTL','120'))  # 扫码码 2 分钟有效
+
+def cleanup_scan_sessions():
+    now=time.time()
+    for c in [c for c,v in scan_sessions.items() if v['exp']<now]:
+        scan_sessions.pop(c,None)
+
+def request_base(handler):
+    """二维码里的地址: 优先用请求 Host(非回环时), 否则用本机局域网 IP"""
+    host=(handler.headers.get('Host','') or '').strip()
+    hostname=host.split(':')[0].lower()
+    if hostname and hostname not in ('127.0.0.1','localhost','::1'):
+        return 'http://'+host
+    urls=lan_urls()
+    return urls[0] if urls else ('http://'+host if host else 'http://127.0.0.1:%d'%PORT)
+
 class H(BaseHTTPRequestHandler):
     def log_message(self,*a): pass
     def send_json(self,obj,code=200):
@@ -214,8 +285,43 @@ class H(BaseHTTPRequestHandler):
             else: self.send_json({'ok':False,'err':'ui missing'},500)
             return
         if p=='/api/health': return self.send_json({'ok':True,'app':'夏种财务管理员版服务器','version':APP_VERSION,'rev':DB.get('rev',0)})
+        if p=='/api/qr/login':
+            q=parse_qs(u.query); tok=q.get('token',[''])[0]
+            with lock:
+                cleanup_qr_tokens()
+                rec=qr_tokens.get(tok)
+                if not rec: return self.send_json({'ok':False,'err':'二维码已失效或不存在，请联系管理员重新生成'})
+                if rec.get('used'): return self.send_json({'ok':False,'err':'该二维码已被使用，请联系管理员重新生成'})
+                if rec['exp']<time.time():
+                    qr_tokens.pop(tok,None)
+                    return self.send_json({'ok':False,'err':'二维码已过期（5分钟有效），请联系管理员重新生成'})
+                user=find_user(rec['username'])
+                if not user or not user['enabled']:
+                    qr_tokens.pop(tok,None)
+                    return self.send_json({'ok':False,'err':'账号已停用，无法扫码登录'})
+                rec['used']=True; qr_tokens.pop(tok,None)
+                stok=secrets.token_hex(24); sessions[stok]={'username':user['username'],'exp':time.time()+86400*7}
+                server_log(user['username'],user['name'],'扫码登录','二维码扫描登录成功')
+            return self.send_json({'ok':True,'token':stok,'user':{'username':user['username'],'name':user['name'],'role':user['role'],'mustChange':user['mustChange'],'perms':user['perms']}})
+        if p=='/api/scan/status':
+            q=parse_qs(u.query); code=q.get('code',[''])[0]
+            with lock:
+                cleanup_scan_sessions()
+                rec=scan_sessions.get(code)
+                if not rec: return self.send_json({'ok':False,'status':'expired','err':'扫码码已过期或不存在，请刷新二维码'})
+                if rec['status']!='authorized':
+                    return self.send_json({'ok':True,'status':'pending'})
+                stok=rec['session_token']; uname=rec['username']
+                scan_sessions.pop(code,None)  # 单次领取, 领取后作废
+                user=find_user(uname)
+            return self.send_json({'ok':True,'status':'authorized','token':stok,
+                'user':{'username':user['username'],'name':user['name'],'role':user['role'],'mustChange':user['mustChange'],'perms':user['perms']}})
         me=auth(self)
         if not me: return self.send_json({'ok':False,'err':'未登录'},401)
+        if p=='/api/whoami':
+            u0=find_user(me)
+            if not u0: return self.send_json({'ok':False,'err':'未登录'},401)
+            return self.send_json({'ok':True,'user':{'username':u0['username'],'name':u0['name'],'role':u0['role'],'enabled':u0['enabled']}})
         if p=='/api/db':
             with lock: return self.send_json({'ok':True,'rev':DB.get('rev',0),'db':DB})
         if p=='/api/chat':
@@ -226,6 +332,17 @@ class H(BaseHTTPRequestHandler):
             return self.send_json({'ok':True,'files':DB.get('files',[])})
         if p=='/api/sync/status':
             return self.send_json({'ok':True,'config':sync_public_cfg(),'candidates':detect_sync_folders()})
+        if p=='/api/lan':
+            urls=lan_urls()
+            return self.send_json({'ok':True,'ips':get_lan_ips(),'urls':urls,'port':PORT,
+                'qrSvg':make_qr_svg(urls[0]) if urls else ''})
+        if p=='/api/qr/image':
+            q=parse_qs(u.query); text=q.get('text',[''])[0][:500]
+            svg=make_qr_svg(text)
+            if not svg: return self.send_json({'ok':False,'err':'二维码生成失败（缺少 qrcode 库）'},500)
+            b=svg.encode('utf-8')
+            self.send_response(200); self.send_header('Content-Type','image/svg+xml; charset=utf-8')
+            self.send_header('Content-Length',str(len(b))); self.end_headers(); self.wfile.write(b); return
         if p=='/api/files/download':
             q=parse_qs(u.query); fid=q.get('id',[''])[0]
             meta=next((f for f in DB.get('files',[]) if f['id']==fid),None)
@@ -248,6 +365,41 @@ class H(BaseHTTPRequestHandler):
             if not user['enabled']: return self.send_json({'ok':False,'err':'账号已停用'})
             tok=secrets.token_hex(24); sessions[tok]={'username':user['username'],'exp':time.time()+86400*7}
             return self.send_json({'ok':True,'token':tok,'user':{'username':user['username'],'name':user['name'],'role':user['role'],'mustChange':user['mustChange'],'perms':user['perms']}})
+        if p=='/api/scan/new':
+            with lock:
+                cleanup_scan_sessions()
+                code=secrets.token_urlsafe(16)
+                scan_sessions[code]={'exp':time.time()+SCAN_TTL,'status':'pending','username':'','session_token':''}
+                url=request_base(self)+'/?scanconfirm='+code
+            return self.send_json({'ok':True,'code':code,'url':url,'qrSvg':make_qr_svg(url),'expiresIn':SCAN_TTL})
+        if p=='/api/scan/confirm':
+            try: body=json.loads(self.read_body() or b'{}')
+            except Exception: body={}
+            code=str(body.get('code',''))
+            with lock:
+                cleanup_scan_sessions()
+                rec=scan_sessions.get(code)
+                if not rec: return self.send_json({'ok':False,'err':'扫码码已过期或不存在，请在电脑端刷新二维码'})
+                if rec['status']=='authorized': return self.send_json({'ok':False,'err':'该扫码码已被确认，不能重复使用'})
+                admin=None
+                me0=auth(self)
+                if me0:
+                    u0=find_user(me0)
+                    if u0 and u0.get('role')=='admin' and u0['enabled']: admin=u0
+                if not admin:
+                    pw=str(body.get('password',''))
+                    uname=str(body.get('username','')).strip()
+                    cands=[u for u in DB['users'] if u.get('role')=='admin' and u['enabled']
+                           and (not uname or u['username'].lower()==uname.lower())]
+                    for u in cands:
+                        if u['pass']==hash_pw(pw): admin=u; break
+                if not admin:
+                    server_log(str(body.get('username','')) or '-','-','扫码确认失败','管理员密码不正确或非管理员账号')
+                    return self.send_json({'ok':False,'err':'管理员密码不正确'})
+                stok=secrets.token_hex(24); sessions[stok]={'username':admin['username'],'exp':time.time()+86400*7}
+                rec['status']='authorized'; rec['username']=admin['username']; rec['session_token']=stok
+                server_log(admin['username'],admin['name'],'扫码确认登录','管理员手机扫码确认，电脑端自动登录')
+            return self.send_json({'ok':True,'msg':'已确认，电脑端将自动登录'})
         me=auth(self)
         if not me: return self.send_json({'ok':False,'err':'未登录'},401)
         if p=='/api/db':
@@ -314,6 +466,24 @@ class H(BaseHTTPRequestHandler):
             if not u0 or u0.get('role')!='admin': return self.send_json({'ok':False,'err':'仅管理员可操作'})
             ok,err=write_cache_snapshot()
             return self.send_json({'ok':ok,'err':err,'config':sync_public_cfg()})
+        if p=='/api/qr/create':
+            u0=find_user(me)
+            if not u0 or u0.get('role')!='admin': return self.send_json({'ok':False,'err':'仅管理员可生成登录二维码'})
+            try: body=json.loads(self.read_body() or b'{}')
+            except Exception: body={}
+            user=find_user(body.get('username',''))
+            if not user: return self.send_json({'ok':False,'err':'账号不存在'})
+            if not user['enabled']: return self.send_json({'ok':False,'err':'账号已停用，不能生成登录二维码'})
+            with lock:
+                cleanup_qr_tokens()
+                tok=secrets.token_urlsafe(24)
+                qr_tokens[tok]={'username':user['username'],'exp':time.time()+QR_TTL,'used':False}
+                urls=lan_urls()
+                base=str(body.get('base','')).strip() or (urls[0] if urls else 'http://127.0.0.1:%d'%PORT)
+                login_url=base+'/?qr='+tok
+                server_log(me,u0['name'],'生成登录二维码','为 '+user['name']+'（'+user['username']+'）生成一次性登录二维码')
+            return self.send_json({'ok':True,'url':login_url,'qrSvg':make_qr_svg(login_url),
+                'username':user['username'],'name':user['name'],'expiresIn':QR_TTL})
         if p=='/api/logout':
             sessions.pop(self.headers.get('X-Token',''),None); return self.send_json({'ok':True})
         return self.send_json({'ok':False,'err':'not found'},404)

@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>夏种财务 v0.5.8 本地多账套版</title></head><body><style>
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>夏种财务 v0.6.0 本地多账套版</title></head><body><style>
 *{box-sizing:border-box}body{margin:0;font-family:"Microsoft YaHei",system-ui,sans-serif;background:linear-gradient(160deg,var(--bg1,#eef2ff),var(--bg2,#f8fafc));color:#1e293b}
 .appwrap{max-width:1080px;margin:0 auto;padding:14px}
 .hdr{background:linear-gradient(120deg,#1d4ed8,#7c3aed);color:#fff;border-radius:18px;padding:18px 20px;box-shadow:0 8px 24px rgba(37,99,235,.25)}
@@ -38,7 +38,7 @@ pre{white-space:pre-wrap;font-family:inherit;line-height:1.7}
 .chkrow{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
 .chkrow label{flex-direction:row;align-items:center;gap:5px;font-size:14px;color:#1e293b}
 @media print{body{background:#fff}.nav,.noprint{display:none!important}.appwrap{max-width:none}}
-.sidebar{position:fixed;left:0;top:0;bottom:0;width:196px;background:linear-gradient(180deg,var(--side1,#06281c),var(--side2,#0b4d33));color:#e7f5ee;z-index:40;overflow-y:auto}
+.sidebar{position:fixed;left:0;top:0;bottom:0;width:196px;background:linear-gradient(180deg,var(--side2,#0b4d33),var(--side1,#06281c));color:#e7f5ee;z-index:40;overflow-y:auto}
 .logo{font-size:24px;font-weight:800;padding:18px 18px 12px;letter-spacing:2px}.logo .ver{font-size:11px;background:var(--accent,#16a34a);color:#fff;border-radius:6px;padding:2px 6px;margin-left:8px;letter-spacing:0;vertical-align:middle}
 .sidebar .nav{display:flex;flex-direction:column;gap:2px;margin:6px 0}
 .sidebar .btn{background:transparent;box-shadow:none;border-radius:0;min-height:46px;flex-direction:row;justify-content:flex-start;padding:10px 18px;gap:10px;color:#d7ece1}
@@ -118,7 +118,7 @@ body.mobile #mobileBar{display:flex;position:fixed;left:0;right:0;bottom:0;z-ind
 @media print{#mobileBar{display:none!important}}
 
 </style>
-<div class="sidebar"><div class="logo">夏种财务<span class="ver">HTML网络版</span></div><div class="nav" id="nav"></div></div>
+<div class="sidebar"><div class="logo">夏种财务<span class="ver">HTML版 v0.6.0</span></div><div class="nav" id="nav"></div></div>
 <div class="mainwrap">
 <div class="topbar2"><select id="bookSel" onchange="switchBook(this.value)"></select>
 <label class="mlab"><input type="month" id="topMonth" onchange="curMonth=this.value;go(curView)"></label>
@@ -276,18 +276,18 @@ function renderHdr(){var b=curBook();
   '<button onclick="go(\'bookset\')">切换账套</button>'+
   '<button onclick="changePass()">修改密码</button>'+
   '<button onclick="logout()">退出登录</button>'):""}
-var NAV=[["home","Home","首页"],["bookset","Account Sets","账套"],["voucher","Voucher","凭证"],["books","Books","账簿"],["report","Reports","报表"],["invoice","Invoice","发票"],["subject","Subjects","科目"],["close","Closing","结账"],["users","Staff","员工"],["logs","Logs","日志"],["chat","Chat","聊天文件"],["settings","Settings","设置"],["theme","Theme","主题"],["help","Help","帮助"]];
+var NAV=[["home","Home","首页"],["bookset","Account Sets","账套"],["voucher","Voucher","凭证"],["books","Books","账簿"],["report","Reports","报表"],["invoice","Invoice","发票"],["subject","Subjects","科目"],["close","Closing","结账"],["assets","Fixed Assets","固定资产"],["cashier","Cashier","出纳管理"],["aux","Auxiliary","辅助核算"],["ar","Receivables","往来管理"],["stock","Inventory","库存"],["payroll","Payroll","工资"],["tax","Tax","税务"],["budget","Budget","预算"],["expense","Expense","费用报销"],["contract","Contracts","合同管理"],["approve","Approval","审批流"],["import","Data Import","数据接口"],["users","Staff","员工"],["logs","Logs","日志"],["chat","Chat","聊天文件"],["settings","Settings","设置"],["theme","Theme","主题"],["help","Help","帮助"]];
 function renderNav(){var nav=NAV.filter(function(n){
   if(!me)return false;
   if((n[0]==="users"||n[0]==="logs")&&me.role!=="admin")return false;
   return true});
  document.getElementById("nav").innerHTML=nav.map(function(n){
- var IC={home:"🏠",bookset:"📚",voucher:"🧾",books:"📒",report:"📊",invoice:"🎫",subject:"🗂",close:"🔒",users:"👥",logs:"📝",chat:"💬",settings:"⚙",theme:"🎨",help:"❓"};
+ var IC={home:"🏠",bookset:"📚",voucher:"🧾",books:"📒",report:"📊",invoice:"🎫",subject:"🗂",close:"🔒",assets:"🏭",cashier:"🧮",aux:"🧩",ar:"🤝",stock:"📦",payroll:"💰",tax:"🧾",budget:"🎯",expense:"🧧",contract:"📜",approve:"✅",import:"🔌",users:"👥",logs:"📝",chat:"💬",settings:"⚙",theme:"🎨",help:"❓"};
  return '<button class="btn'+(curView===n[0]?" on":"")+'" onclick="go(\''+n[0]+'\')"><span>'+(IC[n[0]]||"•")+'</span><span class="bi-en">'+n[1]+'</span><span class="bi-zh">'+n[2]+'</span></button>'}).join("")}
 function go(v){if(!me){renderNav();vLogin();renderFileStatus();hideCacheSetup();renderCacheHint();return}
 
  if(!curBook()&&v!=="bookset"&&v!=="users"&&v!=="logs"&&v!=="help"&&v!=="changepass"&&v!=="chat"&&v!=="settings")v="bookset";
- curView=v;renderNav();({home:vHome,bookset:vBookset,voucher:vVoucher,books:vBooks,report:vReport,invoice:vInvoice,subject:vSubject,close:vClose,users:vUsers,logs:vLogs,chat:vChat,settings:vSettings,theme:vTheme,help:vHelp,changepass:function(){vChangePass(!!(me&&me.mustChange))}}[v]||vHome)();
+ curView=v;renderNav();({home:vHome,bookset:vBookset,voucher:vVoucher,books:vBooks,report:vReport,invoice:vInvoice,subject:vSubject,close:vClose,assets:vAssets,cashier:vCashier,aux:vAux,ar:vAr,stock:vStock,payroll:vPayroll,tax:vTax,budget:vBudget,expense:vExpense,contract:vContract,approve:vApprove,import:vImport,users:vUsers,logs:vLogs,chat:vChat,settings:vSettings,theme:vTheme,help:vHelp,changepass:function(){vChangePass(!!(me&&me.mustChange))}}[v]||vHome)();
  applyTheme();renderFileStatus();maybeShowCacheSetup();renderCacheHint();window.scrollTo(0,0)}
 function msg(t,cls){return '<div class="msg '+(cls||"")+'">'+esc(t)+'</div>'}
 function download(name,text,type){var b=new Blob(["\ufeff"+text],{type:type||"text/plain;charset=utf-8"});
@@ -425,7 +425,14 @@ var THEMES=[
  {id:"blue",name:"深蓝",side1:"#0a1f44",side2:"#1d4ed8",accent:"#38bdf8",bg1:"#dbeafe",bg2:"#eff6ff"},
  {id:"purple",name:"紫晶",side1:"#2e1065",side2:"#7c3aed",accent:"#c084fc",bg1:"#ede9fe",bg2:"#f5f3ff"},
  {id:"black",name:"墨黑",side1:"#0f172a",side2:"#334155",accent:"#fbbf24",bg1:"#e2e8f0",bg2:"#f8fafc"},
- {id:"orange",name:"暖橙",side1:"#431407",side2:"#c2410c",accent:"#fb923c",bg1:"#ffedd5",bg2:"#fff7ed"}];
+ {id:"orange",name:"暖橙",side1:"#431407",side2:"#c2410c",accent:"#fb923c",bg1:"#ffedd5",bg2:"#fff7ed"},
+ {id:"ocean",name:"深海蓝",side1:"#082f49",side2:"#0369a1",accent:"#38bdf8",bg1:"#e0f2fe",bg2:"#f0f9ff"},
+ {id:"emerald",name:"翡翠绿",side1:"#022c22",side2:"#059669",accent:"#34d399",bg1:"#d1fae5",bg2:"#ecfdf5"},
+ {id:"wine",name:"酒红",side1:"#4c0519",side2:"#9f1239",accent:"#fb7185",bg1:"#ffe4e6",bg2:"#fff1f2"},
+ {id:"violet",name:"紫罗兰",side1:"#2e1065",side2:"#6d28d9",accent:"#a78bfa",bg1:"#ede9fe",bg2:"#f5f3ff"},
+ {id:"amber",name:"金黄",side1:"#451a03",side2:"#b45309",accent:"#fbbf24",bg1:"#fef3c7",bg2:"#fffbeb"},
+ {id:"pink",name:"粉红",side1:"#500724",side2:"#be185d",accent:"#f472b6",bg1:"#fce7f3",bg2:"#fdf2f8"},
+ {id:"slate",name:"石墨灰",side1:"#111827",side2:"#475569",accent:"#94a3b8",bg1:"#e2e8f0",bg2:"#f8fafc"}];
 function themePref(){try{return JSON.parse(localStorage.getItem("xhcw_theme")||"{}")}catch(e){return{}}}
 function applyTheme(){var t=themePref();var th=THEMES.find(function(x){return x.id===t.id})||THEMES[0];
  var av0=(t.alpha==null?100:+t.alpha);if(!(av0>=30))av0=30;if(av0>100)av0=100;
@@ -448,7 +455,7 @@ function vTheme(){var t=themePref();var alpha=t.alpha==null?100:t.alpha;
  document.getElementById("view").innerHTML=
  '<div class="card"><h2>主题</h2><p style="font-size:13px;color:#64748b;margin:0">大主题下两个子目录：先选主题颜色，再调透明度。设置会随数据文件/云盘备份一起保存，换设备恢复备份后主题跟着回来。</p>'+
  '<div class="subnav"><button data-sub="color" onclick="showThemeSub(\'color\')">主题颜色</button><button data-sub="alpha" onclick="showThemeSub(\'alpha\')">透明度调节</button></div>'+
- '<div id="themePanelColor"><h3>主题颜色（5种）</h3><div class="swatches">'+
+ '<div id="themePanelColor"><h3>主题颜色（12种）</h3><div class="swatches">'+
  THEMES.map(function(th){return '<div class="sw" data-theme="'+th.id+'" onclick="setTheme(\''+th.id+'\')" style="background:linear-gradient(135deg,'+th.side1+','+th.side2+')">'+th.name+'</div>'}).join("")+
  '</div><p style="font-size:13px;color:#64748b">点色块即切换：左侧栏、登录页、页面背景和强调色同步变色。</p></div>'+
  '<div id="themePanelAlpha"><h3>面板透明度</h3><div class="row"><input type="range" min="30" max="100" value="'+alpha+'" oninput="setAlpha(this.value)"><b id="alphaVal">'+alpha+'%</b>'+
@@ -1150,7 +1157,2654 @@ function xlsWrap(title,head,rowsHtml,cols){
  'table{border-collapse:collapse;font-family:SimSun,serif;font-size:13px}td,th{border:1px solid #333;padding:4px 8px}'+
  '.num{text-align:right}.hd{background:#dbe5f1;font-weight:bold;text-align:center}.txt{mso-number-format:"@"}'+
  '.sec{background:#dbe5f1;font-weight:bold}.tot{background:#dbe5f1}.ttl{font-size:20px;font-weight:bold;text-align:center;border:0}'+
- '.meta{border:0}</style></head><body><table>'+title+head+rowsHtml+'</table></body></html>'}
+ '.meta{border:0}</style></head><body><table>'+title+head+rowsHtml+'</table><script>
+/* ===== v0.6.0 part1.js ===== */
+/* ============================================================
+   夏种财务 HTML v0.6.0 功能模块第1部分
+   固定资产 / 出纳对账 / 辅助核算 / 凭证增强 / 账簿细化 / 报表扩展
+   依赖全局：S, DB, me, curMonth, curView, esc, money, r2, uid, save,
+   logAct, download, csv, openModal, closeModal, subjName, subjCalc,
+   monthActivity, balAt, monthOf, prevMonth, can, gate, go,
+   vVoucher / vBooks / vReport（原视图，本文件以 wrap 方式增强）, TYPE_NAME
+   全部为本地真实功能：数据存入当前账套 S，变更后 save() + logAct()。
+   ============================================================ */
+
+/* ---------- 1. 扩展数据与通用辅助 ---------- */
+var P1_EXT_ARRAYS = ["assets", "assetDepr", "bankStmts", "auxItems", "templates",
+  "stockItems", "stockMoves", "stocktakes", "payrolls", "budgets", "expenses",
+  "contracts", "approvals", "invChecks", "customReports"];
+
+/* 给当前账套补齐 v0.6.0 扩展数组（不存在才建，不覆盖已有数据） */
+function ensureExt() {
+  if (!S) return S;
+  P1_EXT_ARRAYS.forEach(function (k) { if (!Array.isArray(S[k])) S[k] = []; });
+  if (!Array.isArray(S.subjects)) S.subjects = [];
+  if (!Array.isArray(S.vouchers)) S.vouchers = [];
+  if (!Array.isArray(S.locked)) S.locked = [];
+  return S;
+}
+/* "2026-01" + n 个月（n 可为负） */
+function addMonths(ym, n) {
+  var y = +String(ym).slice(0, 4), m = +String(ym).slice(5, 7) - 1 + (+n || 0);
+  y += Math.floor(m / 12); m = ((m % 12) + 12) % 12;
+  return y + "-" + String(m + 1).padStart(2, "0");
+}
+/* 日期 -> 年月 "2026-01" */
+function ymOf(date) { return String(date || "").slice(0, 7); }
+function p1MonthEnd(ym) {
+  var y = +ym.slice(0, 4), m = +ym.slice(5, 7);
+  return ym + "-" + String(new Date(y, m, 0).getDate()).padStart(2, "0");
+}
+function p1El(id) { return document.getElementById(id); }
+function p1Val(id) { var e = p1El(id); return e ? String(e.value || "").trim() : ""; }
+function p1Num(id) { return r2(parseFloat(p1Val(id).replace(/,/g, "")) || 0); }
+function p1Subj(code) { return S.subjects.find(function (s) { return s.code === code; }); }
+function p1SubjOpts(sel, filter) {
+  return S.subjects.filter(filter || function () { return true; }).map(function (s) {
+    return '<option value="' + esc(s.code) + '"' + (s.code === sel ? " selected" : "") + ">" +
+      esc(s.code + " " + s.name) + "</option>";
+  }).join("");
+}
+function p1Tbl(head, rowsHtml) {
+  return '<div class="tblwrap"><table><thead><tr>' + head + "</tr></thead><tbody>" +
+    rowsHtml + "</tbody></table></div>";
+}
+function p1Note(t) { return '<p style="font-size:13px;color:#64748b">' + t + "</p>"; }
+function p1Export(name, rows) {
+  if (!gate("export", "导出")) return false;
+  logAct("导出" + name, curMonth); save();
+  download(name + "-" + curMonth + ".csv", csv(rows), "text/csv;charset=utf-8");
+  return true;
+}
+/* CSV 文本解析（支持引号、逗号、换行转义） */
+function p1ParseCsv(text) {
+  var rows = [], row = [], cell = "", q = false, i, c;
+  text = String(text || "").replace(/^\ufeff/, "");
+  for (i = 0; i < text.length; i++) {
+    c = text[i];
+    if (q) {
+      if (c === '"') { if (text[i + 1] === '"') { cell += '"'; i++; } else q = false; }
+      else cell += c;
+    } else if (c === '"') q = true;
+    else if (c === ",") { row.push(cell); cell = ""; }
+    else if (c === "\n" || c === "\r") {
+      if (c === "\r" && text[i + 1] === "\n") i++;
+      row.push(cell); cell = "";
+      if (row.join("").trim() !== "") rows.push(row);
+      row = [];
+    } else cell += c;
+  }
+  row.push(cell);
+  if (row.join("").trim() !== "") rows.push(row);
+  return rows;
+}
+
+/* 建凭证：按月编号；校验日期、结账锁定、借贷平衡（允许红字负数）。
+   lines: [{code,debit,credit,aux?}]；失败 alert 并返回 null，
+   成功 push + save 并返回凭证对象（日志由调用方 logAct 记录）。 */
+function mkVoucher(date, word, summary, lines, audited, transfer) {
+  ensureExt();
+  date = String(date || "").slice(0, 10);
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) { alert("凭证日期不正确：" + date); return null; }
+  var m = ymOf(date);
+  if (S.locked.indexOf(m) >= 0) { alert(m + " 已结账锁定，不能录入凭证"); return null; }
+  var ls = (lines || []).map(function (l) {
+    var o = { code: String(l.code || ""), debit: r2(+l.debit || 0), credit: r2(+l.credit || 0) };
+    if (l.aux) o.aux = l.aux;
+    return o;
+  }).filter(function (l) { return l.code && (l.debit || l.credit); });
+  if (ls.length < 2) { alert("凭证至少需要两行有效分录"); return null; }
+  var td = r2(ls.reduce(function (a, l) { return a + l.debit; }, 0));
+  var tc = r2(ls.reduce(function (a, l) { return a + l.credit; }, 0));
+  if (td !== tc || td === 0) {
+    alert("借贷不平衡（借方 " + money(td) + "，贷方 " + money(tc) + "），不能生成凭证");
+    return null;
+  }
+  var no = S.vouchers.filter(function (v) { return ymOf(v.date) === m; })
+    .reduce(function (a, v) { return Math.max(a, v.no || 0); }, 0) + 1;
+  var v = { id: "v" + (S.seq ? S.seq++ : uid("")), date: date, word: word || "记", no: no,
+    summary: summary || "", lines: ls, audited: !!audited, transfer: !!transfer };
+  S.vouchers.push(v); save();
+  return v;
+}
+
+/* ---------- 2. 固定资产 vAssets ---------- */
+function p1AssetAccum(a) {
+  var sum = +a.openingAccum || 0;
+  S.assetDepr.forEach(function (d) {
+    if (d.assetId === a.id || (!d.assetId && d.assetCode === a.code)) sum += +d.amount || 0;
+  });
+  return r2(sum);
+}
+function p1AssetMonthly(a) {
+  var years = +a.years || 0;
+  if (!years) return 0;
+  return r2((+a.orig || 0) * (1 - (+a.resRate || 0) / 100) / (years * 12));
+}
+function p1AssetDepreciable(a) { return r2((+a.orig || 0) * (1 - (+a.resRate || 0) / 100)); }
+function p1AssetStatus(a) {
+  if (a.status === "已处置") return "已处置";
+  if (p1AssetAccum(a) >= p1AssetDepreciable(a) - 0.005 && p1AssetDepreciable(a) > 0) return "已提足";
+  if (a.startYM && a.startYM > curMonth) return "未启用";
+  return "在用";
+}
+function vAssets() {
+  ensureExt();
+  var rows = S.assets.map(function (a) {
+    var acc = p1AssetAccum(a), net = r2((+a.orig || 0) - acc), st = p1AssetStatus(a);
+    return "<tr><td>" + esc(a.code) + "</td><td>" + esc(a.name) + "</td><td>" + esc(a.cat || "") +
+      "</td><td>" + esc(a.dept || "") + '</td><td class="num">' + money(a.orig) +
+      '</td><td class="num">' + (+a.resRate || 0) + '%</td><td class="num">' + (+a.years || 0) +
+      "</td><td>" + esc(a.startYM || "") + '</td><td class="num">' + money(p1AssetMonthly(a)) +
+      '</td><td class="num">' + money(acc) + '</td><td class="num"><b>' + money(net) + "</b></td><td>" +
+      '<span class="tag' + (st === "已处置" ? " red" : st === "在用" ? "" : " gray") + '">' + st + "</span></td>" +
+      '<td class="noprint"><button class="btn2" onclick="p1AssetEdit(\'' + a.id + '\')">编辑</button> ' +
+      (st !== "已处置" ? '<button class="btn2" onclick="p1AssetDispose(\'' + a.id + '\')">处置</button> ' : "") +
+      '<button class="btn2 danger" onclick="p1AssetDel(\'' + a.id + '\')">删除</button></td></tr>';
+  }).join("");
+  var totOrig = r2(S.assets.reduce(function (s, a) { return s + (+a.orig || 0); }, 0));
+  var totAcc = r2(S.assets.reduce(function (s, a) { return s + p1AssetAccum(a); }, 0));
+  p1El("view").innerHTML =
+    '<div class="card"><h2>固定资产卡片</h2><div class="row">' +
+    '<label>编号<input id="p1aCode" placeholder="如 FA001"></label>' +
+    '<label class="grow">名称<input id="p1aName" placeholder="如 办公电脑"></label>' +
+    '<label>类别<select id="p1aCat"><option>房屋建筑物</option><option>机器设备</option>' +
+    '<option>运输工具</option><option>电子设备</option><option>办公家具</option><option>其他</option></select></label>' +
+    '<label>部门<input id="p1aDept" placeholder="如 行政部"></label></div><div class="row">' +
+    '<label>原值<input id="p1aOrig" type="number" step="0.01" min="0"></label>' +
+    '<label>残值率%<input id="p1aRes" type="number" step="0.01" min="0" max="100" value="5"></label>' +
+    '<label>使用年限(年)<input id="p1aYears" type="number" step="0.5" min="0" value="5"></label>' +
+    '<label>启用年月<input id="p1aStart" type="month" value="' + curMonth + '"></label>' +
+    '<label>期初累计折旧<input id="p1aOpenAcc" type="number" step="0.01" min="0" value="0"></label>' +
+    '<button class="btn2" onclick="p1AssetSave()">保存卡片</button></div>' +
+    p1Note("同编号保存即修改原卡片。月折旧 = 原值 ×（1 − 残值率）÷（年限 × 12），直线法；启用年月当月起计提，提足（累计达可折旧额）自动停提。") +
+    "</div>" +
+    '<div class="card"><h2>固定资产清单（' + curMonth + '）</h2><div class="row noprint">' +
+    '<label>月份<input type="month" value="' + curMonth + '" onchange="curMonth=this.value;vAssets()"></label>' +
+    '<button class="btn2" onclick="p1AssetDeprMonth()">计提本月折旧</button>' +
+    '<button class="btn2" onclick="p1AssetExport()">导出清单 CSV</button>' +
+    '<button class="btn2" onclick="window.print()">打印</button>' +
+    '<span class="grow">原值合计 ' + money(totOrig) + " · 累计折旧 " + money(totAcc) +
+    " · 净值合计 <b>" + money(r2(totOrig - totAcc)) + "</b></span></div>" +
+    p1Tbl('<th>编号</th><th>名称</th><th>类别</th><th>部门</th><th class="num">原值</th>' +
+      '<th class="num">残值率</th><th class="num">年限</th><th>启用年月</th><th class="num">月折旧</th>' +
+      '<th class="num">累计折旧</th><th class="num">净值</th><th>状态</th><th class="noprint">操作</th>',
+      rows || '<tr><td colspan="13">暂无固定资产，请先在上方录入卡片</td></tr>') +
+    p1Note("计提本月折旧生成凭证：借 5602 管理费用 / 贷 1602 累计折旧（同月不重复计提）；处置生成清理凭证：借 1002 银行存款、1602 累计折旧、5711 营业外支出（净损失时）/ 贷 1601 固定资产、5051 其他业务收入（净收益时）。") +
+    "</div>";
+}
+function p1AssetSave() {
+  ensureExt();
+  var code = p1Val("p1aCode"), name = p1Val("p1aName"), orig = p1Num("p1aOrig");
+  var res = parseFloat(p1Val("p1aRes")) || 0, years = parseFloat(p1Val("p1aYears")) || 0;
+  var start = p1Val("p1aStart") || curMonth;
+  if (!code) return alert("请填写资产编号");
+  if (!name) return alert("请填写资产名称");
+  if (orig <= 0) return alert("原值必须大于 0");
+  if (res < 0 || res > 100) return alert("残值率应在 0–100 之间");
+  if (years <= 0) return alert("使用年限必须大于 0");
+  var a = S.assets.find(function (x) { return x.code === code; });
+  if (a && a.status === "已处置" && r2(a.orig) !== orig)
+    return alert("该资产已处置，不能再修改原值");
+  var data = { code: code, name: name, cat: p1Val("p1aCat"), dept: p1Val("p1aDept"),
+    orig: orig, resRate: res, years: years, startYM: start, openingAccum: p1Num("p1aOpenAcc") };
+  if (a) { Object.keys(data).forEach(function (k) { a[k] = data[k]; }); }
+  else { data.id = uid("fa"); data.status = "在用"; S.assets.push(data); }
+  logAct(a ? "修改固定资产卡片" : "新增固定资产卡片", code + " " + name + " 原值" + money(orig));
+  save(); vAssets(); alert("固定资产卡片已保存");
+}
+function p1AssetEdit(id) {
+  var a = S.assets.find(function (x) { return x.id === id; }); if (!a) return;
+  p1El("p1aCode").value = a.code; p1El("p1aName").value = a.name;
+  p1El("p1aCat").value = a.cat || "其他"; p1El("p1aDept").value = a.dept || "";
+  p1El("p1aOrig").value = a.orig; p1El("p1aRes").value = a.resRate;
+  p1El("p1aYears").value = a.years; p1El("p1aStart").value = a.startYM || curMonth;
+  p1El("p1aOpenAcc").value = a.openingAccum || 0;
+  window.scrollTo(0, 0);
+}
+function p1AssetDel(id) {
+  ensureExt();
+  var a = S.assets.find(function (x) { return x.id === id; }); if (!a) return;
+  if (a.status === "已处置") return alert("已处置资产保留卡片备查，不能删除");
+  if (S.assetDepr.some(function (d) { return d.assetId === id; }))
+    return alert("该资产已计提过折旧并生成凭证，不能直接删除卡片");
+  if (!confirm("删除固定资产卡片 " + a.code + " " + a.name + "？")) return;
+  S.assets = S.assets.filter(function (x) { return x.id !== id; });
+  logAct("删除固定资产卡片", a.code + " " + a.name); save(); vAssets();
+}
+/* 计提 curMonth 折旧：逐项算额（提足停提、同月不重复），汇总一张凭证 */
+function p1AssetDeprMonth() {
+  ensureExt();
+  if (S.locked.indexOf(curMonth) >= 0) return alert(curMonth + " 已结账锁定，不能计提折旧");
+  var items = [];
+  S.assets.forEach(function (a) {
+    if (a.status === "已处置") return;
+    if (a.startYM && a.startYM > curMonth) return;
+    if (S.assetDepr.some(function (d) { return d.assetId === a.id && d.month === curMonth; })) return;
+    var remain = r2(p1AssetDepreciable(a) - p1AssetAccum(a));
+    if (remain <= 0.005) return;
+    var amt = Math.min(p1AssetMonthly(a), remain);
+    if (amt > 0.005) items.push({ a: a, amt: r2(amt) });
+  });
+  if (!items.length) return alert(curMonth + " 无可计提折旧的资产（或本月已计提 / 已提足 / 未启用）");
+  var total = r2(items.reduce(function (s, x) { return s + x.amt; }, 0));
+  if (!confirm("计提 " + curMonth + " 折旧 " + items.length + " 项，合计 " + money(total) +
+    " 元，生成凭证借5602/贷1602？")) return;
+  var v = mkVoucher(p1MonthEnd(curMonth), "转", "计提固定资产折旧（" + curMonth + "）",
+    [{ code: "5602", debit: total, credit: 0 }, { code: "1602", debit: 0, credit: total }], false, false);
+  if (!v) return;
+  items.forEach(function (x) {
+    S.assetDepr.push({ id: uid("depr"), assetId: x.a.id, assetCode: x.a.code,
+      month: curMonth, amount: x.amt, voucherId: v.id });
+  });
+  logAct("计提固定资产折旧", curMonth + " " + items.length + "项 合计" + money(total) +
+    " 凭证" + v.word + "-" + v.no);
+  save(); vAssets(); alert("折旧已计提，凭证 " + v.word + "-" + v.no + "，合计 " + money(total) + " 元");
+}
+function p1AssetDispose(id) {
+  ensureExt();
+  var a = S.assets.find(function (x) { return x.id === id; }); if (!a) return;
+  if (a.status === "已处置") return alert("该资产已处置");
+  var acc = p1AssetAccum(a), net = r2((+a.orig || 0) - acc);
+  var s = prompt("处置「" + a.code + " " + a.name + "」：原值 " + money(a.orig) +
+    "，累计折旧 " + money(acc) + "，净值 " + money(net) + "。\n请输入处置收入（元，无收入填 0）：", "0");
+  if (s === null) return;
+  var income = r2(parseFloat(String(s).replace(/,/g, "")) || 0);
+  if (income < 0) return alert("处置收入不能为负数");
+  var diff = r2(income - net);
+  if (!confirm("生成处置清理凭证（" + curMonth + "）？\n借 1002 银行存款 " + money(income) +
+    "\n借 1602 累计折旧 " + money(acc) +
+    (diff < 0 ? "\n借 5711 营业外支出 " + money(-diff) : "") +
+    "\n贷 1601 固定资产 " + money(a.orig) +
+    (diff > 0 ? "\n贷 5051 其他业务收入 " + money(diff) : ""))) return;
+  var lines = [{ code: "1002", debit: income, credit: 0 },
+    { code: "1602", debit: acc, credit: 0 }];
+  if (diff < 0) lines.push({ code: "5711", debit: -diff, credit: 0 });
+  lines.push({ code: "1601", debit: 0, credit: r2(a.orig) });
+  if (diff > 0) lines.push({ code: "5051", debit: 0, credit: diff });
+  var v = mkVoucher(p1MonthEnd(curMonth), "记", "固定资产处置清理 " + a.code + " " + a.name,
+    lines, false, false);
+  if (!v) return;
+  a.status = "已处置"; a.disposedYM = curMonth; a.disposalIncome = income;
+  logAct("固定资产处置", a.code + " " + a.name + " 收入" + money(income) +
+    " 净值" + money(net) + " 凭证" + v.word + "-" + v.no);
+  save(); vAssets(); alert("处置完成，清理凭证 " + v.word + "-" + v.no);
+}
+function p1AssetExport() {
+  ensureExt();
+  var rows = [["编号", "名称", "类别", "部门", "原值", "残值率%", "年限", "启用年月",
+    "月折旧", "累计折旧", "净值", "状态"]];
+  S.assets.forEach(function (a) {
+    var acc = p1AssetAccum(a);
+    rows.push([a.code, a.name, a.cat || "", a.dept || "", a.orig, a.resRate, a.years,
+      a.startYM || "", p1AssetMonthly(a), acc, r2((+a.orig || 0) - acc), p1AssetStatus(a)]);
+  });
+  p1Export("固定资产清单", rows);
+}
+
+/* ---------- 3. 出纳 vCashier（日记账 / 对账单 / 自动对账 / 余额调节表） ---------- */
+var p1CashCode = "1002";
+/* 日记账行：由凭证分录生成，含期初与逐笔余额 */
+function p1Journal(code, month) {
+  var open = balAt(code, prevMonth(month)), bal = open, rows = [];
+  S.vouchers.filter(function (v) { return ymOf(v.date) === month; })
+    .sort(function (a, b) { return a.date < b.date ? -1 : a.date > b.date ? 1 : (a.no || 0) - (b.no || 0); })
+    .forEach(function (v) {
+      v.lines.forEach(function (l, idx) {
+        if (l.code !== code) return;
+        var inc = r2(+l.debit || 0), exp = r2(+l.credit || 0);
+        bal = r2(bal + inc - exp);
+        rows.push({ date: v.date, word: v.word, no: v.no, summary: v.summary,
+          income: inc, expense: exp, bal: bal, voucherId: v.id, lineIdx: idx,
+          key: v.id + ":" + idx, checked: !!l.bankChecked, line: l });
+      });
+    });
+  return { open: open, rows: rows, close: bal };
+}
+function p1Stmts(code, month) {
+  return S.bankStmts.filter(function (b) {
+    return b.code === code && (!month || ymOf(b.date) === month);
+  }).sort(function (a, b) { return a.date < b.date ? -1 : a.date > b.date ? 1 : 0; });
+}
+/* 对账单期末余额：取截至本月最后一笔有余额记录，再加其后流水净额 */
+function p1StmtBalance(code, month) {
+  var list = p1Stmts(code, null).filter(function (b) { return ymOf(b.date) <= month; });
+  for (var i = list.length - 1; i >= 0; i--) {
+    if (list[i].balance !== null && list[i].balance !== undefined && list[i].balance !== "") {
+      var bal = +list[i].balance;
+      for (var j = i + 1; j < list.length; j++)
+        bal = r2(bal + (+list[j].income || 0) - (+list[j].expense || 0));
+      return r2(bal);
+    }
+  }
+  return null;
+}
+/* 余额调节表数据 */
+function p1ReconData(code, month) {
+  var j = p1Journal(code, month), stmts = p1Stmts(code, month);
+  var bookBal = balAt(code, month), stmtBal = p1StmtBalance(code, month);
+  var entIn = 0, entOut = 0, bankIn = 0, bankOut = 0;
+  j.rows.forEach(function (r) { if (!r.checked) { entIn += r.income; entOut += r.expense; } });
+  stmts.forEach(function (b) {
+    if (!b.checked) { bankIn += +b.income || 0; bankOut += +b.expense || 0; }
+  });
+  var adjBook = r2(bookBal + bankIn - bankOut);
+  var adjBank = stmtBal === null ? null : r2(stmtBal + entIn - entOut);
+  return { bookBal: bookBal, stmtBal: stmtBal, entIn: r2(entIn), entOut: r2(entOut),
+    bankIn: r2(bankIn), bankOut: r2(bankOut), adjBook: adjBook, adjBank: adjBank,
+    diff: adjBank === null ? null : r2(adjBook - adjBank), journal: j, stmts: stmts };
+}
+function vCashier() {
+  ensureExt();
+  if (p1CashCode !== "1001" && p1CashCode !== "1002") p1CashCode = "1002";
+  var code = p1CashCode, j = p1Journal(code, curMonth), rc = p1ReconData(code, curMonth);
+  var jRows = '<tr><td colspan="3">期初余额</td><td></td><td></td><td class="num"><b>' +
+    money(j.open) + "</b></td><td></td></tr>" + j.rows.map(function (r) {
+    return "<tr><td>" + r.date + "</td><td>" + esc(r.word) + "-" + r.no + "</td><td>" +
+      esc(r.summary) + '</td><td class="num">' + (r.income ? money(r.income) : "") +
+      '</td><td class="num">' + (r.expense ? money(r.expense) : "") + '</td><td class="num">' +
+      money(r.bal) + "</td><td>" + (r.checked ? '<span class="tag">已勾对</span>' :
+      '<span class="tag gray">未达/未勾</span>') + "</td></tr>";
+  }).join("") + '<tr><td colspan="3"><b>期末余额</b></td><td class="num"><b>' +
+    money(r2(j.rows.reduce(function (s, r) { return s + r.income; }, 0))) +
+    '</b></td><td class="num"><b>' +
+    money(r2(j.rows.reduce(function (s, r) { return s + r.expense; }, 0))) +
+    '</b></td><td class="num"><b>' + money(j.close) + "</b></td><td></td></tr>";
+  var sRows = rc.stmts.map(function (b) {
+    return "<tr><td>" + b.date + "</td><td>" + esc(b.summary || "") + '</td><td class="num">' +
+      (b.income ? money(b.income) : "") + '</td><td class="num">' +
+      (b.expense ? money(b.expense) : "") + '</td><td class="num">' +
+      (b.balance === null || b.balance === undefined || b.balance === "" ? "" : money(b.balance)) +
+      "</td><td>" + (b.checked ? '<span class="tag">已勾对</span>' : '<span class="tag gray">未达/未勾</span>') +
+      '</td><td class="noprint"><button class="btn2 danger" onclick="p1StmtDel(\'' + b.id +
+      '\')">删除</button></td></tr>';
+  }).join("");
+  var reconRows =
+    "<tr><td>企业账面余额（" + esc(subjName(code)) + '）</td><td class="num">' + money(rc.bookBal) + "</td></tr>" +
+    "<tr><td>加：银行已记、企业未记收入（未达）</td><td class=\"num\">" + money(rc.bankIn) + "</td></tr>" +
+    "<tr><td>减：银行已记、企业未记支出（未达）</td><td class=\"num\">" + money(rc.bankOut) + "</td></tr>" +
+    '<tr><td><b>调节后账面余额</b></td><td class="num"><b>' + money(rc.adjBook) + "</b></td></tr>" +
+    "<tr><td>银行对账单余额</td><td class=\"num\">" +
+    (rc.stmtBal === null ? "（未导入对账单）" : money(rc.stmtBal)) + "</td></tr>" +
+    "<tr><td>加：企业已记、银行未记收入（未达）</td><td class=\"num\">" + money(rc.entIn) + "</td></tr>" +
+    "<tr><td>减：企业已记、银行未记支出（未达）</td><td class=\"num\">" + money(rc.entOut) + "</td></tr>" +
+    '<tr><td><b>调节后对账单余额</b></td><td class="num"><b>' +
+    (rc.adjBank === null ? "—" : money(rc.adjBank)) + "</b></td></tr>" +
+    "<tr><td><b>校验</b></td><td>" + (rc.diff === null
+      ? '<span class="tag gray">无对账单余额，无法校验</span>'
+      : Math.abs(rc.diff) < 0.005 ? '<span class="tag">调节相符 ✓</span>'
+      : '<span class="tag red">不相符，差额 ' + money(rc.diff) + "</span>") + "</td></tr>";
+  p1El("view").innerHTML =
+    '<div class="card"><h2>出纳日记账</h2><div class="row noprint">' +
+    '<label>科目<select id="p1cCode" onchange="p1CashCode=this.value;vCashier()">' +
+    '<option value="1001"' + (code === "1001" ? " selected" : "") + ">1001 库存现金</option>" +
+    '<option value="1002"' + (code === "1002" ? " selected" : "") + ">1002 银行存款</option></select></label>" +
+    '<label>月份<input type="month" value="' + curMonth + '" onchange="curMonth=this.value;vCashier()"></label>' +
+    '<button class="btn2" onclick="p1JournalExport()">导出日记账 CSV</button>' +
+    '<button class="btn2" onclick="window.print()">打印</button></div>' +
+    p1Tbl('<th>日期</th><th>凭证字号</th><th>摘要</th><th class="num">收入（借）</th>' +
+      '<th class="num">支出（贷）</th><th class="num">余额</th><th>对账</th>', jRows) +
+    p1Note("日记账由凭证分录自动生成（期初余额 + 逐笔收入/支出），录入凭证即同步更新，无需重复登记。") + "</div>" +
+    '<div class="card"><h2>银行对账单（' + esc(subjName(code)) + " · " + curMonth + '）</h2>' +
+    '<div class="row noprint"><button class="btn2" onclick="p1StmtTemplate()">下载导入模板 CSV</button>' +
+    '<label>导入对账单 CSV<input id="p1cFile" type="file" accept=".csv,text/csv" onchange="p1StmtImport(this)"></label>' +
+    '<button class="btn2" onclick="p1AutoRecon()">自动对账（金额+日期优先）</button>' +
+    '<button class="btn2" onclick="p1ReconClear()">清除本月勾对</button></div>' +
+    '<div class="row noprint"><label>日期<input id="p1cDate" type="date" value="' + curMonth + '-01"></label>' +
+    '<label class="grow">摘要<input id="p1cSummary" placeholder="逐笔登记对账单流水"></label>' +
+    '<label>收入<input id="p1cIn" type="number" step="0.01" min="0"></label>' +
+    '<label>支出<input id="p1cOut" type="number" step="0.01" min="0"></label>' +
+    '<label>余额<input id="p1cBal" type="number" step="0.01" placeholder="可空"></label>' +
+    '<button class="btn2" onclick="p1StmtAdd()">登记一笔</button></div>' +
+    p1Tbl('<th>日期</th><th>摘要</th><th class="num">收入</th><th class="num">支出</th>' +
+      '<th class="num">余额</th><th>对账</th><th class="noprint">操作</th>',
+      sRows || '<tr><td colspan="7">本月暂无对账单流水，可导入 CSV 或逐笔登记</td></tr>') +
+    p1Note("导入文件表头须为：日期,摘要,收入,支出,余额；导入到当前所选科目，重复流水（日期+摘要+收入+支出+余额全同）自动跳过。自动对账先按金额+日期相同勾对，再按金额相同（日期最近）勾对。") +
+    "</div>" +
+    '<div class="card"><h2>银行存款余额调节表（' + curMonth + '）</h2>' +
+    '<div class="row noprint"><button class="btn2" onclick="p1ReconExport()">导出调节表 CSV</button>' +
+    '<button class="btn2" onclick="window.print()">打印</button></div>' +
+    p1Tbl('<th>项目</th><th class="num">金额</th>', reconRows) + "</div>";
+}
+function p1StmtTemplate() {
+  download("银行对账单导入模板.csv",
+    csv([["日期", "摘要", "收入", "支出", "余额"],
+      [curMonth + "-05", "收到客户货款（示例）", 150000, "", 650000],
+      [curMonth + "-20", "支付房租（示例）", "", 8000, 642000]]),
+    "text/csv;charset=utf-8");
+}
+function p1StmtImport(input) {
+  ensureExt();
+  var f = input.files && input.files[0]; if (!f) return;
+  var rd = new FileReader();
+  rd.onload = function () {
+    try {
+      var rows = p1ParseCsv(rd.result), added = 0, skipped = 0;
+      rows.forEach(function (r, i) {
+        var date = String(r[0] || "").trim().replace(/\//g, "-");
+        if (i === 0 && (date.indexOf("日期") >= 0 || /date/i.test(date))) return;
+        if (!/^\d{4}-\d{1,2}-\d{1,2}$/.test(date)) { skipped++; return; }
+        var p = date.split("-");
+        date = p[0] + "-" + p[1].padStart(2, "0") + "-" + p[2].padStart(2, "0");
+        var num = function (x) {
+          var v = parseFloat(String(x == null ? "" : x).replace(/[,，\s]/g, ""));
+          return isNaN(v) ? null : r2(v);
+        };
+        var item = { id: uid("bank"), code: p1CashCode, date: date,
+          summary: String(r[1] || "").trim(), income: num(r[2]) || 0,
+          expense: num(r[3]) || 0, balance: num(r[4]), checked: false, checkedKey: "" };
+        var dup = S.bankStmts.some(function (b) {
+          return b.code === item.code && b.date === item.date &&
+            (b.summary || "") === item.summary && r2(b.income) === item.income &&
+            r2(b.expense) === item.expense && String(b.balance) === String(item.balance);
+        });
+        if (dup) { skipped++; return; }
+        S.bankStmts.push(item); added++;
+      });
+      logAct("导入银行对账单", subjName(p1CashCode) + " 新增" + added + "笔 跳过" + skipped + "笔");
+      save(); vCashier();
+      alert("导入完成：新增 " + added + " 笔，跳过 " + skipped + " 笔（表头/重复/格式不符）");
+    } catch (e) { alert("导入失败：" + e.message); }
+  };
+  rd.readAsText(f, "utf-8");
+}
+function p1StmtAdd() {
+  ensureExt();
+  var date = p1Val("p1cDate"), inc = p1Num("p1cIn"), exp = p1Num("p1cOut");
+  if (!date) return alert("请选择日期");
+  if (!inc && !exp) return alert("收入与支出至少填一项");
+  var balTxt = p1Val("p1cBal");
+  S.bankStmts.push({ id: uid("bank"), code: p1CashCode, date: date,
+    summary: p1Val("p1cSummary"), income: inc, expense: exp,
+    balance: balTxt === "" ? null : r2(parseFloat(balTxt) || 0),
+    checked: false, checkedKey: "" });
+  curMonth = ymOf(date);
+  logAct("登记对账单流水", subjName(p1CashCode) + " " + date + " 收" + money(inc) + " 支" + money(exp));
+  save(); vCashier();
+}
+function p1StmtDel(id) {
+  ensureExt();
+  var b = S.bankStmts.find(function (x) { return x.id === id; }); if (!b) return;
+  if (!confirm("删除对账单流水 " + b.date + " " + (b.summary || "") + "？")) return;
+  if (b.checkedKey) {
+    var parts = b.checkedKey.split(":");
+    var v = S.vouchers.find(function (x) { return x.id === parts[0]; });
+    if (v && v.lines[+parts[1]]) { delete v.lines[+parts[1]].bankChecked; delete v.lines[+parts[1]].bankStmtId; }
+  }
+  S.bankStmts = S.bankStmts.filter(function (x) { return x.id !== id; });
+  logAct("删除对账单流水", b.date + " " + (b.summary || "")); save(); vCashier();
+}
+function p1ReconClear(silent) {
+  ensureExt();
+  S.bankStmts.forEach(function (b) {
+    if (b.code === p1CashCode && ymOf(b.date) === curMonth) { b.checked = false; b.checkedKey = ""; }
+  });
+  S.vouchers.forEach(function (v) {
+    if (ymOf(v.date) !== curMonth) return;
+    v.lines.forEach(function (l) {
+      if (l.code === p1CashCode) { delete l.bankChecked; delete l.bankStmtId; }
+    });
+  });
+  if (!silent) { logAct("清除对账勾对", subjName(p1CashCode) + " " + curMonth); save(); vCashier(); }
+}
+/* 自动对账：金额相同为前提，日期相同优先，其次日期最近 */
+function p1AutoRecon() {
+  ensureExt();
+  p1ReconClear(true);
+  var entries = p1Journal(p1CashCode, curMonth).rows, used = {}, matched = 0;
+  var stmts = p1Stmts(p1CashCode, curMonth);
+  function tryMatch(b, exactDate) {
+    var best = null, bestDiff = 1e9;
+    entries.forEach(function (r) {
+      if (used[r.key]) return;
+      var amtOk = (b.income && r2(b.income) === r.income) ||
+        (b.expense && r2(b.expense) === r.expense);
+      if (!amtOk) return;
+      if (exactDate && r.date !== b.date) return;
+      var diff = Math.abs(new Date(r.date) - new Date(b.date));
+      if (diff < bestDiff) { bestDiff = diff; best = r; }
+    });
+    if (!best) return false;
+    used[best.key] = true; b.checked = true; b.checkedKey = best.key;
+    best.line.bankChecked = true; best.line.bankStmtId = b.id; matched++;
+    return true;
+  }
+  stmts.forEach(function (b) { tryMatch(b, true); });
+  stmts.forEach(function (b) { if (!b.checked) tryMatch(b, false); });
+  logAct("银行自动对账", subjName(p1CashCode) + " " + curMonth + " 勾对" + matched + "/" + stmts.length + "笔");
+  save(); vCashier();
+  alert("自动对账完成：勾对 " + matched + " 笔，未勾对对账单 " +
+    (stmts.length - matched) + " 笔，未勾对日记账 " + (entries.length - matched) + " 笔");
+}
+function p1JournalExport() {
+  var j = p1Journal(p1CashCode, curMonth);
+  var rows = [["日期", "凭证字号", "摘要", "收入", "支出", "余额", "对账"],
+    ["", "", "期初余额", "", "", j.open, ""]];
+  j.rows.forEach(function (r) {
+    rows.push([r.date, r.word + "-" + r.no, r.summary, r.income || "", r.expense || "",
+      r.bal, r.checked ? "已勾对" : "未勾对"]);
+  });
+  rows.push(["", "", "期末余额", "", "", j.close, ""]);
+  p1Export(subjName(p1CashCode) + "日记账", rows);
+}
+function p1ReconExport() {
+  var rc = p1ReconData(p1CashCode, curMonth);
+  p1Export("银行存款余额调节表", [
+    ["银行存款余额调节表", curMonth], ["科目", subjName(p1CashCode)],
+    ["企业账面余额", rc.bookBal],
+    ["加：银行已记、企业未记收入", rc.bankIn],
+    ["减：银行已记、企业未记支出", rc.bankOut],
+    ["调节后账面余额", rc.adjBook],
+    ["银行对账单余额", rc.stmtBal === null ? "未导入" : rc.stmtBal],
+    ["加：企业已记、银行未记收入", rc.entIn],
+    ["减：企业已记、银行未记支出", rc.entOut],
+    ["调节后对账单余额", rc.adjBank === null ? "" : rc.adjBank],
+    ["校验", rc.diff === null ? "无对账单余额" :
+      Math.abs(rc.diff) < 0.005 ? "调节相符" : "不相符，差额" + rc.diff]]);
+}
+
+/* ---------- 4. 辅助核算 vAux ---------- */
+var P1_AUX_CATS = ["部门", "项目", "往来单位"];
+function p1AuxOpts(selId) {
+  return P1_AUX_CATS.map(function (cat) {
+    var items = S.auxItems.filter(function (x) { return x.cat === cat; });
+    if (!items.length) return "";
+    return '<optgroup label="' + cat + '">' + items.map(function (x) {
+      return '<option value="' + esc(x.id) + '"' + (x.id === selId ? " selected" : "") + ">" +
+        esc(cat + "：" + (x.code ? x.code + " " : "") + x.name) + "</option>";
+    }).join("") + "</optgroup>";
+  }).join("");
+}
+function p1RecentVouchers(n) {
+  return S.vouchers.slice().sort(function (a, b) {
+    return a.date < b.date ? 1 : a.date > b.date ? -1 : (b.no || 0) - (a.no || 0);
+  }).slice(0, n || 30);
+}
+function vAux() {
+  ensureExt();
+  var itemRows = P1_AUX_CATS.map(function (cat) {
+    var items = S.auxItems.filter(function (x) { return x.cat === cat; });
+    if (!items.length)
+      return "<tr><td>" + cat + '</td><td colspan="3">暂无档案</td></tr>';
+    return items.map(function (x) {
+      return "<tr><td>" + cat + "</td><td>" + esc(x.code || "") + "</td><td>" + esc(x.name) +
+        '</td><td class="noprint"><button class="btn2 danger" onclick="p1AuxItemDel(\'' + x.id +
+        '\')">删除</button></td></tr>';
+    }).join("");
+  }).join("");
+  var hung = S.subjects.filter(function (s) { return s.auxCat; });
+  var hungRows = hung.map(function (s) {
+    return "<tr><td>" + esc(s.code + " " + s.name) + "</td><td>" + esc(s.auxCat) +
+      '</td><td class="noprint"><button class="btn2" onclick="p1AuxHangClear(\'' + s.code +
+      '\')">取消挂接</button></td></tr>';
+  }).join("");
+  var recent = p1RecentVouchers(30);
+  var vOpts = recent.map(function (v) {
+    return '<option value="' + esc(v.id) + '">' + esc(v.date + " " + v.word + "-" + v.no +
+      " " + v.summary) + "</option>";
+  }).join("");
+  var bal = p1AuxBalanceRows();
+  var balRows = bal.map(function (r) {
+    return "<tr><td>" + esc(r.cat) + "</td><td>" + esc(r.name) + "</td><td>" +
+      esc(subjName(r.code)) + '</td><td class="num">' + money(r.debit) +
+      '</td><td class="num">' + money(r.credit) + '</td><td class="num"><b>' +
+      money(r2(r.debit - r.credit)) + "</b></td></tr>";
+  }).join("");
+  p1El("view").innerHTML =
+    '<div class="card"><h2>辅助核算档案</h2><div class="row">' +
+    '<label>类别<select id="p1xCat">' + P1_AUX_CATS.map(function (c) {
+      return "<option>" + c + "</option>"; }).join("") + "</select></label>" +
+    '<label>编码<input id="p1xCode" placeholder="如 BM01"></label>' +
+    '<label class="grow">名称<input id="p1xName" placeholder="如 销售部 / 客户甲"></label>' +
+    '<button class="btn2" onclick="p1AuxItemAdd()">新增档案</button></div>' +
+    p1Tbl('<th>类别</th><th>编码</th><th>名称</th><th class="noprint">操作</th>', itemRows) + "</div>" +
+    '<div class="card"><h2>科目挂辅助类别</h2><div class="row">' +
+    '<label class="grow">科目<select id="p1xSubj">' + p1SubjOpts("") + "</select></label>" +
+    '<label>辅助类别<select id="p1xHangCat"><option value="">（无）</option>' +
+    P1_AUX_CATS.map(function (c) { return "<option>" + c + "</option>"; }).join("") + "</select></label>" +
+    '<button class="btn2" onclick="p1AuxHangSave()">保存挂接</button></div>' +
+    p1Tbl('<th>已挂科目</th><th>辅助类别</th><th class="noprint">操作</th>',
+      hungRows || '<tr><td colspan="3">暂无科目挂辅助类别（如 5602 管理费用挂「部门」、1122 应收账款挂「往来单位」）</td></tr>') +
+    "</div>" +
+    '<div class="card"><h2>凭证分录补辅助项</h2>' +
+    p1Note("录入说明：凭证分录的辅助项保存在分录的 aux 字段（类别/档案/名称）。新凭证可先正常录入，再在此快速补挂；已挂辅助项的分录会进入下方辅助余额表。") +
+    '<div class="row"><label class="grow">最近凭证<select id="p1xVoucher" onchange="p1AuxFillLines()">' +
+    (vOpts || '<option value="">暂无凭证</option>') + "</select></label>" +
+    '<label class="grow">分录行<select id="p1xLine"></select></label>' +
+    '<label class="grow">辅助项<select id="p1xItem">' +
+    (p1AuxOpts("") || '<option value="">请先新增档案</option>') + "</select></label>" +
+    '<button class="btn2" onclick="p1AuxLineSave()">保存辅助项</button>' +
+    '<button class="btn2" onclick="p1AuxLineClear()">清除该行辅助项</button></div></div>' +
+    '<div class="card"><h2>辅助余额表（截至 ' + curMonth + ' 累计）</h2>' +
+    '<div class="row noprint"><label>月份<input type="month" value="' + curMonth +
+    '" onchange="curMonth=this.value;vAux()"></label>' +
+    '<button class="btn2" onclick="p1AuxExport()">导出辅助余额表 CSV</button>' +
+    '<button class="btn2" onclick="window.print()">打印</button></div>' +
+    p1Tbl('<th>类别</th><th>辅助项</th><th>科目</th><th class="num">借方累计</th>' +
+      '<th class="num">贷方累计</th><th class="num">余额（借正贷负）</th>',
+      balRows || '<tr><td colspan="6">暂无带辅助项的分录</td></tr>') + "</div>";
+  p1AuxFillLines();
+}
+function p1AuxItemAdd() {
+  ensureExt();
+  var cat = p1Val("p1xCat"), code = p1Val("p1xCode"), name = p1Val("p1xName");
+  if (!name) return alert("请填写档案名称");
+  if (S.auxItems.some(function (x) { return x.cat === cat && x.name === name; }))
+    return alert(cat + "「" + name + "」已存在");
+  S.auxItems.push({ id: uid("aux"), cat: cat, code: code, name: name });
+  logAct("新增辅助档案", cat + " " + name); save(); vAux();
+}
+function p1AuxItemDel(id) {
+  ensureExt();
+  var x = S.auxItems.find(function (i) { return i.id === id; }); if (!x) return;
+  var used = S.vouchers.some(function (v) {
+    return v.lines.some(function (l) { return l.aux && l.aux.id === id; }); });
+  if (!confirm("删除" + x.cat + "档案「" + x.name + "」？" +
+    (used ? "\n已有分录挂此档案，分录上保留名称快照，余额表仍可汇总。" : ""))) return;
+  S.auxItems = S.auxItems.filter(function (i) { return i.id !== id; });
+  logAct("删除辅助档案", x.cat + " " + x.name); save(); vAux();
+}
+function p1AuxHangSave() {
+  var s = p1Subj(p1Val("p1xSubj")); if (!s) return alert("请选择科目");
+  var cat = p1Val("p1xHangCat");
+  if (cat) s.auxCat = cat; else delete s.auxCat;
+  logAct("科目挂辅助类别", s.code + " " + s.name + " -> " + (cat || "无"));
+  save(); vAux(); alert("已保存：" + s.code + " " + s.name + (cat ? " 挂「" + cat + "」" : " 取消挂接"));
+}
+function p1AuxHangClear(code) {
+  var s = p1Subj(code); if (!s) return;
+  delete s.auxCat;
+  logAct("取消科目辅助挂接", s.code + " " + s.name); save(); vAux();
+}
+function p1AuxFillLines() {
+  var sel = p1El("p1xLine"); if (!sel) return;
+  var v = S.vouchers.find(function (x) { return x.id === p1Val("p1xVoucher"); });
+  sel.innerHTML = v ? v.lines.map(function (l, i) {
+    return '<option value="' + i + '">' + esc("第" + (i + 1) + "行 " + subjName(l.code) +
+      (l.debit ? " 借" + money(l.debit) : " 贷" + money(l.credit)) +
+      (l.aux ? "〔" + l.aux.cat + "：" + l.aux.name + "〕" : "")) + "</option>";
+  }).join("") : '<option value="">无分录</option>';
+}
+function p1AuxLineSave() {
+  ensureExt();
+  var v = S.vouchers.find(function (x) { return x.id === p1Val("p1xVoucher"); });
+  var item = S.auxItems.find(function (x) { return x.id === p1Val("p1xItem"); });
+  var idx = +p1Val("p1xLine");
+  if (!v || !v.lines[idx]) return alert("请选择凭证与分录行");
+  if (!item) return alert("请选择辅助项（请先新增档案）");
+  if (S.locked.indexOf(ymOf(v.date)) >= 0) return alert("已结账月份凭证不能补辅助项");
+  v.lines[idx].aux = { cat: item.cat, id: item.id, name: item.name };
+  logAct("凭证分录补辅助项", v.word + "-" + v.no + " 第" + (idx + 1) + "行 " +
+    subjName(v.lines[idx].code) + " -> " + item.cat + "：" + item.name);
+  save(); vAux(); alert("辅助项已保存到该分录");
+}
+function p1AuxLineClear() {
+  var v = S.vouchers.find(function (x) { return x.id === p1Val("p1xVoucher"); });
+  var idx = +p1Val("p1xLine");
+  if (!v || !v.lines[idx]) return alert("请选择凭证与分录行");
+  if (S.locked.indexOf(ymOf(v.date)) >= 0) return alert("已结账月份凭证不能修改辅助项");
+  delete v.lines[idx].aux;
+  logAct("清除分录辅助项", v.word + "-" + v.no + " 第" + (idx + 1) + "行");
+  save(); vAux();
+}
+function p1AuxBalanceRows() {
+  var map = {};
+  S.vouchers.forEach(function (v) {
+    if (ymOf(v.date) > curMonth) return;
+    v.lines.forEach(function (l) {
+      if (!l.aux) return;
+      var k = l.aux.cat + "|" + (l.aux.id || l.aux.name) + "|" + l.code;
+      if (!map[k]) map[k] = { cat: l.aux.cat, name: l.aux.name, code: l.code, debit: 0, credit: 0 };
+      map[k].debit = r2(map[k].debit + (+l.debit || 0));
+      map[k].credit = r2(map[k].credit + (+l.credit || 0));
+    });
+  });
+  return Object.keys(map).sort().map(function (k) { return map[k]; });
+}
+function p1AuxExport() {
+  var rows = [["类别", "辅助项", "科目编码", "科目名称", "借方累计", "贷方累计", "余额"]];
+  p1AuxBalanceRows().forEach(function (r) {
+    var s = p1Subj(r.code);
+    rows.push([r.cat, r.name, r.code, s ? s.name : "", r.debit, r.credit, r2(r.debit - r.credit)]);
+  });
+  p1Export("辅助余额表", rows);
+}
+
+/* ---------- 5. 凭证增强（wrap vVoucher） ---------- */
+function p1ReadFormLines(keepZero) {
+  var lines = [];
+  document.querySelectorAll("#vLines .vline").forEach(function (r) {
+    var codeEl = r.querySelector(".lCode") || r.querySelector("select");
+    var dEl = r.querySelector(".lDebit"), cEl = r.querySelector(".lCredit");
+    var inputs = r.querySelectorAll("input[type=number]");
+    if (!dEl && inputs[0]) dEl = inputs[0];
+    if (!cEl && inputs[1]) cEl = inputs[1];
+    var code = codeEl ? codeEl.value : "";
+    var debit = r2(parseFloat(dEl && dEl.value) || 0);
+    var credit = r2(parseFloat(cEl && cEl.value) || 0);
+    if (code && (keepZero || debit || credit))
+      lines.push({ code: code, debit: debit, credit: credit });
+  });
+  return lines;
+}
+function p1FillForm(word, summary, lines) {
+  if (p1El("vWord") && word) p1El("vWord").value = word;
+  if (p1El("vSummary")) p1El("vSummary").value = summary || "";
+  var box = p1El("vLines"); if (!box) return;
+  box.innerHTML = "";
+  var list = lines && lines.length ? lines : [{}, {}];
+  list.forEach(function (l) {
+    if (typeof addLine === "function") { addLine(l.code ? l : null); return; }
+    var d = document.createElement("div"); d.className = "vline";
+    d.innerHTML = '<select class="lCode">' + p1SubjOpts(l.code || "") + "</select>" +
+      '<input class="lDebit" type="number" step="0.01" placeholder="借方" value="' +
+      (l.debit || "") + '">' +
+      '<input class="lCredit" type="number" step="0.01" placeholder="贷方" value="' +
+      (l.credit || "") + '">' +
+      '<button class="btn2 danger" onclick="this.parentNode.remove()">×</button>';
+    box.appendChild(d);
+  });
+  if (typeof calcV === "function") calcV();
+  window.scrollTo(0, 0);
+}
+function p1VoucherOpts() {
+  return p1RecentVouchers(60).map(function (v) {
+    var amt = r2(v.lines.reduce(function (s, l) { return s + (+l.debit || 0); }, 0));
+    return '<option value="' + esc(v.id) + '">' + esc(v.date + " " + v.word + "-" + v.no +
+      " " + v.summary + " " + money(amt) + (v.audited ? "（已审核）" : "")) + "</option>";
+  }).join("");
+}
+function p1ExtToolbarHtml() {
+  ensureExt();
+  var tplRows = S.templates.map(function (t) {
+    return "<tr><td>" + esc(t.name) + "</td><td>" + esc(t.word || "记") + "</td><td>" +
+      esc(t.summary || "") + "</td><td>" + t.lines.map(function (l) {
+        return esc(subjName(l.code)) + (l.debit ? " 借" + money(l.debit) :
+          l.credit ? " 贷" + money(l.credit) : "");
+      }).join("<br>") + '</td><td class="noprint">' +
+      '<button class="btn2" onclick="p1TplApply(\'' + t.id + '\')">调入填表单</button> ' +
+      '<button class="btn2 danger" onclick="p1TplDel(\'' + t.id + '\')">删除</button></td></tr>';
+  }).join("");
+  var unaudited = S.vouchers.filter(function (v) {
+    return ymOf(v.date) === curMonth && !v.audited; }).length;
+  var audited = S.vouchers.filter(function (v) {
+    return ymOf(v.date) === curMonth && v.audited; }).length;
+  return '<div class="card" id="p1ExtCard"><h2>凭证增强（模板 / 复制 / 红字冲销 / 批量审核）</h2>' +
+    '<h3>常用凭证模板</h3><div class="row noprint">' +
+    '<button class="btn2" onclick="p1TplSave()">把当前表单存为模板</button>' +
+    '<span class="grow" style="font-size:13px;color:#64748b">读取上方日期/凭证字/摘要与分录行；调入模板只填表单，核对后点「保存凭证」。</span></div>' +
+    p1Tbl('<th>模板名</th><th>字</th><th>摘要</th><th>分录</th><th class="noprint">操作</th>',
+      tplRows || '<tr><td colspan="5">暂无模板，先在上方填好一张常用凭证再存为模板</td></tr>') +
+    '<h3>凭证复制 / 红字冲销</h3><div class="row noprint">' +
+    '<label class="grow">选择凭证<select id="p1eVoucher">' +
+    (p1VoucherOpts() || '<option value="">暂无凭证</option>') + "</select></label>" +
+    '<label>冲销日期<input id="p1eDate" type="date" value="' + p1MonthEnd(curMonth) + '"></label>' +
+    '<button class="btn2" onclick="p1VoucherCopy()">复制为新凭证</button>' +
+    '<button class="btn2" onclick="p1VoucherReverse()">红字冲销</button></div>' +
+    p1Note("复制：同日期同月份自动新编号（未审核）；红字冲销：按冲销日期生成金额为负数的冲销凭证，原凭证保留。") +
+    '<h3>批量审核（' + curMonth + '）</h3><div class="row noprint">' +
+    '<span class="grow">本月已审核 ' + audited + " 张 · 未审核 " + unaudited + " 张</span>" +
+    '<button class="btn2" onclick="p1BatchAudit(true)">批量审核本月全部</button>' +
+    '<button class="btn2" onclick="p1BatchAudit(false)">批量反审核本月全部</button></div></div>';
+}
+function appendExtToolbar() {
+  var view = p1El("view"); if (!view) return;
+  var old = p1El("p1ExtCard"); if (old) old.remove();
+  var d = document.createElement("div");
+  d.innerHTML = p1ExtToolbarHtml();
+  view.appendChild(d.firstChild);
+}
+function p1RefreshToolbar() {
+  var old = p1El("p1ExtCard");
+  if (!old) { appendExtToolbar(); return; }
+  var d = document.createElement("div");
+  d.innerHTML = p1ExtToolbarHtml();
+  old.replaceWith(d.firstChild);
+}
+function p1TplSave() {
+  ensureExt();
+  var lines = p1ReadFormLines(true);
+  if (!lines.length) return alert("当前表单没有分录行，先填写凭证再存模板");
+  var summary = p1Val("vSummary");
+  var name = prompt("模板名称：", summary || "常用凭证模板" + (S.templates.length + 1));
+  if (name === null) return;
+  name = name.trim() || "常用凭证模板";
+  var exist = S.templates.find(function (t) { return t.name === name; });
+  var data = { name: name, word: p1Val("vWord") || "记", summary: summary, lines: lines };
+  if (exist) { Object.keys(data).forEach(function (k) { exist[k] = data[k]; }); }
+  else { data.id = uid("tpl"); S.templates.push(data); }
+  logAct(exist ? "修改凭证模板" : "保存凭证模板", name);
+  save(); p1RefreshToolbar(); alert("模板「" + name + "」已保存");
+}
+function p1TplApply(id) {
+  var t = S.templates.find(function (x) { return x.id === id; }); if (!t) return;
+  p1FillForm(t.word, t.summary, JSON.parse(JSON.stringify(t.lines)));
+  alert("模板「" + t.name + "」已调入上方表单，核对日期与金额后点「保存凭证」");
+}
+function p1TplDel(id) {
+  ensureExt();
+  var t = S.templates.find(function (x) { return x.id === id; }); if (!t) return;
+  if (!confirm("删除模板「" + t.name + "」？")) return;
+  S.templates = S.templates.filter(function (x) { return x.id !== id; });
+  logAct("删除凭证模板", t.name); save(); p1RefreshToolbar();
+}
+function p1VoucherCopy() {
+  ensureExt();
+  var src = S.vouchers.find(function (v) { return v.id === p1Val("p1eVoucher"); });
+  if (!src) return alert("请选择要复制的凭证");
+  if (!confirm("复制凭证 " + src.date + " " + src.word + "-" + src.no + "「" + src.summary +
+    "」为同月新凭证？")) return;
+  var v = mkVoucher(src.date, src.word, src.summary,
+    JSON.parse(JSON.stringify(src.lines)), false, false);
+  if (!v) return;
+  logAct("复制凭证", src.word + "-" + src.no + " -> " + v.word + "-" + v.no + " " + v.summary);
+  save(); vVoucher(); alert("已复制为新凭证 " + v.word + "-" + v.no + "（未审核）");
+}
+function p1VoucherReverse() {
+  ensureExt();
+  var src = S.vouchers.find(function (v) { return v.id === p1Val("p1eVoucher"); });
+  if (!src) return alert("请选择要冲销的凭证");
+  var date = p1Val("p1eDate") || p1MonthEnd(curMonth);
+  if (!confirm("红字冲销凭证 " + src.date + " " + src.word + "-" + src.no + "「" + src.summary +
+    "」？\n将在 " + date + " 生成负数冲销凭证。")) return;
+  var lines = src.lines.map(function (l) {
+    var o = { code: l.code, debit: r2(-(+l.debit || 0)), credit: r2(-(+l.credit || 0)) };
+    if (l.aux) o.aux = JSON.parse(JSON.stringify(l.aux));
+    return o;
+  });
+  var v = mkVoucher(date, src.word,
+    "红字冲销 " + src.word + "-" + src.no + " " + src.summary, lines, false, false);
+  if (!v) return;
+  logAct("红字冲销凭证", src.word + "-" + src.no + " -> 冲销凭证" + v.word + "-" + v.no);
+  save(); vVoucher(); alert("红字冲销凭证已生成：" + v.word + "-" + v.no);
+}
+function p1BatchAudit(toAudited) {
+  ensureExt();
+  if (!gate("audit", "审核")) return;
+  if (S.locked.indexOf(curMonth) >= 0) return alert(curMonth + " 已结账锁定，不能变更审核状态");
+  var n = 0;
+  S.vouchers.forEach(function (v) {
+    if (ymOf(v.date) === curMonth && !!v.audited !== toAudited) { v.audited = toAudited; n++; }
+  });
+  logAct(toAudited ? "批量审核凭证" : "批量反审核凭证", curMonth + " 共" + n + "张");
+  save(); vVoucher();
+  alert(curMonth + (toAudited ? " 批量审核" : " 批量反审核") + "完成，共变更 " + n + " 张");
+}
+
+/* ---------- 6. 账簿细化（wrap vBooks） ---------- */
+var p1BooksRows = [], p1BooksTitle = "账簿";
+function p1BooksHead(title) {
+  return '<div class="row noprint"><h3 class="grow" style="margin:0">' + esc(title) +
+    "（" + curMonth + '）</h3><button class="btn2" onclick="p1BooksExport()">导出 CSV</button>' +
+    '<button class="btn2" onclick="window.print()">打印</button></div>';
+}
+function p1BooksExport() { p1Export(p1BooksTitle, p1BooksRows); }
+function p1BooksSet(title, head, rowsHtml, csvRows) {
+  p1BooksTitle = title; p1BooksRows = csvRows;
+  var out = p1El("p1BkOut"); if (!out) return;
+  out.innerHTML = p1BooksHead(title) + p1Tbl(head, rowsHtml);
+}
+function p1BookGeneral() {
+  var rows = [["科目编码", "科目名称", "类别", "期初余额", "本期借方", "本期贷方", "期末余额"]];
+  var td = 0, tc = 0, html = "";
+  S.subjects.forEach(function (s) {
+    var open = balAt(s.code, prevMonth(curMonth)), a = monthActivity(s.code, curMonth, false);
+    var close = balAt(s.code, curMonth);
+    if (!open && !a.debit && !a.credit && !close) return;
+    td = r2(td + a.debit); tc = r2(tc + a.credit);
+    rows.push([s.code, s.name, TYPE_NAME[s.type] || s.type, open, a.debit, a.credit, close]);
+    html += "<tr><td>" + esc(s.code + " " + s.name) + "</td><td>" +
+      esc(TYPE_NAME[s.type] || s.type) + '</td><td class="num">' + money(open) +
+      '</td><td class="num">' + money(a.debit) + '</td><td class="num">' + money(a.credit) +
+      '</td><td class="num"><b>' + money(close) + "</b></td></tr>";
+  });
+  rows.push(["合计", "", "", "", td, tc, ""]);
+  html += '<tr><td colspan="3"><b>本期发生合计</b></td><td></td><td class="num"><b>' +
+    money(td) + '</b></td><td class="num"><b>' + money(tc) + "</b></td><td>" +
+    (td === tc ? '<span class="tag">借贷平衡 ✓</span>' :
+      '<span class="tag red">差额 ' + money(r2(td - tc)) + "</span>") + "</td></tr>";
+  p1BooksSet("总账", '<th>科目</th><th>类别</th><th class="num">期初余额</th>' +
+    '<th class="num">本期借方</th><th class="num">本期贷方</th><th class="num">期末余额</th>',
+    html || '<tr><td colspan="6">本月无发生额</td></tr>', rows);
+}
+function p1BookDetail() {
+  var code = p1Val("p1BkCode") || "1002";
+  var bal = balAt(code, prevMonth(curMonth));
+  var rows = [["日期", "凭证字号", "摘要", "借方", "贷方", "余额（借正贷负）"],
+    ["", "", "期初余额", "", "", bal]];
+  var html = '<tr><td colspan="3">期初余额</td><td></td><td></td><td class="num"><b>' +
+    money(bal) + "</b></td></tr>";
+  var td = 0, tc = 0;
+  S.vouchers.filter(function (v) { return ymOf(v.date) === curMonth; })
+    .sort(function (a, b) { return a.date < b.date ? -1 : a.date > b.date ? 1 : (a.no || 0) - (b.no || 0); })
+    .forEach(function (v) {
+      v.lines.forEach(function (l) {
+        if (l.code !== code) return;
+        bal = r2(bal + (+l.debit || 0) - (+l.credit || 0));
+        td = r2(td + (+l.debit || 0)); tc = r2(tc + (+l.credit || 0));
+        rows.push([v.date, v.word + "-" + v.no, v.summary, l.debit || "", l.credit || "", bal]);
+        html += "<tr><td>" + v.date + "</td><td>" + esc(v.word) + "-" + v.no + "</td><td>" +
+          esc(v.summary) + (l.aux ? "〔" + esc(l.aux.cat + "：" + l.aux.name) + "〕" : "") +
+          '</td><td class="num">' + (l.debit ? money(l.debit) : "") + '</td><td class="num">' +
+          (l.credit ? money(l.credit) : "") + '</td><td class="num">' + money(bal) + "</td></tr>";
+      });
+    });
+  rows.push(["", "", "本期合计/期末余额", td, tc, bal]);
+  html += '<tr><td colspan="3"><b>本期合计 / 期末余额</b></td><td class="num"><b>' + money(td) +
+    '</b></td><td class="num"><b>' + money(tc) + '</b></td><td class="num"><b>' + money(bal) +
+    "</b></td></tr>";
+  p1BooksSet("明细账-" + subjName(code),
+    '<th>日期</th><th>凭证字号</th><th>摘要</th><th class="num">借方</th><th class="num">贷方</th><th class="num">余额</th>',
+    html, rows);
+}
+function p1BookMulti() {
+  var parent = p1Val("p1BkParent") || "5602";
+  var children = S.subjects.filter(function (s) {
+    return s.code.length > parent.length && s.code.indexOf(parent) === 0;
+  });
+  var cols = children.length ? children : S.subjects.filter(function (s) { return s.code === parent; });
+  if (!cols.length) cols = [{ code: parent, name: subjName(parent) }];
+  var head = '<th>日期</th><th>凭证字号</th><th>摘要</th>' + cols.map(function (c) {
+    return '<th class="num">' + esc(c.code + " " + c.name) + ' 借</th><th class="num">' +
+      esc(c.name) + " 贷</th>";
+  }).join("");
+  var rows = [["日期", "凭证字号", "摘要"].concat(cols.reduce(function (a, c) {
+    return a.concat([c.code + c.name + "借方", c.code + c.name + "贷方"]); }, []))];
+  var totals = cols.map(function () { return { d: 0, c: 0 }; }), html = "";
+  S.vouchers.filter(function (v) { return ymOf(v.date) === curMonth; })
+    .sort(function (a, b) { return a.date < b.date ? -1 : a.date > b.date ? 1 : (a.no || 0) - (b.no || 0); })
+    .forEach(function (v) {
+      var cells = cols.map(function () { return { d: 0, c: 0 }; }), hit = false;
+      v.lines.forEach(function (l) {
+        cols.forEach(function (c, i) {
+          if (l.code === c.code) {
+            hit = true;
+            cells[i].d = r2(cells[i].d + (+l.debit || 0));
+            cells[i].c = r2(cells[i].c + (+l.credit || 0));
+          }
+        });
+      });
+      if (!hit) return;
+      cells.forEach(function (c, i) {
+        totals[i].d = r2(totals[i].d + c.d); totals[i].c = r2(totals[i].c + c.c);
+      });
+      rows.push([v.date, v.word + "-" + v.no, v.summary].concat(
+        cells.reduce(function (a, c) { return a.concat([c.d || "", c.c || ""]); }, [])));
+      html += "<tr><td>" + v.date + "</td><td>" + esc(v.word) + "-" + v.no + "</td><td>" +
+        esc(v.summary) + "</td>" + cells.map(function (c) {
+          return '<td class="num">' + (c.d ? money(c.d) : "") + '</td><td class="num">' +
+            (c.c ? money(c.c) : "") + "</td>";
+        }).join("") + "</tr>";
+    });
+  rows.push(["", "", "本期合计"].concat(totals.reduce(function (a, c) {
+    return a.concat([c.d, c.c]); }, [])));
+  html += '<tr><td colspan="3"><b>本期合计</b></td>' + totals.map(function (c) {
+    return '<td class="num"><b>' + money(c.d) + '</b></td><td class="num"><b>' +
+      money(c.c) + "</b></td>";
+  }).join("") + "</tr>";
+  p1BooksSet("多栏账-" + subjName(parent), head,
+    (children.length ? "" : '<tr><td colspan="' + (3 + cols.length * 2) + '">' +
+      "该一级科目暂无子科目，按本科目单栏列示；在科目页新增子科目（如 " + parent +
+      "01）后自动分栏。</td></tr>") + html, rows);
+}
+/* 库存流水字段兼容：type/kind/direction、qty/quantity、amount/price 等 */
+function p1StockMoveInfo(m) {
+  var t = String(m.type || m.kind || m.direction || m.inOut || "");
+  var qty = Math.abs(+m.qty || +m.quantity || +m.num || 0);
+  var inQty = +m.inQty || 0, outQty = +m.outQty || 0;
+  var isIn;
+  if (inQty) { isIn = true; qty = inQty; }
+  else if (outQty) { isIn = false; qty = outQty; }
+  else if (/out|出库|发出|销售出/.test(t)) isIn = false;
+  else if (/in|入库|购入|收入/.test(t)) isIn = true;
+  else isIn = (+m.qty || +m.quantity || 0) >= 0;
+  var amt = Math.abs(+m.amount || +m.money || +m.total || 0);
+  if (!amt && m.cost !== null && m.cost !== undefined) amt = Math.abs(+m.cost || 0);
+  if (!amt && qty && +m.price) amt = r2(qty * (+m.price));
+  var item = S.stockItems.find(function (x) {
+    return x.id === m.itemId || x.code === m.itemCode; });
+  return { isIn: isIn, qty: qty, amt: r2(amt),
+    name: m.itemName || m.name || (item ? (m.itemCode ? m.itemCode + " " : "") + item.name : "") ||
+      m.itemCode || m.itemId || "",
+    summary: m.summary || m.note || m.remark || m.party || m.voucherNo || "" };
+}
+function p1BookQty() {
+  ensureExt();
+  var moves = S.stockMoves.slice().sort(function (a, b) {
+    return String(a.date) < String(b.date) ? -1 : 1; });
+  var balQty = 0, balAmt = 0;
+  moves.forEach(function (m) {
+    if (ymOf(m.date) >= curMonth) return;
+    var i = p1StockMoveInfo(m);
+    balQty = r2(balQty + (i.isIn ? i.qty : -i.qty));
+    balAmt = r2(balAmt + (i.isIn ? i.amt : -i.amt));
+  });
+  var rows = [["日期", "存货", "摘要", "入库数量", "入库金额", "出库数量", "出库金额",
+      "结存数量", "结存金额"],
+    ["", "", "期初结存", "", "", "", "", balQty, balAmt]];
+  var html = '<tr><td colspan="3">期初结存</td><td colspan="4"></td><td class="num"><b>' +
+    balQty + '</b></td><td class="num"><b>' + money(balAmt) + "</b></td></tr>";
+  var inMonth = moves.filter(function (m) { return ymOf(m.date) === curMonth; });
+  inMonth.forEach(function (m) {
+    var i = p1StockMoveInfo(m);
+    balQty = r2(balQty + (i.isIn ? i.qty : -i.qty));
+    balAmt = r2(balAmt + (i.isIn ? i.amt : -i.amt));
+    rows.push([m.date, i.name, i.summary, i.isIn ? i.qty : "", i.isIn ? i.amt : "",
+      i.isIn ? "" : i.qty, i.isIn ? "" : i.amt, balQty, balAmt]);
+    html += "<tr><td>" + esc(m.date) + "</td><td>" + esc(i.name) + "</td><td>" +
+      esc(i.summary) + '</td><td class="num">' + (i.isIn ? i.qty : "") +
+      '</td><td class="num">' + (i.isIn ? money(i.amt) : "") + '</td><td class="num">' +
+      (i.isIn ? "" : i.qty) + '</td><td class="num">' + (i.isIn ? "" : money(i.amt)) +
+      '</td><td class="num">' + balQty + '</td><td class="num">' + money(balAmt) + "</td></tr>";
+  });
+  if (!moves.length)
+    html += '<tr><td colspan="9">暂无库存流水数据。请先到「库存」页录入存货与出入库流水，' +
+      "数量金额账（1405 库存商品）将按库存流水自动生成；当前 1405 账面余额 " +
+      money(balAt("1405", curMonth)) + " 元。</td></tr>";
+  else if (!inMonth.length)
+    html += '<tr><td colspan="9">本月无库存流水，结存沿用期初。</td></tr>';
+  p1BooksSet("数量金额账-1405库存商品",
+    '<th>日期</th><th>存货</th><th>摘要</th><th class="num">入库数量</th><th class="num">入库金额</th>' +
+    '<th class="num">出库数量</th><th class="num">出库金额</th><th class="num">结存数量</th><th class="num">结存金额</th>',
+    html, rows);
+}
+function p1BookJournal() {
+  var rows = [["日期", "凭证字号", "摘要", "科目编码", "科目名称", "借方", "贷方", "审核"]];
+  var html = "", td = 0, tc = 0;
+  S.vouchers.filter(function (v) { return ymOf(v.date) === curMonth; })
+    .sort(function (a, b) { return a.date < b.date ? -1 : a.date > b.date ? 1 : (a.no || 0) - (b.no || 0); })
+    .forEach(function (v) {
+      v.lines.forEach(function (l, i) {
+        td = r2(td + (+l.debit || 0)); tc = r2(tc + (+l.credit || 0));
+        var s = p1Subj(l.code);
+        rows.push([v.date, v.word + "-" + v.no, v.summary, l.code, s ? s.name : "",
+          l.debit || "", l.credit || "", v.audited ? "已审核" : "未审核"]);
+        html += "<tr><td>" + (i === 0 ? v.date : "") + "</td><td>" +
+          (i === 0 ? esc(v.word) + "-" + v.no : "") + "</td><td>" +
+          (i === 0 ? esc(v.summary) : "") + "</td><td>" + esc(subjName(l.code)) +
+          '</td><td class="num">' + (l.debit ? money(l.debit) : "") + '</td><td class="num">' +
+          (l.credit ? money(l.credit) : "") + "</td><td>" +
+          (i === 0 ? (v.audited ? '<span class="tag">已审核</span>' :
+            '<span class="tag gray">未审核</span>') : "") + "</td></tr>";
+      });
+    });
+  rows.push(["", "", "本期合计", "", "", td, tc, ""]);
+  html += '<tr><td colspan="4"><b>本期合计</b></td><td class="num"><b>' + money(td) +
+    '</b></td><td class="num"><b>' + money(tc) + "</b></td><td>" +
+    (td === tc ? '<span class="tag">借贷平衡 ✓</span>' :
+      '<span class="tag red">差额 ' + money(r2(td - tc)) + "</span>") + "</td></tr>";
+  p1BooksSet("序时账",
+    '<th>日期</th><th>凭证字号</th><th>摘要</th><th>科目</th><th class="num">借方</th><th class="num">贷方</th><th>状态</th>',
+    html, rows);
+}
+function appendBooksExt() {
+  ensureExt();
+  var view = p1El("view"); if (!view) return;
+  var parents = S.subjects.filter(function (s) { return s.code.length <= 4; });
+  var d = document.createElement("div");
+  d.innerHTML = '<div class="card" id="p1BooksCard"><h2>账簿细化</h2>' +
+    '<div class="row noprint">' +
+    '<button class="btn2" onclick="p1BookGeneral()">总账</button>' +
+    '<label>明细科目<select id="p1BkCode">' + p1SubjOpts("1002") + "</select></label>" +
+    '<button class="btn2" onclick="p1BookDetail()">明细账</button>' +
+    '<label>一级科目<select id="p1BkParent">' +
+    (parents.length ? parents : S.subjects).map(function (s) {
+      return '<option value="' + esc(s.code) + '"' + (s.code === "5602" ? " selected" : "") +
+        ">" + esc(s.code + " " + s.name) + "</option>";
+    }).join("") + "</select></label>" +
+    '<button class="btn2" onclick="p1BookMulti()">多栏账</button>' +
+    '<button class="btn2" onclick="p1BookQty()">数量金额账</button>' +
+    '<button class="btn2" onclick="p1BookJournal()">序时账</button></div>' +
+    '<div id="p1BkOut"></div>' +
+    p1Note("总账为科目期初/本期发生/期末汇总；多栏账按一级科目下子科目分栏借贷；数量金额账按库存流水（1405）；序时账按凭证日期顺序。每种账簿均可导出 CSV 与打印。") +
+    "</div>";
+  view.appendChild(d.firstChild);
+  p1BookGeneral();
+}
+
+/* ---------- 7. 报表扩展（wrap vReport） ---------- */
+/* 现金流量表（会小企03）简化取数：凡涉及 1001/1002 的凭证，
+   按对方科目归类经营/投资/筹资；对方贷方为现金流入、借方为现金流出。 */
+function p1CfKey(code, contrib) {
+  var pos = contrib > 0;
+  if (code === "1001" || code === "1002") return null;
+  if (code === "1601") return pos ? "invDispose" : "invBuy";
+  if (/^(1501|1511|1701|1711|1101)/.test(code)) return pos ? "invRecover" : "invPay";
+  if (code === "5111") return pos ? "invRecover" : "invPay";
+  if (/^(2001|2501)/.test(code)) return pos ? "finBorrow" : "finRepay";
+  if (/^(3001|3101)/.test(code)) return pos ? "finCapital" : "finDividend";
+  if (/^(3104|2231)/.test(code)) return pos ? "finBorrow" : "finDividend";
+  if (/^2211/.test(code)) return pos ? "opOtherIn" : "opWage";
+  if (/^2221/.test(code)) return pos ? "opOtherIn" : "opTax";
+  if (/^(1401|1402|1403|1405|1406|1123|2202)/.test(code)) return pos ? "opOtherIn" : "opBuy";
+  if (/^(5001|5051|1122)/.test(code)) return pos ? "opSale" : "opOtherOut";
+  return pos ? "opOtherIn" : "opOtherOut";
+}
+function p1CashflowRows() {
+  var sum = {};
+  S.vouchers.forEach(function (v) {
+    if (ymOf(v.date) !== curMonth) return;
+    var hasCash = v.lines.some(function (l) { return l.code === "1001" || l.code === "1002"; });
+    if (!hasCash) return;
+    v.lines.forEach(function (l) {
+      var contrib = r2((+l.credit || 0) - (+l.debit || 0));
+      if (!contrib) return;
+      var k = p1CfKey(l.code, contrib);
+      if (!k) return;
+      sum[k] = r2((sum[k] || 0) + Math.abs(contrib));
+    });
+  });
+  var g = function (k) { return r2(sum[k] || 0); };
+  var opIn = r2(g("opSale") + g("opOtherIn"));
+  var opOut = r2(g("opBuy") + g("opWage") + g("opTax") + g("opOtherOut"));
+  var invIn = r2(g("invRecover") + g("invDispose"));
+  var invOut = r2(g("invBuy") + g("invPay"));
+  var finIn = r2(g("finCapital") + g("finBorrow"));
+  var finOut = r2(g("finRepay") + g("finDividend"));
+  var net = r2((opIn - opOut) + (invIn - invOut) + (finIn - finOut));
+  var openCash = r2(balAt("1001", prevMonth(curMonth)) + balAt("1002", prevMonth(curMonth)));
+  var closeCash = r2(balAt("1001", curMonth) + balAt("1002", curMonth));
+  return [
+    { label: "一、经营活动产生的现金流量", amt: null, bold: true },
+    { label: "销售产成品、商品、提供劳务收到的现金", amt: g("opSale") },
+    { label: "收到其他与经营活动有关的现金", amt: g("opOtherIn") },
+    { label: "购买原材料、商品、接受劳务支付的现金", amt: g("opBuy") },
+    { label: "支付的职工薪酬", amt: g("opWage") },
+    { label: "支付的税费", amt: g("opTax") },
+    { label: "支付其他与经营活动有关的现金", amt: g("opOtherOut") },
+    { label: "经营活动产生的现金流量净额", amt: r2(opIn - opOut), bold: true },
+    { label: "二、投资活动产生的现金流量", amt: null, bold: true },
+    { label: "收回短期投资、长期债券投资和长期股权投资收到的现金", amt: g("invRecover") },
+    { label: "处置固定资产、无形资产和其他非流动资产收回的现金净额", amt: g("invDispose") },
+    { label: "购建固定资产、无形资产和其他非流动资产支付的现金", amt: g("invBuy") },
+    { label: "短期投资、长期债券投资和长期股权投资支付的现金", amt: g("invPay") },
+    { label: "投资活动产生的现金流量净额", amt: r2(invIn - invOut), bold: true },
+    { label: "三、筹资活动产生的现金流量", amt: null, bold: true },
+    { label: "取得借款收到的现金", amt: g("finBorrow") },
+    { label: "吸收投资者投资收到的现金", amt: g("finCapital") },
+    { label: "偿还借款本金支付的现金", amt: g("finRepay") },
+    { label: "偿付利息、分配利润支付的现金", amt: g("finDividend") },
+    { label: "筹资活动产生的现金流量净额", amt: r2(finIn - finOut), bold: true },
+    { label: "四、现金净增加额", amt: net, bold: true },
+    { label: "加：期初现金余额（1001+1002）", amt: openCash },
+    { label: "五、期末现金余额", amt: closeCash, bold: true },
+    { label: "校验：期末现金 −（期初 + 净增加额）", amt: r2(closeCash - openCash - net) }
+  ];
+}
+function p1CashflowExport() {
+  var rows = [["现金流量表（会小企03）", curMonth], ["企业名称", S.company || ""],
+    ["项目", "本月金额"]];
+  p1CashflowRows().forEach(function (r) { rows.push([r.label, r.amt === null ? "" : r.amt]); });
+  rows.push(["取数口径", "按涉及1001/1002凭证的对方科目归类经营/投资/筹资的简化取数"]);
+  p1Export("现金流量表会小企03", rows);
+}
+function p1SubjectSummary() {
+  var rows = [], td = 0, tc = 0;
+  S.subjects.forEach(function (s) {
+    var a = monthActivity(s.code, curMonth, false);
+    if (!a.debit && !a.credit) return;
+    td = r2(td + a.debit); tc = r2(tc + a.credit);
+    rows.push({ s: s, d: a.debit, c: a.credit });
+  });
+  return { rows: rows, td: td, tc: tc };
+}
+function p1SubjectSummaryExport() {
+  var sm = p1SubjectSummary();
+  var rows = [["科目编码", "科目名称", "本期借方", "本期贷方"]];
+  sm.rows.forEach(function (r) { rows.push([r.s.code, r.s.name, r.d, r.c]); });
+  rows.push(["合计", "", sm.td, sm.tc]);
+  rows.push(["校验", sm.td === sm.tc ? "借贷平衡" : "差额" + r2(sm.td - sm.tc), "", ""]);
+  p1Export("科目汇总表", rows);
+}
+/* 自定义报表公式：科目编码[余额|期末|期初|借方|贷方|本期借方|本期贷方|
+   累计借方|累计贷方]，支持 + - * / 与括号、数字常数。
+   例：1002余额、5001贷方、5001-5401（裸编码=期末余额，借正贷负）。 */
+function p1FormulaValue(code, kind) {
+  if (kind === "借方" || kind === "本期借方") return monthActivity(code, curMonth, false).debit;
+  if (kind === "贷方" || kind === "本期贷方") return monthActivity(code, curMonth, false).credit;
+  if (kind === "累计借方") return subjCalc(code, curMonth, true).debit;
+  if (kind === "累计贷方") return subjCalc(code, curMonth, true).credit;
+  if (kind === "期初") return balAt(code, prevMonth(curMonth));
+  return balAt(code, curMonth); /* 余额 / 期末 / 裸编码 */
+}
+function p1EvalFormula(formula) {
+  var s = String(formula || "").replace(/\s+/g, "")
+    .replace(/（/g, "(").replace(/）/g, ")").replace(/＋/g, "+")
+    .replace(/－/g, "-").replace(/×/g, "*").replace(/÷/g, "/");
+  if (!s) throw new Error("公式为空");
+  var pos = 0, KINDS = ["累计借方", "累计贷方", "本期借方", "本期贷方",
+    "借方", "贷方", "余额", "期末", "期初"];
+  function peek() { return s[pos]; }
+  function parseExpr() {
+    var v = parseTerm();
+    while (peek() === "+" || peek() === "-") {
+      var op = s[pos++], rhs = parseTerm();
+      v = op === "+" ? v + rhs : v - rhs;
+    }
+    return v;
+  }
+  function parseTerm() {
+    var v = parseFactor();
+    while (peek() === "*" || peek() === "/") {
+      var op = s[pos++], rhs = parseFactor();
+      if (op === "/" && rhs === 0) throw new Error("除数为零");
+      v = op === "*" ? v * rhs : v / rhs;
+    }
+    return v;
+  }
+  function parseFactor() {
+    if (peek() === "-") { pos++; return -parseFactor(); }
+    if (peek() === "+") { pos++; return parseFactor(); }
+    if (peek() === "(") {
+      pos++; var v = parseExpr();
+      if (peek() !== ")") throw new Error("括号不配对");
+      pos++; return v;
+    }
+    var m = /^\d+(\.\d+)?/.exec(s.slice(pos));
+    if (!m) throw new Error("无法识别：" + s.slice(pos, pos + 8));
+    pos += m[0].length;
+    var kind = null;
+    for (var i = 0; i < KINDS.length; i++) {
+      if (s.slice(pos, pos + KINDS[i].length) === KINDS[i]) {
+        kind = KINDS[i]; pos += kind.length; break;
+      }
+    }
+    var isCode = kind !== null ||
+      (/^\d{4,}$/.test(m[0]) && !!p1Subj(m[0]));
+    return isCode ? p1FormulaValue(m[0], kind) : parseFloat(m[0]);
+  }
+  var v = parseExpr();
+  if (pos !== s.length) throw new Error("公式尾部无法识别：" + s.slice(pos));
+  return r2(v);
+}
+var p1CrSelId = "";
+function p1CrCurrent() {
+  return S.customReports.find(function (r) { return r.id === p1CrSelId; }) ||
+    S.customReports[0] || null;
+}
+function p1CrCompute(rep) {
+  return (rep.lines || []).map(function (l) {
+    try { return { label: l.label, formula: l.formula, amt: p1EvalFormula(l.formula), err: "" }; }
+    catch (e) { return { label: l.label, formula: l.formula, amt: null, err: e.message }; }
+  });
+}
+function appendReportExt() {
+  ensureExt();
+  var view = p1El("view"); if (!view) return;
+  var cf = p1CashflowRows();
+  var cfHtml = cf.map(function (r, i) {
+    return "<tr><td>" + (r.bold ? "<b>" + esc(r.label) + "</b>" : esc(r.label)) +
+      '</td><td class="num">' + (i + 1) + '</td><td class="num">' +
+      (r.amt === null ? "" : r.bold ? "<b>" + money(r.amt) + "</b>" : money(r.amt)) +
+      "</td></tr>";
+  }).join("");
+  var sm = p1SubjectSummary();
+  var smHtml = sm.rows.map(function (r) {
+    return "<tr><td>" + esc(r.s.code + " " + r.s.name) + '</td><td class="num">' +
+      money(r.d) + '</td><td class="num">' + money(r.c) + "</td></tr>";
+  }).join("") + '<tr><td><b>合计</b></td><td class="num"><b>' + money(sm.td) +
+    '</b></td><td class="num"><b>' + money(sm.tc) + "</b></td></tr>" +
+    '<tr><td colspan="3">' + (sm.td === sm.tc
+      ? '<span class="tag">借贷合计校验平衡 ✓</span>'
+      : '<span class="tag red">借贷不平，差额 ' + money(r2(sm.td - sm.tc)) + "</span>") +
+    "</td></tr>";
+  var rep = p1CrCurrent();
+  if (rep) p1CrSelId = rep.id;
+  var crOpts = S.customReports.map(function (r) {
+    return '<option value="' + esc(r.id) + '"' + (rep && r.id === rep.id ? " selected" : "") +
+      ">" + esc(r.name) + "</option>";
+  }).join("");
+  var crHtml = rep ? p1CrCompute(rep).map(function (r) {
+    return "<tr><td>" + esc(r.label) + "</td><td>" + esc(r.formula) + '</td><td class="num">' +
+      (r.amt === null ? '<span class="tag red">' + esc(r.err) + "</span>" : money(r.amt)) +
+      "</td></tr>";
+  }).join("") : '<tr><td colspan="3">暂无自定义报表，在下方编辑保存后自动计算</td></tr>';
+  var crText = rep ? (rep.lines || []).map(function (l) {
+    return l.label + "=" + l.formula; }).join("\n") : "货币资金=1001余额+1002余额\n本月收入=5001贷方+5051贷方\n毛利=5001-5401";
+  var d = document.createElement("div");
+  d.innerHTML = '<div id="p1ReportExt">' +
+    '<div class="card" id="p1CfCard"><h2>现金流量表（会小企03 · ' + curMonth + '）</h2>' +
+    '<div class="row noprint"><span class="grow">企业名称：' + esc(S.company || "") +
+    '</span><button class="btn2" onclick="p1CashflowExport()">导出 CSV</button>' +
+    '<button class="btn2" onclick="window.print()">打印</button></div>' +
+    p1Tbl('<th>项目</th><th class="num">行次</th><th class="num">本月金额</th>', cfHtml) +
+    p1Note("取数口径（简化）：凡涉及 1001 库存现金 / 1002 银行存款的凭证，按对方科目归类——收入与应收（5001/5051/1122）为经营流入，购货与应付（1405/2202/1123）、职工薪酬（2211）、税费（2221）及其他费用为经营流出；固定资产与投资类（1601/1511 等）为投资活动；借款与实收资本（2001/2501/3001）、偿还与分配为筹资活动。非现金凭证（赊销、计提）不计入。") +
+    "</div>" +
+    '<div class="card"><h2>科目汇总表（' + curMonth + '）</h2>' +
+    '<div class="row noprint"><button class="btn2" onclick="p1SubjectSummaryExport()">导出 CSV</button>' +
+    '<button class="btn2" onclick="window.print()">打印</button></div>' +
+    p1Tbl('<th>科目</th><th class="num">本期借方</th><th class="num">本期贷方</th>',
+      sm.rows.length ? smHtml : '<tr><td colspan="3">本月无发生额</td></tr>') + "</div>" +
+    '<div class="card"><h2>自定义报表</h2>' +
+    '<div class="row noprint"><label class="grow">已保存报表<select id="p1CrSel" ' +
+    'onchange="p1CrSelId=this.value;vReport()">' +
+    (crOpts || '<option value="">（暂无）</option>') + "</select></label>" +
+    '<button class="btn2" onclick="p1CrExport()">导出当前报表 CSV</button>' +
+    '<button class="btn2 danger" onclick="p1CrDel()">删除当前报表</button>' +
+    '<button class="btn2" onclick="window.print()">打印</button></div>' +
+    p1Tbl('<th>项目</th><th>公式</th><th class="num">金额（' + curMonth + "）</th>", crHtml) +
+    '<h3>编辑公式行</h3><div class="row"><label class="grow">报表名称' +
+    '<input id="p1CrName" value="' + esc(rep ? rep.name : "我的报表") + '"></label></div>' +
+    '<div class="row"><label class="grow">公式行（每行一条：项目名称=公式）' +
+    '<textarea id="p1CrLines" rows="6" style="width:100%">' + esc(crText) + "</textarea></label></div>" +
+    '<div class="row noprint"><button class="btn2" onclick="p1CrSave()">保存并计算</button></div>' +
+    p1Note("公式写法：科目编码 + 余额/期末/期初/本期借方/本期贷方/借方/贷方/累计借方/累计贷方，裸编码表示期末余额（借正贷负）；支持 + − × ÷ 与括号，如 1002余额、5001贷方、5001-5401、(5001贷方-5401借方)/5001贷方。同名保存即覆盖。") +
+    "</div></div>";
+  view.appendChild(d.firstChild);
+}
+function p1CrSave() {
+  ensureExt();
+  var name = p1Val("p1CrName") || "我的报表";
+  var lines = p1Val("p1CrLines").split(/\n/).map(function (ln) {
+    ln = ln.trim(); if (!ln) return null;
+    var i = ln.indexOf("=");
+    if (i < 0) i = ln.indexOf("＝");
+    if (i < 0) return { label: ln, formula: ln };
+    return { label: ln.slice(0, i).trim(), formula: ln.slice(i + 1).trim() };
+  }).filter(Boolean);
+  if (!lines.length) return alert("请至少填写一行公式");
+  var rep = S.customReports.find(function (r) { return r.name === name; });
+  if (rep) rep.lines = lines;
+  else { rep = { id: uid("cr"), name: name, lines: lines }; S.customReports.push(rep); }
+  p1CrSelId = rep.id;
+  logAct("保存自定义报表", name + " " + lines.length + "行");
+  save(); vReport(); alert("自定义报表「" + name + "」已保存并计算");
+}
+function p1CrDel() {
+  ensureExt();
+  var rep = p1CrCurrent(); if (!rep) return alert("暂无自定义报表");
+  if (!confirm("删除自定义报表「" + rep.name + "」？")) return;
+  S.customReports = S.customReports.filter(function (r) { return r.id !== rep.id; });
+  p1CrSelId = "";
+  logAct("删除自定义报表", rep.name); save(); vReport();
+}
+function p1CrExport() {
+  var rep = p1CrCurrent(); if (!rep) return alert("暂无自定义报表");
+  var rows = [[rep.name, curMonth], ["项目", "公式", "金额"]];
+  p1CrCompute(rep).forEach(function (r) {
+    rows.push([r.label, r.formula, r.amt === null ? "错误：" + r.err : r.amt]);
+  });
+  p1Export("自定义报表-" + rep.name, rows);
+}
+
+/* ---------- wrap 原视图（保存原函数后重定义，防重复 wrap） ---------- */
+if (typeof p1Wrapped === "undefined") {
+  var p1Wrapped = true;
+  var p1OrigVVoucher = (typeof vVoucher === "function") ? vVoucher : null;
+  var p1OrigVBooks = (typeof vBooks === "function") ? vBooks : null;
+  var p1OrigVReport = (typeof vReport === "function") ? vReport : null;
+  vVoucher = function () {
+    ensureExt();
+    if (p1OrigVVoucher) p1OrigVVoucher();
+    appendExtToolbar();
+  };
+  vBooks = function () {
+    ensureExt();
+    if (p1OrigVBooks) p1OrigVBooks();
+    appendBooksExt();
+  };
+  vReport = function () {
+    ensureExt();
+    if (p1OrigVReport) p1OrigVReport();
+    appendReportExt();
+  };
+}
+
+/* ===== v0.6.0 part2.js ===== */
+/* ===== 夏种财务 v0.6.0 功能模块第2部分：税务/往来/库存/工资/预算/报销/合同/审批 =====
+   依赖全局：S,me,curMonth,esc,money,r2,uid,save,logAct,download,csv,openModal,closeModal,
+   subjName,subjCalc,monthActivity,monthOf,can,gate,ensureExt,mkVoucher（第1部分提供）。
+   mkVoucher(date,word,summary,lines,audited,transfer)，lines=[{code,debit,credit}]，成功返回凭证。 */
+function p2el(id){return document.getElementById(id)}
+function p2v(id){var e=p2el(id);return e?e.value.trim():""}
+function p2n(id){return r2(parseFloat(p2v(id))||0)}
+function p2today(){var d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+function p2init(){if(typeof ensureExt==="function")ensureExt();
+ ["arItems","approveLog"].forEach(function(k){if(!Array.isArray(S[k]))S[k]=[]});
+ if(!S.taxType)S.taxType="small";if(S.taxRate==null)S.taxRate=1;
+ if(!S.approveCfg)S.approveCfg={levels:1}}
+function p2view(h){p2el("view").innerHTML=h}
+function p2monthBar(fn){return '<label>月份<input type="month" value="'+curMonth+'" onchange="curMonth=this.value;'+fn+'()"></label>'}
+function p2del(arr,id,label,fn){if(!confirm("删除"+label+"？"))return;
+ S[arr]=S[arr].filter(function(x){return x.id!==id});logAct("删除"+label,id);save();window[fn]()}
+
+/* ================= 1. 税务 vTax ================= */
+function txCalc(){var ins=S.invoices.filter(function(i){return i.kind==="in"&&monthOf(i.date)===curMonth});
+ var outs=S.invoices.filter(function(i){return i.kind==="out"&&monthOf(i.date)===curMonth});
+ var sum=function(a,k){return r2(a.reduce(function(x,i){return x+(+i[k]||0)},0))};
+ var sales=sum(outs,"amount"),taxOut=sum(outs,"tax"),amtIn=sum(ins,"amount"),taxIn=sum(ins,"tax");
+ var checked=ins.filter(function(i){return i.checked});
+ var checkedTax=sum(checked,"tax"),payable,carry=0;
+ if(S.taxType==="general"){payable=r2(Math.max(0,taxOut-checkedTax));carry=r2(Math.max(0,checkedTax-taxOut))}
+ else payable=r2(sales*(+S.taxRate||0)/100);
+ return{ins:ins,outs:outs,sales:sales,taxOut:taxOut,amtIn:amtIn,taxIn:taxIn,
+  checkedN:checked.length,checkedTax:checkedTax,payable:payable,carry:carry}}
+function vTax(){p2init();var t=txCalc(),gen=S.taxType==="general";
+ p2view('<div class="card"><h2>税务管理（'+curMonth+'）</h2><div class="row noprint">'+p2monthBar("vTax")+
+ '<label>纳税人类型<select id="txType" onchange="txSetType()"><option value="small"'+(!gen?" selected":"")+'>小规模纳税人</option>'+
+ '<option value="general"'+(gen?" selected":"")+'>一般纳税人</option></select></label>'+
+ (gen?"":'<label>征收率%<input id="txRate" type="number" step="0.1" min="0" value="'+esc(S.taxRate)+'" onchange="txSetType()"></label>')+
+ '<button class="btn2" onclick="txExport()">导出申报表 CSV</button>'+
+ '<button class="btn2" onclick="txPrint()">打印申报表</button></div>'+
+ '<div class="msg">申报数据取自本月发票台账，仅供本地测算与填报参考；正式申报请在电子税务局核对后提交。</div>'+
+ '<h3>增值税申报表（'+(gen?"一般纳税人":"小规模纳税人")+'）</h3><div class="tblwrap"><table><tbody>'+
+ '<tr><td>销售额（销项发票金额合计，'+t.outs.length+' 张）</td><td class="num">'+money(t.sales)+'</td></tr>'+
+ (gen?'<tr><td>销项税额</td><td class="num">'+money(t.taxOut)+'</td></tr>'+
+ '<tr><td>进项税额合计（'+t.ins.length+' 张）</td><td class="num">'+money(t.taxIn)+'</td></tr>'+
+ '<tr><td>已勾选认证抵扣税额（'+t.checkedN+' 张）</td><td class="num">'+money(t.checkedTax)+'</td></tr>'+
+ '<tr><td>留抵税额</td><td class="num">'+money(t.carry)+'</td></tr>'
+ :'<tr><td>征收率</td><td class="num">'+esc(S.taxRate)+'%</td></tr>'+
+ '<tr><td>进项发票金额（'+t.ins.length+' 张，小规模不抵扣）</td><td class="num">'+money(t.amtIn)+'</td></tr>')+
+ '<tr><td><b>应纳税额</b></td><td class="num"><b>'+money(t.payable)+'</b></td></tr>'+
+ '</tbody></table></div></div>'+
+ '<div class="card"><h2>发票认证勾选（进项，'+curMonth+'）</h2>'+
+ '<div class="msg">本地勾选台账：本系统不能直连税务局，勾选仅作本地记录；请先在电子税务局完成发票认证勾选，再回本页勾选对应发票回填，申报表按已勾选税额抵扣。</div>'+
+ '<div class="tblwrap"><table><thead><tr><th>勾选</th><th>日期</th><th>发票号码</th><th>对方单位</th><th class="num">金额</th><th class="num">税额</th></tr></thead><tbody>'+
+ (t.ins.map(function(i){return '<tr><td><input type="checkbox" '+(i.checked?"checked":"")+' onchange="txToggle(\''+i.id+'\',this.checked)"></td>'+
+  '<td>'+esc(i.date)+'</td><td>'+esc(i.no)+'</td><td>'+esc(i.party)+'</td><td class="num">'+money(i.amount)+
+  '</td><td class="num">'+money(i.tax)+'</td></tr>'}).join("")||'<tr><td colspan="6">本月无进项发票，请先在「发票」页登记</td></tr>')+
+ '</tbody></table></div><div class="row noprint"><span id="txSum">已勾选 '+t.checkedN+' 张，勾选税额合计 <b>'+money(t.checkedTax)+'</b> 元</span>'+
+ '<span class="grow"></span><button class="btn2" onclick="txSaveCheck()">保存勾选记录</button></div>'+
+ (S.invChecks.length?'<h3>勾选记录</h3><div class="tblwrap"><table><thead><tr><th>月份</th><th>保存时间</th><th>张数</th><th class="num">勾选税额</th><th>操作人</th></tr></thead><tbody>'+
+  S.invChecks.slice().reverse().map(function(c){return '<tr><td>'+esc(c.month)+'</td><td>'+esc(c.time)+'</td><td>'+c.count+
+   '</td><td class="num">'+money(c.tax)+'</td><td>'+esc(c.by)+'</td></tr>'}).join("")+'</tbody></table></div>':"")+
+ '</div>')}
+function txSetType(){S.taxType=p2v("txType");if(p2el("txRate"))S.taxRate=p2n("txRate");
+ logAct("设置纳税人类型",S.taxType==="general"?"一般纳税人":"小规模纳税人 征收率"+S.taxRate+"%");save();vTax()}
+function txToggle(id,on){var i=S.invoices.find(function(x){return x.id===id});if(!i)return;
+ i.checked=!!on;save();var t=txCalc();
+ if(p2el("txSum"))p2el("txSum").innerHTML="已勾选 "+t.checkedN+" 张，勾选税额合计 <b>"+money(t.checkedTax)+"</b> 元（保存勾选记录后申报表更新抵扣）"}
+function txSaveCheck(){var t=txCalc(),ids=t.ins.filter(function(i){return i.checked}).map(function(i){return i.id});
+ S.invChecks.push({id:uid("ic"),month:curMonth,time:new Date().toLocaleString("zh-CN"),count:ids.length,
+  tax:t.checkedTax,invoiceIds:ids,by:me?me.name:"-"});
+ logAct("保存发票勾选记录",curMonth+" "+ids.length+"张 税额"+money(t.checkedTax));save();vTax();
+ alert("勾选记录已保存："+ids.length+" 张，税额 "+money(t.checkedTax)+" 元")}
+function txRows(){var t=txCalc(),gen=S.taxType==="general";
+ var rows=[["增值税申报表（本地测算）",S.company||""],["月份",curMonth],
+  ["纳税人类型",gen?"一般纳税人":"小规模纳税人"],["销售额（销项金额）",t.sales]];
+ if(gen)rows.push(["销项税额",t.taxOut],["进项税额合计",t.taxIn],["已勾选抵扣税额",t.checkedTax],["留抵税额",t.carry]);
+ else rows.push(["征收率%",S.taxRate],["进项发票金额",t.amtIn]);
+ rows.push(["应纳税额",t.payable]);return rows}
+function txExport(){if(!gate("export","导出"))return;logAct("导出增值税申报表",curMonth);save();
+ download("增值税申报表-"+curMonth+".csv",csv(txRows()),"text/csv;charset=utf-8")}
+function txPrint(){openModal("增值税申报表 "+curMonth,'<p>'+esc(S.company||"")+'　'+curMonth+'</p>'+
+ '<div class="tblwrap"><table><tbody>'+txRows().slice(2).map(function(r){
+  return '<tr><td>'+esc(r[0])+'</td><td class="num">'+(typeof r[1]==="number"?money(r[1]):esc(r[1]))+'</td></tr>'}).join("")+
+ '</tbody></table></div><p><button class="btn2" onclick="window.print()">打印</button></p>')}
+
+/* ================= 2. 往来管理 vAr ================= */
+function arBucket(due){var days=Math.floor((new Date(p2today())-new Date(due||p2today()))/864e5);
+ return days<=0?0:days<=30?1:days<=60?2:days<=90?3:4}
+function vAr(){p2init();var arBal=subjCalc("1122",curMonth,true).bal,apBal=-subjCalc("2202",curMonth,true).bal;
+ /* 凭证归集：按摘要汇总 1122/2202 发生额（辅助项未挂单位时的尽力归集） */
+ var agg={};S.vouchers.forEach(function(v){v.lines.forEach(function(l){
+  if(l.code!=="1122"&&l.code!=="2202")return;var k=l.code+"|"+(v.summary||"（无摘要）");
+  if(!agg[k])agg[k]={code:l.code,summary:v.summary||"（无摘要）",d:0,c:0,last:v.date};
+  agg[k].d=r2(agg[k].d+(+l.debit||0));agg[k].c=r2(agg[k].c+(+l.credit||0));
+  if(v.date>agg[k].last)agg[k].last=v.date})});
+ var aggRows=Object.keys(agg).map(function(k){return agg[k]}).sort(function(a,b){return a.code<b.code?-1:1});
+ var names=["未到期","逾期1-30天","逾期31-60天","逾期61-90天","逾期90天以上"],bkA=[0,0,0,0,0],bkP=[0,0,0,0,0];
+ S.arItems.filter(function(x){return !x.settled}).forEach(function(x){
+  (x.kind==="ar"?bkA:bkP)[arBucket(x.due)]=r2((x.kind==="ar"?bkA:bkP)[arBucket(x.due)]+(+x.amount||0))});
+ p2view('<div class="card"><h2>往来管理（'+curMonth+'）</h2><div class="row noprint">'+p2monthBar("vAr")+
+ '<button class="btn2" onclick="arExport()">导出往来登记 CSV</button></div>'+
+ '<p>应收账款 1122 余额 <b>'+money(arBal)+'</b> 元　|　应付账款 2202 余额 <b>'+money(apBal)+'</b> 元（截至 '+curMonth+' 月末，取自凭证）</p>'+
+ '<h3>凭证摘要归集（参考）</h3><div class="tblwrap"><table><thead><tr><th>科目</th><th>摘要</th><th class="num">借方发生</th><th class="num">贷方发生</th><th class="num">净额</th><th>最近日期</th></tr></thead><tbody>'+
+ (aggRows.map(function(a){return '<tr><td>'+esc(subjName(a.code))+'</td><td>'+esc(a.summary)+'</td><td class="num">'+money(a.d)+
+  '</td><td class="num">'+money(a.c)+'</td><td class="num">'+money(a.code==="1122"?a.d-a.c:a.c-a.d)+'</td><td>'+esc(a.last)+'</td></tr>'}).join("")||
+  '<tr><td colspan="6">暂无 1122/2202 凭证</td></tr>')+'</tbody></table></div></div>'+
+ '<div class="card"><h2>往来登记</h2><div class="row noprint">'+
+ '<label>类型<select id="arKind"><option value="ar">应收</option><option value="ap">应付</option></select></label>'+
+ '<label class="grow">对方单位<input id="arParty" placeholder="单位名称"></label>'+
+ '<label>发生日期<input id="arDate" type="date" value="'+p2today()+'"></label>'+
+ '<label>金额<input id="arAmt" type="number" step="0.01" min="0"></label>'+
+ '<label>到期日<input id="arDue" type="date" value="'+p2today()+'"></label>'+
+ '<button class="btn2" onclick="arAdd()">登记</button></div>'+
+ '<div class="tblwrap"><table><thead><tr><th>类型</th><th>对方单位</th><th>发生日期</th><th>到期日</th><th class="num">金额</th><th>状态</th><th class="noprint">操作</th></tr></thead><tbody>'+
+ (S.arItems.slice().sort(function(a,b){return a.due<b.due?-1:1}).map(function(x){
+  var over=!x.settled&&x.due<p2today();
+  return '<tr><td>'+(x.kind==="ar"?"应收":"应付")+'</td><td>'+esc(x.party)+'</td><td>'+esc(x.date)+'</td><td>'+esc(x.due)+
+  (over?' <span class="tag red">逾期</span>':"")+'</td><td class="num">'+money(x.amount)+'</td><td>'+
+  (x.settled?'<span class="tag">已核销</span>':'<span class="tag gray">未核销</span>')+'</td><td class="noprint">'+
+  (x.settled?"":'<button class="btn2" onclick="arSettle(\''+x.id+'\')">'+(x.kind==="ar"?"收款核销":"付款核销")+'</button> '+
+   (x.kind==="ar"?'<button class="btn2" onclick="arDun(\''+x.id+'\')">催款单</button> ':""))+
+  '<button class="btn2 danger" onclick="p2del(\'arItems\',\''+x.id+'\',\'往来登记\',\'vAr\')">删除</button></td></tr>'}).join("")||
+  '<tr><td colspan="7">暂无登记</td></tr>')+'</tbody></table></div></div>'+
+ '<div class="card"><h2>账龄分析（未核销，按到期日）</h2><div class="tblwrap"><table><thead><tr><th>账龄</th>'+
+ names.map(function(n){return "<th class=\"num\">"+n+"</th>"}).join("")+'<th class="num">合计</th></tr></thead><tbody>'+
+ [["应收",bkA],["应付",bkP]].map(function(r){return '<tr><td>'+r[0]+'</td>'+r[1].map(function(v,i){
+   return '<td class="num"'+(i>=3&&v?' style="color:#991b1b;font-weight:bold"':"")+">"+money(v)+"</td>"}).join("")+
+  '<td class="num"><b>'+money(r[1].reduce(function(a,b){return a+b},0))+'</b></td></tr>'}).join("")+
+ '</tbody></table></div></div>')}
+function arAdd(){var party=p2v("arParty"),amt=p2n("arAmt");
+ if(!party||amt<=0)return alert("请填写对方单位和大于 0 的金额");
+ S.arItems.push({id:uid("ar"),party:party,kind:p2v("arKind"),date:p2v("arDate")||p2today(),
+  amount:amt,due:p2v("arDue")||p2v("arDate")||p2today(),settled:false});
+ logAct("登记往来",party+" "+money(amt));save();vAr()}
+function arSettle(id){var x=S.arItems.find(function(i){return i.id===id});if(!x||x.settled)return;
+ var inp=prompt((x.kind==="ar"?"收款":"付款")+"核销金额（对方："+x.party+"，未核销 "+money(x.amount)+"）",x.amount);
+ if(inp==null)return;var amt=r2(parseFloat(inp)||0);
+ if(amt<=0||amt>x.amount)return alert("核销金额须大于 0 且不超过未核销金额");
+ var lines=x.kind==="ar"?[{code:"1002",debit:amt,credit:0},{code:"1122",debit:0,credit:amt}]
+  :[{code:"2202",debit:amt,credit:0},{code:"1002",debit:0,credit:amt}];
+ var v=mkVoucher(p2today(),x.kind==="ar"?"收":"付",
+  (x.kind==="ar"?"收回往来款-":"支付往来款-")+x.party,lines,false,false);
+ if(!v)return; /* mkVoucher 已提示失败原因（如月份锁定） */
+ if(amt>=x.amount)x.settled=true;else x.amount=r2(x.amount-amt);
+ x.settledAt=p2today();logAct("往来核销",x.party+" "+money(amt));save();vAr();
+ alert("已生成核销凭证并"+(x.settled?"标记已核销":"部分核销，剩余 "+money(x.amount)))}
+function arDun(id){var x=S.arItems.find(function(i){return i.id===id});if(!x)return;
+ var list=S.arItems.filter(function(i){return i.kind==="ar"&&!i.settled&&i.party===x.party});
+ var total=r2(list.reduce(function(a,i){return a+(+i.amount||0)},0));
+ openModal("催款单",'<h3 style="text-align:center">催 款 单</h3><p>'+esc(x.party)+'：</p>'+
+ '<p>贵单位尚欠我公司（'+esc(S.company||"")+'）款项合计 <b>'+money(total)+'</b> 元，明细如下，请尽快安排付款。'+
+ '如已付款请忽略本单并与我公司财务核对。</p><div class="tblwrap"><table><thead><tr><th>发生日期</th><th>到期日</th><th class="num">金额</th></tr></thead><tbody>'+
+ list.map(function(i){return '<tr><td>'+esc(i.date)+'</td><td>'+esc(i.due)+'</td><td class="num">'+money(i.amount)+'</td></tr>'}).join("")+
+ '<tr><td colspan="2"><b>合计</b></td><td class="num"><b>'+money(total)+'</b></td></tr></tbody></table></div>'+
+ '<p style="text-align:right">'+esc(S.company||"")+'<br>'+p2today()+'</p>'+
+ '<p><button class="btn2" onclick="window.print()">打印催款单</button></p>');
+ logAct("生成催款单",x.party+" "+money(total));save()}
+function arExport(){if(!gate("export","导出"))return;var rows=[["类型","对方单位","发生日期","到期日","金额","状态"]];
+ S.arItems.forEach(function(x){rows.push([x.kind==="ar"?"应收":"应付",x.party,x.date,x.due,x.amount,x.settled?"已核销":"未核销"])});
+ logAct("导出往来登记","");save();download("往来登记.csv",csv(rows),"text/csv;charset=utf-8")}
+
+/* ================= 3. 库存 vStock ================= */
+function stItem(code){return S.stockItems.find(function(i){return i.code===code})}
+/* 按日期（同日按登记顺序）重算结存；返回 {qty,amt,avg}，出库成本随计价方法 */
+function stCalc(code){var it=stItem(code),qty=0,amt=0,layers=[];
+ S.stockMoves.filter(function(m){return m.itemCode===code})
+  .slice().sort(function(a,b){return a.date<b.date?-1:a.date>b.date?1:0}).forEach(function(m){
+  var q=+m.qty||0;
+  if(m.type==="in"){var a=r2(q*(+m.price||0));qty=r2(qty+q);amt=r2(amt+a);
+   layers.push({qty:q,price:+m.price||0})}
+  else{var need=q,cost=0;
+   if(it&&it.costMethod==="fifo"){while(need>0&&layers.length){var L=layers[0],take=Math.min(need,L.qty);
+     cost=r2(cost+take*L.price);L.qty=r2(L.qty-take);need=r2(need-take);if(L.qty<=0)layers.shift()}}
+   else cost=r2(q*(qty>0?amt/qty:0));
+   qty=r2(qty-q);amt=r2(amt-cost);if(qty<=0){qty=0;amt=0;layers=[]}}});
+ return{qty:qty,amt:amt,avg:qty>0?r2(amt/qty):0}}
+function stOutCost(code,qty){var before=stCalc(code);
+ S.stockMoves.push({id:"__tmp",date:"9999-12-31",itemCode:code,type:"out",qty:qty,price:0,party:""});
+ var after=stCalc(code);S.stockMoves.pop();return r2(before.amt-after.amt)}
+function vStock(){p2init();
+ var opts=S.stockItems.map(function(i){return '<option value="'+esc(i.code)+'">'+esc(i.code+" "+i.name)+"</option>"}).join("");
+ p2view('<div class="card"><h2>商品档案</h2><div class="row noprint">'+
+ '<label>编码<input id="stCode" placeholder="如 SP001"></label><label class="grow">名称<input id="stName"></label>'+
+ '<label>单位<input id="stUnit" placeholder="件/个/kg" style="width:80px"></label>'+
+ '<label>计价方法<select id="stMethod"><option value="avg">移动平均</option><option value="fifo">先进先出</option></select></label>'+
+ '<button class="btn2" onclick="stAddItem()">新增商品</button></div>'+
+ '<div class="tblwrap"><table><thead><tr><th>编码</th><th>名称</th><th>单位</th><th>计价方法</th><th class="noprint">操作</th></tr></thead><tbody>'+
+ (S.stockItems.map(function(i){return '<tr><td>'+esc(i.code)+'</td><td>'+esc(i.name)+'</td><td>'+esc(i.unit)+'</td><td>'+
+  (i.costMethod==="fifo"?"先进先出":"移动平均")+'</td><td class="noprint"><button class="btn2 danger" onclick="stDelItem(\''+esc(i.code)+'\')">删除</button></td></tr>'}).join("")||
+  '<tr><td colspan="5">暂无商品</td></tr>')+'</tbody></table></div></div>'+
+ '<div class="card"><h2>出入库登记</h2><div class="row noprint">'+
+ '<label>日期<input id="stDate" type="date" value="'+p2today()+'"></label>'+
+ '<label>商品<select id="stItem">'+opts+'</select></label>'+
+ '<label>类型<select id="stType"><option value="in">入库</option><option value="out">出库</option></select></label>'+
+ '<label>数量<input id="stQty" type="number" step="0.01" min="0"></label>'+
+ '<label>单价（出库可不填，按计价方法算成本）<input id="stPrice" type="number" step="0.01" min="0"></label>'+
+ '<label class="grow">对方单位<input id="stParty"></label>'+
+ '<label><input type="checkbox" id="stVoucher" checked> 同时生成凭证</label>'+
+ '<button class="btn2" onclick="stAddMove()">登记</button></div>'+
+ '<div class="msg">入库凭证：借 1405 库存商品 / 贷 2202 应付账款；出库凭证：借 5401 主营业务成本 / 贷 1405 库存商品（金额按移动平均/先进先出成本）。</div>'+
+ '<div class="tblwrap"><table><thead><tr><th>日期</th><th>商品</th><th>类型</th><th class="num">数量</th><th class="num">单价/成本</th><th>对方单位</th><th class="noprint">操作</th></tr></thead><tbody>'+
+ (S.stockMoves.slice().reverse().map(function(m){var it=stItem(m.itemCode);
+  return '<tr><td>'+esc(m.date)+'</td><td>'+esc(m.itemCode+" "+(it?it.name:""))+'</td><td>'+(m.type==="in"?"入库":"出库")+
+  '</td><td class="num">'+(+m.qty||0)+'</td><td class="num">'+money(m.type==="in"?m.price:(m.cost!=null?m.cost:m.price))+
+  '</td><td>'+esc(m.party)+'</td><td class="noprint"><button class="btn2 danger" onclick="p2del(\'stockMoves\',\''+m.id+'\',\'出入库单\',\'vStock\')">删除</button></td></tr>'}).join("")||
+  '<tr><td colspan="7">暂无出入库单</td></tr>')+'</tbody></table></div></div>'+
+ '<div class="card"><h2>库存结存表</h2><div class="tblwrap"><table><thead><tr><th>编码</th><th>名称</th><th class="num">结存数量</th><th class="num">结存金额</th><th class="num">平均单价</th></tr></thead><tbody>'+
+ (S.stockItems.map(function(i){var c=stCalc(i.code);
+  return '<tr><td>'+esc(i.code)+'</td><td>'+esc(i.name)+'</td><td class="num">'+c.qty+'</td><td class="num">'+money(c.amt)+
+  '</td><td class="num">'+money(c.avg)+'</td></tr>'}).join("")||'<tr><td colspan="5">暂无商品</td></tr>')+
+ '</tbody></table></div><div class="row noprint"><button class="btn2" onclick="stExport()">导出结存 CSV</button></div></div>'+
+ '<div class="card"><h2>库存盘点</h2><div class="row noprint"><label>盘点日期<input id="stTakeDate" type="date" value="'+p2today()+'"></label>'+
+ '<button class="btn2" onclick="stStocktake()">生成盘点盈亏表</button></div>'+
+ '<div class="tblwrap"><table><thead><tr><th>编码</th><th>名称</th><th class="num">账面数量</th><th>实盘数量</th></tr></thead><tbody>'+
+ (S.stockItems.map(function(i,idx){var c=stCalc(i.code);
+  return '<tr><td>'+esc(i.code)+'</td><td>'+esc(i.name)+'</td><td class="num">'+c.qty+
+  '</td><td><input id="stTake'+idx+'" type="number" step="0.01" min="0" value="'+c.qty+'"></td></tr>'}).join("")||
+  '<tr><td colspan="4">暂无商品</td></tr>')+'</tbody></table></div><div id="stTakeResult"></div>'+
+ (S.stocktakes.length?'<h3>盘点记录</h3>'+S.stocktakes.slice().reverse().map(function(t){
+   return '<p>'+esc(t.date)+' 盘盈 '+money(t.gain)+' 元 / 盘亏 '+money(t.loss)+' 元 '+
+   (t.voucherDone?'<span class="tag">已生成凭证</span>':'<button class="btn2" onclick="stTakeVoucher(\''+t.id+'\')">生成盘盈盘亏凭证</button>')+'</p>'}).join(""):"")+
+ '</div>')}
+function stAddItem(){var code=p2v("stCode"),name=p2v("stName");
+ if(!code||!name)return alert("请填写商品编码和名称");
+ if(stItem(code))return alert("编码已存在："+code);
+ S.stockItems.push({code:code,name:name,unit:p2v("stUnit")||"件",costMethod:p2v("stMethod")});
+ logAct("新增商品",code+" "+name);save();vStock()}
+function stDelItem(code){if(S.stockMoves.some(function(m){return m.itemCode===code}))
+  return alert("该商品已有出入库单，不能删除（先删出入库单）");
+ if(!confirm("删除商品 "+code+"？"))return;
+ S.stockItems=S.stockItems.filter(function(i){return i.code!==code});
+ logAct("删除商品",code);save();vStock()}
+function stAddMove(){var code=p2v("stItem"),type=p2v("stType"),qty=p2n("stQty"),price=p2n("stPrice"),
+ date=p2v("stDate")||p2today(),party=p2v("stParty"),it=stItem(code);
+ if(!it)return alert("请先新增商品");if(qty<=0)return alert("数量须大于 0");
+ var amt,cost=null;
+ if(type==="in"){if(price<=0)return alert("入库请填写单价");amt=r2(qty*price)}
+ else{var bal=stCalc(code);if(qty>bal.qty)return alert("出库数量超过库存结存（"+bal.qty+"）");
+  cost=stOutCost(code,qty);amt=cost}
+ var mv={id:uid("sm"),date:date,itemCode:code,type:type,qty:qty,price:price,party:party};
+ if(cost!=null)mv.cost=cost;
+ S.stockMoves.push(mv);
+ if(p2el("stVoucher").checked&&amt>0){
+  var lines=type==="in"?[{code:"1405",debit:amt,credit:0},{code:"2202",debit:0,credit:amt}]
+   :[{code:"5401",debit:amt,credit:0},{code:"1405",debit:0,credit:amt}];
+  var v=mkVoucher(date,"记",(type==="in"?"购入库存商品-":"销售结转成本-")+it.name+(party?"（"+party+"）":""),lines,false,false);
+  if(!v){S.stockMoves=S.stockMoves.filter(function(m){return m.id!==mv.id});save();vStock();
+   return alert("凭证生成失败，出入库单已撤销，请处理后重试")}}
+ logAct(type==="in"?"库存入库":"库存出库",it.name+" "+qty+" 金额"+money(amt));save();vStock();
+ alert((type==="in"?"入库":"出库")+"已登记，金额 "+money(amt)+" 元")}
+function stStocktake(){var date=p2v("stTakeDate")||p2today(),lines=[],gain=0,loss=0;
+ S.stockItems.forEach(function(i,idx){var c=stCalc(i.code),actual=p2n("stTake"+idx),
+  diff=r2(actual-c.qty),amt=r2(diff*c.avg);
+  lines.push({code:i.code,name:i.name,book:c.qty,actual:actual,diff:diff,avg:c.avg,amt:amt});
+  if(amt>0)gain=r2(gain+amt);else loss=r2(loss-amt)});
+ var rec={id:uid("stk"),date:date,lines:lines,gain:gain,loss:loss,voucherDone:false};
+ S.stocktakes.push(rec);logAct("库存盘点",date+" 盘盈"+money(gain)+" 盘亏"+money(loss));save();
+ p2el("stTakeResult").innerHTML='<h3>盘点盈亏表（'+esc(date)+'）</h3><div class="tblwrap"><table><thead><tr><th>商品</th><th class="num">账面</th><th class="num">实盘</th><th class="num">盈亏数量</th><th class="num">盈亏金额</th></tr></thead><tbody>'+
+  lines.map(function(l){return '<tr><td>'+esc(l.code+" "+l.name)+'</td><td class="num">'+l.book+'</td><td class="num">'+l.actual+
+   '</td><td class="num"'+(l.diff<0?' style="color:#991b1b"':"")+">"+l.diff+'</td><td class="num">'+money(l.amt)+'</td></tr>'}).join("")+
+  '</tbody></table></div><p>盘盈合计 <b>'+money(gain)+'</b> 元，盘亏合计 <b>'+money(loss)+'</b> 元 '+
+  '<button class="btn2" onclick="stTakeVoucher(\''+rec.id+'\')">生成盘盈盘亏凭证</button></p>'}
+function stTakeVoucher(id){var t=S.stocktakes.find(function(x){return x.id===id});
+ if(!t||t.voucherDone)return;
+ if(!t.gain&&!t.loss){t.voucherDone=true;save();vStock();return alert("账实相符，无需生成凭证")}
+ var lines=[];
+ if(t.gain>0)lines.push({code:"1405",debit:t.gain,credit:0},{code:"5051",debit:0,credit:t.gain});
+ if(t.loss>0)lines.push({code:"5711",debit:t.loss,credit:0},{code:"1405",debit:0,credit:t.loss});
+ var v=mkVoucher(t.date,"记","库存盘点盈亏处理（盘盈"+money(t.gain)+"/盘亏"+money(t.loss)+"）",lines,false,false);
+ if(!v)return;t.voucherDone=true;
+ logAct("盘点生成凭证",t.date+" 盘盈"+money(t.gain)+" 盘亏"+money(t.loss));save();vStock();
+ alert("盘盈盘亏凭证已生成（盘盈贷 5051 其他业务收入，盘亏借 5711 营业外支出）")}
+function stExport(){if(!gate("export","导出"))return;var rows=[["编码","名称","单位","计价方法","结存数量","结存金额","平均单价"]];
+ S.stockItems.forEach(function(i){var c=stCalc(i.code);
+  rows.push([i.code,i.name,i.unit,i.costMethod==="fifo"?"先进先出":"移动平均",c.qty,c.amt,c.avg])});
+ logAct("导出库存结存","");save();download("库存结存表.csv",csv(rows),"text/csv;charset=utf-8")}
+
+/* ================= 4. 工资 vPayroll ================= */
+function prCalc(p){var gross=r2((+p.base||0)+(+p.bonus||0));
+ var taxable=Math.max(0,r2(gross-5000-(+p.social||0)-(+p.house||0)));
+ var br=[[3000,.03,0],[12000,.10,210],[25000,.20,1410],[35000,.25,2660],[55000,.30,4410],[80000,.35,7160],[Infinity,.45,15160]];
+ var b=br.find(function(x){return taxable<=x[0]});
+ var tax=r2(Math.max(0,taxable*b[1]-b[2]));
+ var net=r2(gross-(+p.social||0)-(+p.house||0)-(+p.deduct||0)-tax);
+ return{gross:gross,taxable:taxable,rate:b[1],tax:tax,net:net}}
+function prMonthList(){return S.payrolls.filter(function(p){return p.month===curMonth})}
+function vPayroll(){p2init();var list=prMonthList();
+ var tot={gross:0,tax:0,net:0,social:0,house:0};
+ list.forEach(function(p){var c=prCalc(p);tot.gross=r2(tot.gross+c.gross);tot.tax=r2(tot.tax+c.tax);
+  tot.net=r2(tot.net+c.net);tot.social=r2(tot.social+(+p.social||0));tot.house=r2(tot.house+(+p.house||0))});
+ p2view('<div class="card"><h2>工资管理（'+curMonth+'）</h2><div class="row noprint">'+p2monthBar("vPayroll")+
+ '<button class="btn2" onclick="prExportBank()">导出银行代发 CSV</button>'+
+ '<button class="btn2" onclick="prVoucher()">生成工资凭证</button></div>'+
+ '<div class="msg">个税为简化累计预扣测算：月应纳税所得＝应发工资－5000－社保个人－公积金个人，按 3%/10%/20%/25%/30%/35%/45% 七级税率速算；正式申报以个税系统累计数据为准。</div>'+
+ '<div class="row noprint"><label>姓名<input id="prName"></label>'+
+ '<label>基本工资<input id="prBase" type="number" step="0.01" min="0"></label>'+
+ '<label>奖金<input id="prBonus" type="number" step="0.01" min="0"></label>'+
+ '<label>社保个人<input id="prSocial" type="number" step="0.01" min="0"></label>'+
+ '<label>公积金个人<input id="prHouse" type="number" step="0.01" min="0"></label>'+
+ '<label>其他扣款<input id="prDeduct" type="number" step="0.01" min="0"></label>'+
+ '<label>银行账号（代发用，可空）<input id="prBank"></label>'+
+ '<button class="btn2" onclick="prAdd()">录入</button></div>'+
+ '<div class="tblwrap"><table><thead><tr><th>姓名</th><th class="num">基本</th><th class="num">奖金</th><th class="num">应发</th><th class="num">社保</th><th class="num">公积金</th><th class="num">其他扣款</th><th class="num">个税</th><th class="num">实发</th><th class="noprint">操作</th></tr></thead><tbody>'+
+ (list.map(function(p){var c=prCalc(p);
+  return '<tr><td>'+esc(p.name)+'</td><td class="num">'+money(p.base)+'</td><td class="num">'+money(p.bonus)+
+  '</td><td class="num">'+money(c.gross)+'</td><td class="num">'+money(p.social)+'</td><td class="num">'+money(p.house)+
+  '</td><td class="num">'+money(p.deduct)+'</td><td class="num">'+money(c.tax)+'</td><td class="num"><b>'+money(c.net)+
+  '</b></td><td class="noprint"><button class="btn2" onclick="prSlip(\''+p.id+'\')">工资条</button> '+
+  '<button class="btn2 danger" onclick="p2del(\'payrolls\',\''+p.id+'\',\'工资记录\',\'vPayroll\')">删除</button></td></tr>'}).join("")||
+  '<tr><td colspan="10">本月暂无工资记录</td></tr>')+
+ '<tr><td><b>合计（'+list.length+' 人）</b></td><td></td><td></td><td class="num"><b>'+money(tot.gross)+
+ '</b></td><td class="num"><b>'+money(tot.social)+'</b></td><td class="num"><b>'+money(tot.house)+
+ '</b></td><td></td><td class="num"><b>'+money(tot.tax)+'</b></td><td class="num"><b>'+money(tot.net)+'</b></td><td></td></tr>'+
+ '</tbody></table></div>'+
+ '<p>社保个人合计 <b>'+money(tot.social)+'</b> 元，公积金个人合计 <b>'+money(tot.house)+'</b> 元，合计 <b>'+money(tot.social+tot.house)+'</b> 元（单位缴纳部分请另行计提）。</p></div>')}
+function prAdd(){var name=p2v("prName");if(!name)return alert("请填写姓名");
+ S.payrolls.push({id:uid("pr"),month:curMonth,name:name,base:p2n("prBase"),bonus:p2n("prBonus"),
+  deduct:p2n("prDeduct"),social:p2n("prSocial"),house:p2n("prHouse"),bank:p2v("prBank")});
+ logAct("录入工资",curMonth+" "+name);save();vPayroll()}
+function prSlip(id){var p=S.payrolls.find(function(x){return x.id===id});if(!p)return;var c=prCalc(p);
+ openModal("工资条 "+p.month,'<h3 style="text-align:center">'+esc(S.company||"")+' 工资条（'+esc(p.month)+'）</h3>'+
+ '<p>姓名：<b>'+esc(p.name)+'</b></p><div class="tblwrap"><table><tbody>'+
+ [["基本工资",p.base],["奖金",p.bonus],["应发合计",c.gross],["社保个人",-p.social],["公积金个人",-p.house],
+  ["其他扣款",-p.deduct],["个人所得税（税率"+(c.rate*100)+"%）",-c.tax],["实发工资",c.net]]
+  .map(function(r){return '<tr><td>'+r[0]+'</td><td class="num">'+money(r[1])+'</td></tr>'}).join("")+
+ '</tbody></table></div><p><button class="btn2" onclick="window.print()">打印工资条</button></p>')}
+function prExportBank(){if(!gate("export","导出"))return;var list=prMonthList();
+ if(!list.length)return alert("本月暂无工资记录");
+ var rows=[["姓名","银行账号","实发金额","备注"]];
+ list.forEach(function(p){rows.push([p.name,p.bank||"（请填写账号）",prCalc(p).net,curMonth+"工资"])});
+ logAct("导出银行代发文件",curMonth+" "+list.length+"人");save();
+ download("银行代发-"+curMonth+".csv",csv(rows),"text/csv;charset=utf-8")}
+function prVoucher(){var list=prMonthList();if(!list.length)return alert("本月暂无工资记录");
+ var gross=0,net=0,tax=0,other=0;
+ list.forEach(function(p){var c=prCalc(p);gross=r2(gross+c.gross);net=r2(net+c.net);
+  tax=r2(tax+c.tax);other=r2(other+(+p.social||0)+(+p.house||0)+(+p.deduct||0))});
+ var dup=S.vouchers.some(function(v){return monthOf(v.date)===curMonth&&
+  String(v.summary||"").indexOf(curMonth+"工资")>=0});
+ if(dup&&!confirm(curMonth+" 已有工资凭证，仍要再生成一张？"))return;
+ var y=+curMonth.slice(0,4),m=+curMonth.slice(5,7),last=new Date(y,m,0).getDate();
+ var lines=[{code:"5602",debit:gross,credit:0},{code:"2211",debit:0,credit:net}];
+ if(tax>0)lines.push({code:"2221",debit:0,credit:tax});
+ if(other>0)lines.push({code:"1002",debit:0,credit:other});
+ var v=mkVoucher(curMonth+"-"+String(last).padStart(2,"0"),"记",curMonth+"工资计提发放（"+list.length+"人）",lines,false,false);
+ if(!v)return;logAct("生成工资凭证",curMonth+" 应发"+money(gross)+" 实发"+money(net));save();
+ alert("工资凭证已生成：借 5602 "+money(gross)+" / 贷 2211 "+money(net)+
+  (tax>0?" / 贷 2221 "+money(tax):"")+(other>0?" / 贷 1002 "+money(other):""))}
+
+/* ================= 5. 预算 vBudget ================= */
+function bgActual(b){var a=monthActivity(b.subject,b.month,false);
+ var s=S.subjects.find(function(x){return x.code===b.subject});
+ return s&&s.dir==="credit"?r2(a.credit-a.debit):r2(a.debit-a.credit)}
+function vBudget(){p2init();var list=S.budgets.filter(function(b){return b.month===curMonth});
+ var opts=S.subjects.map(function(s){return '<option value="'+esc(s.code)+'">'+esc(s.code+" "+s.name)+"</option>"}).join("");
+ p2view('<div class="card"><h2>预算管理（'+curMonth+'）</h2><div class="row noprint">'+p2monthBar("vBudget")+
+ '<button class="btn2" onclick="bgExport()">导出执行对比 CSV</button></div>'+
+ '<div class="row noprint"><label>部门<input id="bgDept" placeholder="如 销售部"></label>'+
+ '<label>科目<select id="bgSubject">'+opts+'</select></label>'+
+ '<label>预算金额<input id="bgAmt" type="number" step="0.01" min="0"></label>'+
+ '<button class="btn2" onclick="bgAdd()">编制预算</button></div>'+
+ '<div class="tblwrap"><table><thead><tr><th>部门</th><th>科目</th><th class="num">预算</th><th class="num">实际发生</th><th class="num">执行率</th><th class="num">差额</th><th>预警</th><th class="noprint">操作</th></tr></thead><tbody>'+
+ (list.map(function(b){var act=bgActual(b),rate=b.amount>0?r2(act/b.amount*100):0,over=act>b.amount;
+  return '<tr'+(over?' style="background:#fee2e2"':"")+"><td>"+esc(b.dept)+'</td><td>'+esc(subjName(b.subject))+
+  '</td><td class="num">'+money(b.amount)+'</td><td class="num">'+money(act)+'</td><td class="num">'+rate+
+  '%</td><td class="num">'+money(b.amount-act)+'</td><td>'+(over?'<span class="tag red">超支</span>':
+  rate>=80?'<span class="tag gray">接近预算</span>':'<span class="tag">正常</span>')+
+  '</td><td class="noprint"><button class="btn2 danger" onclick="p2del(\'budgets\',\''+b.id+'\',\'预算\',\'vBudget\')">删除</button></td></tr>'}).join("")||
+  '<tr><td colspan="8">本月暂无预算</td></tr>')+'</tbody></table></div>'+
+ '<div class="msg">实际发生取自本月凭证该科目发生额（借方科目取借－贷，贷方科目取贷－借）；执行率≥80% 提醒，超过 100% 红标超支。</div></div>')}
+function bgAdd(){var amt=p2n("bgAmt");if(amt<=0)return alert("预算金额须大于 0");
+ S.budgets.push({id:uid("bg"),month:curMonth,dept:p2v("bgDept")||"（未分部门）",
+  subject:p2v("bgSubject"),amount:amt});
+ logAct("编制预算",curMonth+" "+p2v("bgDept")+" "+subjName(p2v("bgSubject"))+" "+money(amt));save();vBudget()}
+function bgExport(){if(!gate("export","导出"))return;
+ var rows=[["月份","部门","科目编码","科目名称","预算","实际发生","执行率%","差额","状态"]];
+ S.budgets.filter(function(b){return b.month===curMonth}).forEach(function(b){var act=bgActual(b);
+  rows.push([b.month,b.dept,b.subject,subjName(b.subject),b.amount,act,
+   b.amount>0?r2(act/b.amount*100):0,r2(b.amount-act),act>b.amount?"超支":"正常"])});
+ logAct("导出预算执行对比",curMonth);save();
+ download("预算执行-"+curMonth+".csv",csv(rows),"text/csv;charset=utf-8")}
+
+/* ================= 6. 报销 vExpense ================= */
+function vExpense(){p2init();var canAudit=can("audit");
+ p2view('<div class="card"><h2>费用报销</h2><div class="row noprint">'+
+ '<label>日期<input id="exDate" type="date" value="'+p2today()+'"></label>'+
+ '<label>报销人<input id="exName" value="'+esc(me?me.name:"")+'"></label>'+
+ '<label>部门<input id="exDept"></label>'+
+ '<label>金额<input id="exAmt" type="number" step="0.01" min="0"></label>'+
+ '<label class="grow">事由<input id="exReason" placeholder="如 差旅费/办公用品"></label>'+
+ '<button class="btn2" onclick="exAdd()">提交报销</button></div>'+
+ '<div class="tblwrap"><table><thead><tr><th>日期</th><th>报销人</th><th>部门</th><th class="num">金额</th><th>事由</th><th>状态</th><th class="noprint">操作</th></tr></thead><tbody>'+
+ (S.expenses.slice().reverse().map(function(e){
+  var tag=e.status==="已批准"||e.status==="已生成凭证"?'<span class="tag">'+e.status+'</span>':
+   e.status==="已驳回"?'<span class="tag red">已驳回</span>':'<span class="tag gray">待审批</span>';
+  return '<tr><td>'+esc(e.date)+'</td><td>'+esc(e.name)+'</td><td>'+esc(e.dept)+'</td><td class="num">'+money(e.amount)+
+  '</td><td>'+esc(e.reason)+'</td><td>'+tag+'</td><td class="noprint">'+
+  (e.status==="待审批"&&canAudit?'<button class="btn2" onclick="exApprove(\''+e.id+'\',true)">批准</button> '+
+   '<button class="btn2 danger" onclick="exApprove(\''+e.id+'\',false)">驳回</button> ':"")+
+  (e.status==="已批准"?'<button class="btn2" onclick="exVoucher(\''+e.id+'\')">生成凭证</button> ':"")+
+  (e.status!=="已生成凭证"?'<button class="btn2 danger" onclick="p2del(\'expenses\',\''+e.id+'\',\'报销单\',\'vExpense\')">删除</button>':"")+
+  '</td></tr>'}).join("")||'<tr><td colspan="7">暂无报销单</td></tr>')+
+ '</tbody></table></div>'+
+ (canAudit?"":'<div class="msg">你没有审批权限，批准/驳回按钮仅管理员或有审核权限的员工可见。</div>')+'</div>')}
+function exAdd(){var amt=p2n("exAmt"),name=p2v("exName");
+ if(!name||amt<=0)return alert("请填写报销人和大于 0 的金额");
+ S.expenses.push({id:uid("ex"),date:p2v("exDate")||p2today(),name:name,dept:p2v("exDept"),
+  amount:amt,reason:p2v("exReason"),status:"待审批"});
+ logAct("提交报销",name+" "+money(amt)+" "+p2v("exReason"));save();vExpense()}
+function exApprove(id,ok){if(!gate("audit","审核"))return;
+ var e=S.expenses.find(function(x){return x.id===id});if(!e||e.status!=="待审批")return;
+ e.status=ok?"已批准":"已驳回";e.approveBy=me?me.name:"-";e.approveAt=new Date().toLocaleString("zh-CN");
+ logAct(ok?"批准报销":"驳回报销",e.name+" "+money(e.amount));save();vExpense()}
+function exVoucher(id){var e=S.expenses.find(function(x){return x.id===id});
+ if(!e||e.status!=="已批准")return;
+ var v=mkVoucher(e.date,"付","报销-"+e.name+" "+(e.reason||""),[
+  {code:"5602",debit:e.amount,credit:0},{code:"1002",debit:0,credit:e.amount}],false,false);
+ if(!v)return;e.status="已生成凭证";
+ logAct("报销生成凭证",e.name+" "+money(e.amount));save();vExpense();alert("报销凭证已生成（借 5602 / 贷 1002）")}
+
+/* ================= 7. 合同 vContract ================= */
+function ctDays(end){return Math.ceil((new Date(end)-new Date(p2today()))/864e5)}
+function vContract(){p2init();
+ var soon=S.contracts.filter(function(c){return ctDays(c.end)<=30}).length;
+ p2view('<div class="card"><h2>合同台账</h2>'+
+ (soon?'<div class="msg">有 '+soon+' 份合同 30 天内到期或已到期，请及时处理（红标）。</div>':"")+
+ '<div class="row noprint"><label>合同编号<input id="ctNo"></label>'+
+ '<label class="grow">对方单位<input id="ctParty"></label>'+
+ '<label>金额<input id="ctAmt" type="number" step="0.01" min="0"></label>'+
+ '<label>开始日期<input id="ctStart" type="date" value="'+p2today()+'"></label>'+
+ '<label>结束日期<input id="ctEnd" type="date" value="'+p2today()+'"></label>'+
+ '<label class="grow">收付款计划<input id="ctPlan" placeholder="如 签约付30%，验收付70%"></label>'+
+ '<button class="btn2" onclick="ctAdd()">登记合同</button>'+
+ '<button class="btn2" onclick="ctExport()">导出台账 CSV</button></div>'+
+ '<div class="tblwrap"><table><thead><tr><th>编号</th><th>对方单位</th><th class="num">金额</th><th>起止日期</th><th>到期提醒</th><th>收付款计划</th><th class="noprint">操作</th></tr></thead><tbody>'+
+ (S.contracts.slice().sort(function(a,b){return a.end<b.end?-1:1}).map(function(c){var d=ctDays(c.end);
+  return '<tr'+(d<=30?' style="background:#fee2e2"':"")+"><td>"+esc(c.no)+'</td><td>'+esc(c.party)+
+  '</td><td class="num">'+money(c.amount)+'</td><td>'+esc(c.start)+" 至 "+esc(c.end)+'</td><td>'+
+  (d<0?'<span class="tag red">已到期 '+(-d)+' 天</span>':d<=30?'<span class="tag red">'+d+' 天后到期</span>':
+   '<span class="tag">'+d+' 天后到期</span>')+'</td><td>'+esc(c.plan)+
+  '</td><td class="noprint"><button class="btn2 danger" onclick="p2del(\'contracts\',\''+c.id+'\',\'合同\',\'vContract\')">删除</button></td></tr>'}).join("")||
+  '<tr><td colspan="7">暂无合同</td></tr>')+'</tbody></table></div></div>')}
+function ctAdd(){var party=p2v("ctParty");if(!party)return alert("请填写对方单位");
+ if(p2v("ctEnd")<p2v("ctStart"))return alert("结束日期不能早于开始日期");
+ S.contracts.push({id:uid("ct"),no:p2v("ctNo"),party:party,amount:p2n("ctAmt"),
+  start:p2v("ctStart"),end:p2v("ctEnd"),plan:p2v("ctPlan")});
+ logAct("登记合同",p2v("ctNo")+" "+party+" "+money(p2n("ctAmt")));save();vContract()}
+function ctExport(){if(!gate("export","导出"))return;
+ var rows=[["合同编号","对方单位","金额","开始日期","结束日期","收付款计划"]];
+ S.contracts.forEach(function(c){rows.push([c.no,c.party,c.amount,c.start,c.end,c.plan])});
+ logAct("导出合同台账","");save();download("合同台账.csv",csv(rows),"text/csv;charset=utf-8")}
+
+/* ================= 8. 审批流 vApprove ================= */
+function apLog(type,ref,action,detail){S.approveLog.push({id:uid("ap"),
+ time:new Date().toLocaleString("zh-CN"),by:me?me.name:"-",type:type,ref:ref,action:action,detail:detail||""})}
+function vApprove(){p2init();var levels=+S.approveCfg.levels||1,canAudit=can("audit");
+ var pendV=S.vouchers.filter(function(v){return !v.audited&&!v.approveRejected});
+ var rejV=S.vouchers.filter(function(v){return !v.audited&&v.approveRejected});
+ var pendE=S.expenses.filter(function(e){return e.status==="待审批"});
+ var prog=function(x){var n=(x.approveByList||[]).length;
+  return levels>1?' <span class="tag gray">已批 '+n+"/"+levels+"</span>":""};
+ p2view('<div class="card"><h2>审批流</h2><div class="row noprint">'+
+ '<label>审批级数<select id="apLevels" onchange="apSetLevels()">'+
+ '<option value="1"'+(levels===1?" selected":"")+'>一级审批（一人批准生效）</option>'+
+ '<option value="2"'+(levels===2?" selected":"")+'>二级审批（两名不同审批人批准生效）</option></select></label>'+
+ '<span>待审批：凭证 '+pendV.length+' 张，报销 '+pendE.length+' 单</span></div>'+
+ (canAudit?"":'<div class="msg">你没有审批权限，以下仅可查看；批准/驳回需管理员或有审核权限的员工操作。</div>')+
+ '<h3>待审批凭证（未审核）</h3><div class="tblwrap"><table><thead><tr><th>日期</th><th>字号</th><th>摘要</th><th class="num">金额</th><th class="noprint">操作</th></tr></thead><tbody>'+
+ (pendV.map(function(v){var amt=r2(v.lines.reduce(function(a,l){return a+(+l.debit||0)},0));
+  return '<tr><td>'+esc(v.date)+'</td><td>'+esc(v.word)+"-"+esc(v.no)+'</td><td>'+esc(v.summary)+prog(v)+
+  '</td><td class="num">'+money(amt)+'</td><td class="noprint">'+(canAudit?
+   '<button class="btn2" onclick="apVoucher(\''+v.id+'\',true)">批准</button> '+
+   '<button class="btn2 danger" onclick="apVoucher(\''+v.id+'\',false)">驳回</button>':"")+'</td></tr>'}).join("")||
+  '<tr><td colspan="5">无待审批凭证</td></tr>')+'</tbody></table></div>'+
+ (rejV.length?'<h3>已驳回凭证</h3><div class="tblwrap"><table><thead><tr><th>日期</th><th>字号</th><th>摘要</th><th>驳回原因</th><th class="noprint">操作</th></tr></thead><tbody>'+
+  rejV.map(function(v){return '<tr><td>'+esc(v.date)+'</td><td>'+esc(v.word)+"-"+esc(v.no)+'</td><td>'+esc(v.summary)+
+   '</td><td>'+esc(v.approveRejected.reason||"")+"（"+esc(v.approveRejected.by||"")+'）</td><td class="noprint">'+
+   '<button class="btn2" onclick="apResubmit(\''+v.id+'\')">重新提交审批</button></td></tr>'}).join("")+
+  '</tbody></table></div>':"")+
+ '<h3>待审批报销</h3><div class="tblwrap"><table><thead><tr><th>日期</th><th>报销人</th><th class="num">金额</th><th>事由</th><th class="noprint">操作</th></tr></thead><tbody>'+
+ (pendE.map(function(e){return '<tr><td>'+esc(e.date)+'</td><td>'+esc(e.name)+prog(e)+'</td><td class="num">'+money(e.amount)+
+  '</td><td>'+esc(e.reason)+'</td><td class="noprint">'+(canAudit?
+   '<button class="btn2" onclick="apExpense(\''+e.id+'\',true)">批准</button> '+
+   '<button class="btn2 danger" onclick="apExpense(\''+e.id+'\',false)">驳回</button>':"")+'</td></tr>'}).join("")||
+  '<tr><td colspan="5">无待审批报销</td></tr>')+'</tbody></table></div>'+
+ '<h3>审批记录</h3><div class="tblwrap"><table><thead><tr><th>时间</th><th>审批人</th><th>类型</th><th>事项</th><th>结果</th></tr></thead><tbody>'+
+ (S.approveLog.slice().reverse().slice(0,100).map(function(l){
+  return '<tr><td>'+esc(l.time)+'</td><td>'+esc(l.by)+'</td><td>'+esc(l.type)+'</td><td>'+esc(l.ref)+
+  (l.detail?"（"+esc(l.detail)+"）":"")+'</td><td>'+esc(l.action)+'</td></tr>'}).join("")||
+  '<tr><td colspan="5">暂无审批记录</td></tr>')+'</tbody></table></div></div>')}
+function apSetLevels(){if(!gate("audit","审核")){vApprove();return}
+ S.approveCfg.levels=+p2v("apLevels")||1;
+ logAct("设置审批级数",S.approveCfg.levels+"级");save();vApprove()}
+/* 返回 true=已达批准级数可生效；二级审批同一人不能批两次 */
+function apStep(x){var levels=+S.approveCfg.levels||1,who=me?(me.username||me.name):"-";
+ x.approveByList=x.approveByList||[];
+ if(x.approveByList.indexOf(who)>=0){alert("你已批准过该事项，二级审批需另一名审批人批准");return false}
+ x.approveByList.push(who);return x.approveByList.length>=levels}
+function apVoucher(id,ok){if(!gate("audit","审核"))return;
+ var v=S.vouchers.find(function(x){return x.id===id});if(!v||v.audited)return;
+ var ref=v.word+"-"+v.no+" "+(v.summary||"");
+ if(!ok){var reason=prompt("驳回原因（凭证 "+ref+"）","");if(reason==null)return;
+  v.approveRejected={by:me?me.name:"-",time:new Date().toLocaleString("zh-CN"),reason:reason};
+  v.approveByList=[];apLog("凭证",ref,"驳回",reason);logAct("审批驳回凭证",ref);save();vApprove();return}
+ if(apStep(v)){v.audited=true;delete v.approveRejected;
+  apLog("凭证",ref,"批准生效","");logAct("审批批准凭证",ref)}
+ else apLog("凭证",ref,"一级批准（待二级）","");
+ save();vApprove()}
+function apResubmit(id){var v=S.vouchers.find(function(x){return x.id===id});if(!v)return;
+ delete v.approveRejected;v.approveByList=[];
+ apLog("凭证",v.word+"-"+v.no+" "+(v.summary||""),"重新提交","");
+ logAct("凭证重新提交审批",v.word+"-"+v.no);save();vApprove()}
+function apExpense(id,ok){if(!gate("audit","审核"))return;
+ var e=S.expenses.find(function(x){return x.id===id});if(!e||e.status!=="待审批")return;
+ var ref=e.name+" 报销 "+money(e.amount)+" "+(e.reason||"");
+ if(!ok){var reason=prompt("驳回原因（"+ref+"）","");if(reason==null)return;
+  e.status="已驳回";e.approveByList=[];apLog("报销",ref,"驳回",reason);
+  logAct("审批驳回报销",ref);save();vApprove();return}
+ if(apStep(e)){e.status="已批准";e.approveBy=me?me.name:"-";
+  e.approveAt=new Date().toLocaleString("zh-CN");
+  apLog("报销",ref,"批准生效","");logAct("审批批准报销",ref)}
+ else apLog("报销",ref,"一级批准（待二级）","");
+ save();vApprove()}
+
+/* ===== v0.6.0 part3.js ===== */
+/* ===== 夏种财务 v0.6.0 第3部分：数据接口导入 / 快捷键 / 自定义快捷键 / 主题扩展 / 首页业务模块 =====
+   依赖全局：S,me,curMonth,curView,esc,money,r2,uid,save,logAct,download,csv,openModal,closeModal,
+   subjName,monthOf,can,gate,go,NAV,THEMES,themePref,applyTheme,vSettings,vTheme,vHome,HELP(可选)
+   第1部分提供：ensureExt(), mkVoucher(...) —— 本文件直接调用，不重复定义。 */
+
+/* ---------- 通用工具 ---------- */
+function p3Append(html){var v=document.getElementById("view");if(!v)return null;
+ var d=document.createElement("div");d.innerHTML=html;v.appendChild(d);return d}
+function p3Norm(s){return String(s==null?"":s).replace(/\s+/g," ").trim()}
+function p3Num(v){if(v==null)return 0;var n=parseFloat(String(v).replace(/[,\s￥¥元]/g,""));return isNaN(n)?0:r2(n)}
+function p3Pad(n){return (n<10?"0":"")+n}
+/* 日期归一化：支持 yyyy-mm-dd / yyyy/m/d / yyyymmdd / yyyy年m月d日 / Excel 序列号，非法返回 "" */
+function p3Date(v){
+ if(v==null||v==="")return "";
+ if(typeof v==="number"||/^\d+(\.\d+)?$/.test(String(v).trim())){
+  var n=+v;if(n>20000&&n<90000){var d=new Date(Date.UTC(1899,11,30)+Math.floor(n)*86400000);
+   return d.getUTCFullYear()+"-"+p3Pad(d.getUTCMonth()+1)+"-"+p3Pad(d.getUTCDate())}
+  if(/^\d{8}$/.test(String(v).trim()))v=String(v).trim();
+  else if(typeof v==="number")return ""}
+ var s=String(v).trim().replace(/[年月]/g,"-").replace(/日/g,"").replace(/\//g,"-").replace(/\./g,"-");
+ var m=s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/)||s.match(/^(\d{4})(\d{2})(\d{2})$/);
+ if(!m)return "";
+ var y=+m[1],mo=+m[2],da=+m[3],dt=new Date(y,mo-1,da);
+ if(dt.getFullYear()!==y||dt.getMonth()!==mo-1||dt.getDate()!==da)return "";
+ return y+"-"+p3Pad(mo)+"-"+p3Pad(da)}
+/* mkVoucher 适配：兼容对象式 mkVoucher({date,word,summary,lines,audited}) 与位置式
+   mkVoucher(date,word,summary,lines,audited)；以 S.vouchers 是否新增为准校验，
+   若 mkVoucher 只返回凭证对象未入账则补入账；全部失败才手动入账兜底。返回凭证对象或 null */
+function p3MkVoucher(date,word,summary,lines,audited){
+ var before=S.vouchers.length,ret=null;
+ function added(){return S.vouchers.length>before?S.vouchers[S.vouchers.length-1]:null}
+ try{ret=mkVoucher({date:date,word:word,summary:summary,lines:lines,audited:!!audited})}catch(e){}
+ var v=added();if(v){if(audited&&!v.audited)v.audited=true;return v}
+ if(ret&&typeof ret==="object"&&Array.isArray(ret.lines)){S.vouchers.push(ret);
+  if(audited)ret.audited=true;return ret}
+ try{ret=mkVoucher(date,word,summary,lines,!!audited)}catch(e){}
+ v=added();if(v){if(audited&&!v.audited)v.audited=true;return v}
+ if(ret&&typeof ret==="object"&&Array.isArray(ret.lines)){S.vouchers.push(ret);
+  if(audited)ret.audited=true;return ret}
+ var m=monthOf(date);
+ var no=S.vouchers.filter(function(x){return monthOf(x.date)===m})
+  .reduce(function(a,x){return Math.max(a,x.no||0)},0)+1;
+ v={id:"v"+(S.seq++),date:date,word:word||"记",no:no,summary:summary,lines:lines,audited:!!audited};
+ S.vouchers.push(v);return v}
+
+/* ---------- zip 自解析（xlsx / ofd 共用） ---------- */
+function p3Inflate(bytes){ /* deflate-raw 解压，返回 Promise<Uint8Array> */
+ if(typeof DecompressionStream==="undefined")
+  return Promise.reject(new Error("当前浏览器不支持 DecompressionStream，请换 Chrome/Edge 打开"));
+ var ds=new DecompressionStream("deflate-raw");
+ var stream=new Blob([bytes]).stream().pipeThrough(ds);
+ return new Response(stream).arrayBuffer().then(function(ab){return new Uint8Array(ab)})}
+/* unzipEntries(arrayBuffer) -> Promise<{条目名: 文本}>；解析中央目录，stored 直读、deflate 解压 */
+function unzipEntries(ab){
+ var u8=new Uint8Array(ab),dv=new DataView(ab),dec=new TextDecoder("utf-8");
+ var eocd=-1;
+ for(var i=u8.length-22;i>=Math.max(0,u8.length-22-65536);i--){
+  if(dv.getUint32(i,true)===0x06054b50){eocd=i;break}}
+ if(eocd<0)return Promise.reject(new Error("不是有效的 zip/xlsx/ofd 文件（找不到中央目录）"));
+ var count=dv.getUint16(eocd+10,true),cdOff=dv.getUint32(eocd+16,true),entries=[],p=cdOff;
+ for(var k=0;k<count&&p+46<=u8.length;k++){
+  if(dv.getUint32(p,true)!==0x02014b50)break;
+  var method=dv.getUint16(p+10,true),compSize=dv.getUint32(p+20,true);
+  var nameLen=dv.getUint16(p+28,true),extraLen=dv.getUint16(p+30,true),cmtLen=dv.getUint16(p+32,true);
+  var localOff=dv.getUint32(p+42,true);
+  var name=dec.decode(u8.subarray(p+46,p+46+nameLen));
+  entries.push({name:name,method:method,compSize:compSize,localOff:localOff});
+  p+=46+nameLen+extraLen+cmtLen}
+ var out={},chain=Promise.resolve();
+ entries.forEach(function(en){
+  chain=chain.then(function(){
+   if(en.name.slice(-1)==="/")return;
+   var lo=en.localOff;
+   if(dv.getUint32(lo,true)!==0x04034b50)return;
+   var ln=dv.getUint16(lo+26,true),le=dv.getUint16(lo+28,true);
+   var start=lo+30+ln+le,comp=u8.subarray(start,start+en.compSize);
+   if(en.method===0){out[en.name]=dec.decode(comp);return}
+   if(en.method===8)return p3Inflate(comp).then(function(raw){out[en.name]=dec.decode(raw)});
+   /* 其他压缩方法不支持，跳过该条目 */})});
+ return chain.then(function(){return out})}
+
+/* ---------- 表格解析：CSV 文本 / xlsx ---------- */
+function p3ParseCsv(text){
+ text=String(text||"").replace(/^\ufeff/,"");
+ var first=text.split(/\r?\n/)[0]||"";
+ var delim=first.indexOf("\t")>=0?"\t":(first.split(";").length>first.split(",").length?";":",");
+ var rows=[],row=[],cell="",q=false;
+ for(var i=0;i<text.length;i++){var c=text[i];
+  if(q){if(c==='"'){if(text[i+1]==='"'){cell+='"';i++}else q=false}else cell+=c}
+  else if(c==='"'&&cell==="")q=true;
+  else if(c===delim){row.push(cell);cell=""}
+  else if(c==="\n"||c==="\r"){if(c==="\r"&&text[i+1]==="\n")i++;
+   row.push(cell);cell="";rows.push(row);row=[]}
+  else cell+=c}
+ if(cell!==""||row.length){row.push(cell);rows.push(row)}
+ return rows.filter(function(r){return r.some(function(x){return String(x).trim()!==""})})}
+function p3ColIdx(ref){var m=String(ref||"").match(/^[A-Z]+/i);if(!m)return -1;
+ var n=0,s=m[0].toUpperCase();for(var i=0;i<s.length;i++)n=n*26+(s.charCodeAt(i)-64);return n-1}
+function p3XmlText(node,tag){ /* 取后代中所有 tag 的文本拼接（兼容命名空间前缀） */
+ var out=[],all=node.getElementsByTagName("*");
+ for(var i=0;i<all.length;i++){var ln=all[i].localName||all[i].nodeName;
+  if(ln===tag)out.push(all[i].textContent||"")}
+ return out.join("")}
+function p3ParseXlsx(ab){
+ return unzipEntries(ab).then(function(files){
+  var shared=[];
+  var ssName=Object.keys(files).filter(function(n){return /sharedStrings\.xml$/i.test(n)})[0];
+  if(ssName){var sd=new DOMParser().parseFromString(files[ssName],"text/xml");
+   var sis=sd.getElementsByTagName("*");
+   for(var i=0;i<sis.length;i++){var ln=sis[i].localName||sis[i].nodeName;
+    if(ln==="si")shared.push(p3XmlText(sis[i],"t"))}}
+  var sheetNames=Object.keys(files).filter(function(n){return /worksheets\/sheet\d*\.xml$/i.test(n)}).sort();
+  var sheetName=sheetNames.filter(function(n){return /sheet1\.xml$/i.test(n)})[0]||sheetNames[0];
+  if(!sheetName)throw new Error("xlsx 里找不到工作表（xl/worksheets/sheet1.xml）");
+  var doc=new DOMParser().parseFromString(files[sheetName],"text/xml");
+  var rows=[],rowEls=doc.getElementsByTagName("*");
+  for(var r=0;r<rowEls.length;r++){var rln=rowEls[r].localName||rowEls[r].nodeName;
+   if(rln!=="row")continue;
+   var cells=[],cs=rowEls[r].childNodes;
+   for(var c=0;c<cs.length;c++){var ce=cs[c];
+    if(ce.nodeType!==1)continue;
+    var cln=ce.localName||ce.nodeName;if(cln!=="c")continue;
+    var idx=p3ColIdx(ce.getAttribute("r"));if(idx<0)idx=cells.length;
+    var t=ce.getAttribute("t"),val="";
+    if(t==="inlineStr")val=p3XmlText(ce,"t");
+    else{var v=p3XmlText(ce,"v");
+     if(t==="s")val=shared[parseInt(v,10)]||"";
+     else if(t==="str"||t==="e")val=v;
+     else val=v===""?"":(isNaN(+v)?v:+v)}
+    cells[idx]=val}
+   for(var j=0;j<cells.length;j++)if(cells[j]==null)cells[j]="";
+   if(cells.some(function(x){return String(x).trim()!==""}))rows.push(cells)}
+  return rows})}
+/* 选文件 -> Promise<二维行数组>（.xlsx 自解析，.csv/.txt 文本解析） */
+function p3ReadTable(file){
+ if(/\.xlsx$/i.test(file.name))return file.arrayBuffer().then(p3ParseXlsx);
+ if(/\.xls$/i.test(file.name))
+  return Promise.reject(new Error("暂不支持旧版 .xls，请在 Excel 里另存为 .xlsx 或 .csv 后再导入"));
+ return file.text().then(p3ParseCsv)}
+/* 表头自动匹配：在前 6 行找命中字典最多的行作表头，返回 {headIdx, map:{字段:列号}, names:{字段:表头名}} */
+function p3MapCols(rows,dict){
+ var best=null;
+ for(var i=0;i<Math.min(rows.length,6);i++){
+  var map={},names={},hit=0;
+  rows[i].forEach(function(cell,ci){var h=p3Norm(cell).replace(/[\s：:（）()]/g,"");
+   if(!h)return;
+   Object.keys(dict).forEach(function(f){
+    if(map[f]!=null)return;
+    if(dict[f].some(function(k){return h===k||h.indexOf(k)>=0})){map[f]=ci;names[f]=p3Norm(cell);hit++}})});
+  if(!best||hit>best.hit)best={headIdx:i,map:map,names:names,hit:hit}}
+ return best||{headIdx:0,map:{},names:{},hit:0}}
+function p3Cell(row,map,f){return map[f]==null?"":row[map[f]]}
+function p3MapDesc(mc,labels){return Object.keys(labels).map(function(f){
+ return labels[f]+"→"+(mc.names[f]?("「"+mc.names[f]+"」"):"未匹配")}).join("　")}
+
+/* ---------- 1. 数据接口页 vImport ---------- */
+var impV=null;    /* {groups:[{date,word,summary,lines,td,tc,ok}],errors:[],file} */
+var impInv=null;  /* [{no,date,seller,buyer,amount,tax,total,kind,file}] */
+var impInvSkip=[];/* [{file,why}] */
+var impBank=null; /* [{date,summary,party,income,expense,balance}] */
+function vImport(){
+ if(typeof ensureExt==="function")ensureExt();
+ document.getElementById("view").innerHTML=
+ '<div class="card"><h2>数据接口 · Excel 批量导入凭证</h2>'+
+ '<p style="font-size:13px;color:#64748b;margin:0">按模板填好后选择 .xlsx / .csv 文件：自动匹配表头列，先出校验报告（科目不存在、借贷不平、日期错误逐行列出），确认后才批量生成凭证。同一凭证字+日期+摘要的各行合并为一张凭证。</p>'+
+ '<div class="row" style="margin-top:10px"><button class="btn2" onclick="impTpl()">下载凭证导入模板 CSV</button>'+
+ '<label class="btn2" style="cursor:pointer">选择 Excel/CSV 文件<input type="file" accept=".xlsx,.csv,.txt" style="display:none" onchange="impVoucherFile(this)"></label>'+
+ '<label>导入状态<select id="impVAud"><option value="0">草稿（未审核）</option><option value="1">已审核</option></select></label></div>'+
+ '<div id="impVReport"></div></div>'+
+ '<div class="card"><h2>电子发票导入（OFD / XML 数电票）</h2>'+
+ '<p style="font-size:13px;color:#64748b;margin:0">可多选 .ofd / .xml 文件，自动识别发票号码、开票日期、销售方、购买方、金额、税额、价税合计；购买方是本公司判进项、销售方是本公司判销项，判不了时用右侧选择。按发票号码去重，无号码的跳过并列明。</p>'+
+ '<div class="row" style="margin-top:10px">'+
+ '<label class="btn2" style="cursor:pointer">选择发票文件（可多选）<input type="file" accept=".ofd,.xml" multiple style="display:none" onchange="impInvFile(this)"></label>'+
+ '<label>判不了时按<select id="impInvKind"><option value="in">进项发票</option><option value="out">销项发票</option></select></label></div>'+
+ '<div id="impInvReport"></div></div>'+
+ '<div class="card"><h2>银行流水导入</h2>'+
+ '<p style="font-size:13px;color:#64748b;margin:0">选择银行导出的 .xlsx / .csv 流水：自动匹配日期/摘要/对方/收入/支出/余额列，确认后导入流水库，再到「出纳」页对账。下方可设关键词规则把流水批量生成凭证（借/贷 1002 银行存款）。</p>'+
+ '<div class="row" style="margin-top:10px">'+
+ '<label class="btn2" style="cursor:pointer">选择流水文件<input type="file" accept=".xlsx,.csv,.txt" style="display:none" onchange="impBankFile(this)"></label>'+
+ '<button class="btn2" onclick="go(\'cashier\')">去出纳页对账</button></div>'+
+ '<div id="impBankReport"></div>'+
+ '<h3>流水生成凭证规则</h3>'+
+ '<p style="font-size:13px;color:#64748b;margin:0">每行一条：关键词=科目编码（如：工资=2211）。流水摘要或对方含关键词时生成凭证：收入借 1002 贷该科目，支出借该科目贷 1002；已生成过的流水不重复生成。</p>'+
+ '<textarea id="impBankRules" rows="4" style="width:100%;margin-top:8px" placeholder="工资=2211&#10;房租=5602&#10;货款=1122">'+esc(impBankRulesLoad())+'</textarea>'+
+ '<div class="row" style="margin-top:8px"><button class="btn2" onclick="impBankRulesSave()">保存规则</button>'+
+ '<button class="btn2" onclick="impBankGen()">按规则生成凭证</button></div>'+
+ '<div id="impBankGenReport"></div></div>'}
+/* --- 1a. Excel 批量导入凭证 --- */
+function impTpl(){
+ var rows=[["日期","凭证字","摘要","科目编码","借方","贷方"],
+  [curMonth+"-05","记","销售商品","1122","11300",""],
+  [curMonth+"-05","记","销售商品","5001","","10000"],
+  [curMonth+"-05","记","销售商品","2221","","1300"],
+  [curMonth+"-08","付","支付房租","5602","3000",""],
+  [curMonth+"-08","付","支付房租","1002","","3000"]];
+ download("凭证导入模板.csv",csv(rows),"text/csv;charset=utf-8");
+ logAct("下载凭证导入模板","");save()}
+var IMP_V_DICT={date:["日期","记账日期","凭证日期"],word:["凭证字","字号","凭证类型"],
+ summary:["摘要","说明","业务说明"],code:["科目编码","科目代码","科目编号","科目"],
+ debit:["借方金额","借方","借"],credit:["贷方金额","贷方","贷"]};
+function impVoucherFile(inp){
+ var f=inp.files[0];inp.value="";if(!f)return;
+ var box=document.getElementById("impVReport");box.innerHTML=msg("正在解析 "+f.name+" …");
+ p3ReadTable(f).then(function(rows){
+  var mc=p3MapCols(rows,IMP_V_DICT),map=mc.map;
+  var labels={date:"日期",word:"凭证字",summary:"摘要",code:"科目编码",debit:"借方",credit:"贷方"};
+  var errors=[],groups={},order=[];
+  if(map.date==null||map.code==null||(map.debit==null&&map.credit==null)){
+   impV=null;
+   box.innerHTML=msg("表头匹配失败：至少需要「日期、科目编码、借方/贷方」列。识别结果："+p3MapDesc(mc,labels),"err");
+   return}
+  for(var i=mc.headIdx+1;i<rows.length;i++){
+   var row=rows[i],ln=i+1;
+   var dateRaw=p3Cell(row,map,"date"),date=p3Date(dateRaw);
+   var word=p3Norm(p3Cell(row,map,"word"))||"记";
+   var summary=p3Norm(p3Cell(row,map,"summary"));
+   var code=p3Norm(p3Cell(row,map,"code")).replace(/\.0$/,"");
+   var debit=p3Num(p3Cell(row,map,"debit")),credit=p3Num(p3Cell(row,map,"credit"));
+   if(!date){errors.push("第"+ln+"行：日期错误「"+p3Norm(dateRaw)+"」，无法识别");continue}
+   if(S.locked&&S.locked.indexOf(monthOf(date))>=0){
+    errors.push("第"+ln+"行："+monthOf(date)+" 已结账锁定，不能导入");continue}
+   if(!code){errors.push("第"+ln+"行：科目编码为空");continue}
+   if(!S.subjects.some(function(s){return s.code===code})){
+    errors.push("第"+ln+"行：科目编码 "+code+" 不存在（请先在科目页新增）");continue}
+   if(debit<0||credit<0){errors.push("第"+ln+"行：借/贷金额不能为负数");continue}
+   if(!debit&&!credit){errors.push("第"+ln+"行：借方贷方都为空，已跳过");continue}
+   if(debit&&credit){errors.push("第"+ln+"行：借方贷方同时有金额，已跳过");continue}
+   var key=word+"|"+date+"|"+summary;
+   if(!groups[key]){groups[key]={date:date,word:word,summary:summary||"批量导入",lines:[],td:0,tc:0};order.push(key)}
+   groups[key].lines.push({code:code,debit:debit,credit:credit});
+   groups[key].td=r2(groups[key].td+debit);groups[key].tc=r2(groups[key].tc+credit)}
+  var list=order.map(function(k){var g=groups[k];
+   g.ok=g.td===g.tc&&g.td>0&&g.lines.length>=2;
+   if(!g.ok)errors.push("凭证「"+g.word+" "+g.date+" "+g.summary+"」借贷不平：借 "+money(g.td)+" / 贷 "+money(g.tc)+"，整张不导入");
+   return g});
+  impV={groups:list,errors:errors,file:f.name,done:false};
+  var okN=list.filter(function(g){return g.ok}).length;
+  box.innerHTML=msg("文件 "+f.name+"：列映射 "+p3MapDesc(mc,labels),"ok")+
+   '<p>共识别 '+list.length+' 张凭证，其中可导入 <b>'+okN+'</b> 张'+
+   (errors.length?'，问题 <b>'+errors.length+'</b> 条（见下）':'，无问题')+'。</p>'+
+   (list.length?'<div class="tblwrap"><table><thead><tr><th>日期</th><th>字</th><th>摘要</th><th>分录</th><th class="num">借方</th><th class="num">贷方</th><th>状态</th></tr></thead><tbody>'+
+    list.map(function(g){return "<tr><td>"+g.date+"</td><td>"+esc(g.word)+"</td><td>"+esc(g.summary)+"</td><td>"+
+     g.lines.map(function(l){return esc(subjName(l.code))+" "+(l.debit?"借"+money(l.debit):"贷"+money(l.credit))}).join("<br>")+
+     '</td><td class="num">'+money(g.td)+'</td><td class="num">'+money(g.tc)+"</td><td>"+
+     (g.ok?'<span class="tag">可导入</span>':'<span class="tag red">借贷不平</span>')+"</td></tr>"}).join("")+
+    "</tbody></table></div>":"")+
+   (errors.length?'<div class="msg err" style="white-space:pre-wrap">'+esc(errors.join("\n"))+"</div>":"")+
+   (okN?'<div class="row" style="margin-top:10px"><button class="btn2" id="impVGo" onclick="impVoucherConfirm()">确认导入 '+okN+' 张凭证</button></div>':"")
+ }).catch(function(e){impV=null;box.innerHTML=msg("解析失败："+e.message,"err")})}
+function impVoucherConfirm(){
+ if(!impV||impV.done)return;
+ var audited=document.getElementById("impVAud").value==="1";
+ if(audited&&typeof can==="function"&&!can("audit")){
+  alert("你没有「凭证审核」权限，本次按草稿（未审核）导入");audited=false}
+ var ok=impV.groups.filter(function(g){return g.ok});
+ if(!confirm("确认导入 "+ok.length+" 张凭证（"+(audited?"已审核":"草稿")+"）？"))return;
+ ok.forEach(function(g){p3MkVoucher(g.date,g.word,g.summary,g.lines,audited)});
+ impV.done=true;
+ logAct("Excel批量导入凭证",impV.file+" 共"+ok.length+"张"+(audited?"（已审核）":"（草稿）"));save();
+ var btn=document.getElementById("impVGo");
+ if(btn){btn.disabled=true;btn.textContent="已导入 "+ok.length+" 张 ✓"}
+ alert("已导入 "+ok.length+" 张凭证，可到凭证页查看")}
+/* --- 1b. 电子发票导入（OFD / XML 数电票） --- */
+var IMP_INV_TAGS={
+ no:["InvoiceNumber","Fphm","FP_HM","发票号码","InvoiceNo","Number"],
+ date:["IssueDate","Kprq","KP_RQ","开票日期","InvoiceDate","Date"],
+ seller:["SellerName","XsfMc","XSF_MC","销售方名称","Seller","PayeeName"],
+ buyer:["BuyerName","GmfMc","GMF_MC","购买方名称","Buyer","PayerName"],
+ amount:["AmountWithoutTax","Je","JE","金额","TotalAmountWithoutTax","TaxExclusiveAmount"],
+ tax:["TaxAmount","Se","SE","税额","TotalTaxAmount"],
+ total:["AmountWithTax","Jshj","JSHJ","价税合计","TotalAmount","TaxInclusiveAmount"]};
+function impInvPick(doc,aliases){
+ var all=doc.getElementsByTagName("*");
+ for(var a=0;a<aliases.length;a++)
+  for(var i=0;i<all.length;i++){
+   var ln=all[i].localName||all[i].nodeName;
+   if(ln===aliases[a]&&all[i].children.length===0){
+    var t=p3Norm(all[i].textContent);if(t)return t}}
+ return ""}
+function impInvFromText(text,file){
+ var doc=null,inv={no:"",date:"",seller:"",buyer:"",amount:0,tax:0,total:0,file:file};
+ try{doc=new DOMParser().parseFromString(text,"text/xml");
+  if(doc.getElementsByTagName("parsererror").length)doc=null}catch(e){doc=null}
+ if(doc){inv.no=impInvPick(doc,IMP_INV_TAGS.no);
+  inv.date=p3Date(impInvPick(doc,IMP_INV_TAGS.date));
+  inv.seller=impInvPick(doc,IMP_INV_TAGS.seller);
+  inv.buyer=impInvPick(doc,IMP_INV_TAGS.buyer);
+  inv.amount=p3Num(impInvPick(doc,IMP_INV_TAGS.amount));
+  inv.tax=p3Num(impInvPick(doc,IMP_INV_TAGS.tax));
+  inv.total=p3Num(impInvPick(doc,IMP_INV_TAGS.total))}
+ if(!inv.no){var m=text.match(/发票号码[：:\s]*([0-9]{8,24})/);if(m)inv.no=m[1]}
+ if(!inv.date){var m2=text.match(/开票日期[：:\s]*([0-9]{4}[-/年][0-9]{1,2}[-/月][0-9]{1,2})/);
+  if(m2)inv.date=p3Date(m2[1])}
+ if(!inv.seller){var m3=text.match(/销售方名称[：:\s]*([^\s<>]{2,40})/);if(m3)inv.seller=m3[1]}
+ if(!inv.buyer){var m4=text.match(/购买方名称[：:\s]*([^\s<>]{2,40})/);if(m4)inv.buyer=m4[1]}
+ if(!inv.total){var m5=text.match(/价税合计[^0-9]{0,12}([0-9]+(?:\.[0-9]+)?)/);if(m5)inv.total=p3Num(m5[1])}
+ if(!inv.amount&&inv.total)inv.amount=r2(inv.total-inv.tax);
+ if(!inv.total&&inv.amount)inv.total=r2(inv.amount+inv.tax);
+ inv.no=String(inv.no||"").replace(/\s/g,"");
+ if(!inv.date)inv.date=curMonth+"-01";
+ return inv}
+function impInvKindOf(inv){
+ var co=p3Norm(S.company).replace(/\s/g,"");
+ var buyer=p3Norm(inv.buyer).replace(/\s/g,""),seller=p3Norm(inv.seller).replace(/\s/g,"");
+ if(co&&buyer&&(buyer.indexOf(co)>=0||co.indexOf(buyer)>=0))return "in";
+ if(co&&seller&&(seller.indexOf(co)>=0||co.indexOf(seller)>=0))return "out";
+ return ""}
+function impInvFile(inp){
+ var files=Array.prototype.slice.call(inp.files||[]);inp.value="";
+ if(!files.length)return;
+ var box=document.getElementById("impInvReport");
+ box.innerHTML=msg("正在识别 "+files.length+" 个发票文件 …");
+ var jobs=files.map(function(f){
+  if(/\.ofd$/i.test(f.name))
+   return f.arrayBuffer().then(unzipEntries).then(function(entries){
+    var xmls=Object.keys(entries).filter(function(n){return /\.xml$/i.test(n)});
+    if(!xmls.length)throw new Error("OFD 内没有 XML 内容");
+    return impInvFromText(xmls.map(function(n){return entries[n]}).join("\n"),f.name)});
+  return f.text().then(function(t){return impInvFromText(t,f.name)})});
+ Promise.all(jobs.map(function(j,i){return j.catch(function(e){
+   return {file:files[i].name,error:e.message}})}))
+ .then(function(list){
+  impInv=[];impInvSkip=[];
+  list.forEach(function(inv){
+   if(inv.error)impInvSkip.push({file:inv.file,why:"解析失败："+inv.error});
+   else if(!inv.no)impInvSkip.push({file:inv.file,why:"未识别到发票号码，已跳过"});
+   else{inv.kind=impInvKindOf(inv);impInv.push(inv)}});
+  var dupN=impInv.filter(function(inv){
+   return S.invoices.some(function(x){return String(x.no)===inv.no})}).length;
+  box.innerHTML='<p>识别成功 <b>'+impInv.length+'</b> 张'+
+   (dupN?'，其中 '+dupN+' 张号码已在台账（确认时自动去重跳过）':'')+
+   (impInvSkip.length?'，跳过 <b>'+impInvSkip.length+'</b> 个文件':'')+'。</p>'+
+   (impInv.length?'<div class="tblwrap"><table><thead><tr><th>号码</th><th>日期</th><th>销售方</th><th>购买方</th><th class="num">金额</th><th class="num">税额</th><th class="num">价税合计</th><th>判定</th></tr></thead><tbody>'+
+    impInv.map(function(inv){return "<tr><td>"+esc(inv.no)+"</td><td>"+inv.date+"</td><td>"+esc(inv.seller)+
+     "</td><td>"+esc(inv.buyer)+'</td><td class="num">'+money(inv.amount)+'</td><td class="num">'+money(inv.tax)+
+     '</td><td class="num">'+money(inv.total)+"</td><td>"+
+     (inv.kind==="in"?'<span class="tag">进项</span>':inv.kind==="out"?'<span class="tag">销项</span>':'<span class="tag gray">按页面选择</span>')+
+     "</td></tr>"}).join("")+"</tbody></table></div>":"")+
+   (impInvSkip.length?'<div class="msg err" style="white-space:pre-wrap">'+
+    esc(impInvSkip.map(function(s){return s.file+"："+s.why}).join("\n"))+"</div>":"")+
+   (impInv.length?'<div class="row" style="margin-top:10px"><button class="btn2" id="impInvGo" onclick="impInvConfirm()">确认导入发票</button></div>':"")
+ })}
+function impInvConfirm(){
+ if(!impInv||!impInv.length)return;
+ var fallback=document.getElementById("impInvKind").value;
+ var seen={},add=0,dup=0;
+ S.invoices.forEach(function(x){seen[String(x.no)]=1});
+ impInv.forEach(function(inv){
+  if(seen[inv.no]){dup++;return}
+  seen[inv.no]=1;
+  var kind=inv.kind||fallback;
+  S.invoices.push({id:"i"+(S.seq++),kind:kind,date:inv.date,no:inv.no,
+   party:kind==="in"?(inv.seller||""):(inv.buyer||inv.seller||""),
+   amount:r2(inv.amount),tax:r2(inv.tax),total:r2(inv.total),src:"电子发票导入"});
+  add++});
+ logAct("电子发票导入","新增"+add+"张，去重跳过"+dup+"张");save();
+ var btn=document.getElementById("impInvGo");
+ if(btn){btn.disabled=true;btn.textContent="已导入 "+add+" 张 ✓"}
+ alert("发票导入完成：新增 "+add+" 张"+(dup?"，按号码去重跳过 "+dup+" 张":"")+"，可到发票页查看");
+ impInv=null}
+/* --- 1c. 银行流水导入 --- */
+var IMP_BANK_DICT={date:["交易日期","记账日期","日期","时间"],
+ summary:["摘要","交易摘要","用途","备注","交易说明","附言"],
+ party:["对方户名","对方名称","对方账号名称","对方","户名","交易对手"],
+ income:["收入金额","收入","贷方发生额","贷方金额","转入","存入"],
+ expense:["支出金额","支出","借方发生额","借方金额","转出","支取"],
+ balance:["账户余额","余额","当前余额"]};
+function impBankFile(inp){
+ var f=inp.files[0];inp.value="";if(!f)return;
+ var box=document.getElementById("impBankReport");box.innerHTML=msg("正在解析 "+f.name+" …");
+ p3ReadTable(f).then(function(rows){
+  var mc=p3MapCols(rows,IMP_BANK_DICT),map=mc.map;
+  var labels={date:"日期",summary:"摘要",party:"对方",income:"收入",expense:"支出",balance:"余额"};
+  if(map.date==null||(map.income==null&&map.expense==null)){
+   impBank=null;
+   box.innerHTML=msg("表头匹配失败：至少需要「日期」和「收入/支出」列。识别结果："+p3MapDesc(mc,labels),"err");
+   return}
+  var list=[],bad=0;
+  for(var i=mc.headIdx+1;i<rows.length;i++){
+   var row=rows[i],date=p3Date(p3Cell(row,map,"date"));
+   var income=Math.abs(p3Num(p3Cell(row,map,"income")));
+   var expense=Math.abs(p3Num(p3Cell(row,map,"expense")));
+   if(!date||(!income&&!expense)){bad++;continue}
+   list.push({date:date,summary:p3Norm(p3Cell(row,map,"summary")),
+    party:p3Norm(p3Cell(row,map,"party")),income:income,expense:expense,
+    balance:p3Num(p3Cell(row,map,"balance"))})}
+  impBank=list;
+  var ti=r2(list.reduce(function(a,x){return a+x.income},0));
+  var te=r2(list.reduce(function(a,x){return a+x.expense},0));
+  box.innerHTML=msg("文件 "+f.name+"：列映射 "+p3MapDesc(mc,labels),"ok")+
+   '<p>识别流水 <b>'+list.length+'</b> 条，收入合计 '+money(ti)+'，支出合计 '+money(te)+
+   (bad?'，跳过无法识别行 '+bad+' 条':'')+'。</p>'+
+   (list.length?'<div class="tblwrap"><table><thead><tr><th>日期</th><th>摘要</th><th>对方</th><th class="num">收入</th><th class="num">支出</th><th class="num">余额</th></tr></thead><tbody>'+
+    list.slice(0,50).map(function(x){return "<tr><td>"+x.date+"</td><td>"+esc(x.summary)+"</td><td>"+esc(x.party)+
+     '</td><td class="num">'+(x.income?money(x.income):"")+'</td><td class="num">'+(x.expense?money(x.expense):"")+
+     '</td><td class="num">'+money(x.balance)+"</td></tr>"}).join("")+"</tbody></table></div>"+
+    (list.length>50?'<p style="font-size:12px;color:#64748b">仅预览前 50 条，确认导入为全部 '+list.length+' 条。</p>':""):"")+
+   (list.length?'<div class="row" style="margin-top:10px"><button class="btn2" id="impBankGo" onclick="impBankConfirm()">确认导入流水</button></div>':"")
+ }).catch(function(e){impBank=null;box.innerHTML=msg("解析失败："+e.message,"err")})}
+function impBankKey(x){return [x.date,x.summary,x.party,x.income,x.expense,x.balance].join("|")}
+function impBankConfirm(){
+ if(!impBank||!impBank.length)return;
+ if(typeof ensureExt==="function")ensureExt();
+ if(!Array.isArray(S.bankStmts))S.bankStmts=[];
+ var seen={},add=0,dup=0;
+ S.bankStmts.forEach(function(x){seen[impBankKey(x)]=1});
+ impBank.forEach(function(x){
+  if(seen[impBankKey(x)]){dup++;return}
+  seen[impBankKey(x)]=1;
+  S.bankStmts.push({id:uid("bs"),date:x.date,summary:x.summary,party:x.party,
+   income:x.income,expense:x.expense,balance:x.balance,
+   reconciled:false,matched:false,src:"银行流水导入"});
+  add++});
+ logAct("银行流水导入","新增"+add+"条，去重跳过"+dup+"条");save();
+ var btn=document.getElementById("impBankGo");
+ if(btn){btn.disabled=true;btn.textContent="已导入 "+add+" 条 ✓"}
+ impBank=null;
+ if(confirm("流水导入完成：新增 "+add+" 条"+(dup?"，去重跳过 "+dup+" 条":"")+"。\n现在去「出纳」页对账吗？"))go("cashier")}
+function impBankRulesLoad(){try{return localStorage.getItem("xhcw_bank_rules")||""}catch(e){return ""}}
+function impBankRulesSave(){
+ var v=document.getElementById("impBankRules").value;
+ try{localStorage.setItem("xhcw_bank_rules",v)}catch(e){}
+ logAct("保存流水凭证规则","");save();alert("规则已保存（保存在本机浏览器）")}
+function impBankParseRules(){
+ return impBankRulesLoad().split(/\r?\n/).map(function(line){
+  var m=line.trim().match(/^(.+?)\s*[=：:]\s*([0-9A-Za-z]+)\s*$/);
+  return m?{kw:m[1].trim(),code:m[2]}:null}).filter(Boolean)}
+function impBankGen(){
+ var box=document.getElementById("impBankGenReport");
+ var ta=document.getElementById("impBankRules");
+ if(ta){try{localStorage.setItem("xhcw_bank_rules",ta.value)}catch(e){}}
+ if(typeof ensureExt==="function")ensureExt();
+ if(!Array.isArray(S.bankStmts))S.bankStmts=[];
+ var rules=impBankParseRules();
+ if(!rules.length){box.innerHTML=msg("还没有可用规则：每行填「关键词=科目编码」，如 工资=2211","err");return}
+ if(!S.bankStmts.length){box.innerHTML=msg("流水库是空的：请先在上方导入银行流水","err");return}
+ var badCode=rules.filter(function(r){return !S.subjects.some(function(s){return s.code===r.code})});
+ var todo=[];
+ S.bankStmts.forEach(function(x){
+  if(x.voucherId||x.generated)return;
+  var hit=rules.filter(function(r){
+   return (x.summary||"").indexOf(r.kw)>=0||(x.party||"").indexOf(r.kw)>=0})[0];
+  if(hit&&S.subjects.some(function(s){return s.code===hit.code}))todo.push({x:x,rule:hit})});
+ if(!todo.length){
+  box.innerHTML=msg("没有可生成的流水：未匹配到规则，或都已生成过凭证。"+
+   (badCode.length?"注意：规则里的科目编码不存在："+badCode.map(function(r){return r.kw+"="+r.code}).join("、"):""),"err");
+  return}
+ if(!confirm("按规则匹配到 "+todo.length+" 条流水，确认批量生成凭证（草稿）？"))return;
+ todo.forEach(function(t){
+  var x=t.x,amt=x.income||x.expense;
+  var lines=x.income?
+   [{code:"1002",debit:amt,credit:0},{code:t.rule.code,debit:0,credit:amt}]:
+   [{code:t.rule.code,debit:amt,credit:0},{code:"1002",debit:0,credit:amt}];
+  var v=p3MkVoucher(x.date,x.income?"收":"付",
+   x.summary||("银行流水 "+(x.party||"")),lines,false);
+  if(v){x.voucherId=v.id;x.generated=true}});
+ logAct("流水规则生成凭证","共"+todo.length+"张");save();
+ box.innerHTML=msg("已按规则生成 "+todo.length+" 张凭证（草稿），可到凭证页审核；流水已标记，不会重复生成。","ok")}
+
+/* ---------- 2. 快捷键 + 3. 自定义快捷键 ---------- */
+function ckLoad(){try{return JSON.parse(localStorage.getItem("xhcw_custom_keys")||"{}")}catch(e){return {}}}
+function ckSave(m){try{localStorage.setItem("xhcw_custom_keys",JSON.stringify(m))}catch(e){}}
+/* 按键组合归一化：Ctrl+Alt+Shift+键；单键大写，F1..F12 原样 */
+function ckComboOf(e){
+ var k=e.key||"";
+ if(k==="Control"||k==="Alt"||k==="Shift"||k==="Meta")return "";
+ if(k===" ")k="Space";
+ else if(k.length===1)k=k.toUpperCase();
+ var parts=[];
+ if(e.ctrlKey||e.metaKey)parts.push("Ctrl");
+ if(e.altKey)parts.push("Alt");
+ if(e.shiftKey)parts.push("Shift");
+ parts.push(k);
+ return parts.join("+")}
+function p3InInput(e){
+ var t=e.target;if(!t)return false;
+ var tag=(t.tagName||"").toLowerCase();
+ return tag==="input"||tag==="textarea"||tag==="select"||t.isContentEditable}
+function p3ClickBtnByText(substr,exact){
+ var btns=document.querySelectorAll("#view button");
+ for(var i=0;i<btns.length;i++){
+  var t=p3Norm(btns[i].textContent);
+  if(btns[i].disabled)continue;
+  if(exact?t===substr:t.indexOf(substr)>=0){btns[i].click();return true}}
+ return false}
+function ckTrigger(combo){
+ var m=ckLoad(),bind=m[combo];if(!bind)return false;
+ if(bind.view&&bind.view!==curView)go(bind.view);
+ setTimeout(function(){
+  if(!p3ClickBtnByText(bind.text,true)&&!p3ClickBtnByText(bind.text,false))
+   alert("自定义快捷键 "+combo+"：在「"+bind.view+"」页没找到按钮「"+bind.text+"」，可能页面已改版，可在设置里删除重绑")},60);
+ return true}
+document.addEventListener("keydown",function(e){
+ if(!me)return; /* 登录后才生效 */
+ if(window.__p3CkCapture)return; /* 自定义快捷键捕获中，由捕获监听处理 */
+ var combo=ckComboOf(e);if(!combo)return;
+ var isF=/^F([1-9]|1[0-2])$/.test(e.key);
+ var inInput=p3InInput(e);
+ /* 输入框内：单键/Alt 组合不触发，F 键与 Ctrl 组合可用 */
+ if(inInput&&!isF&&!e.ctrlKey&&!e.metaKey&&e.key!=="Escape")return;
+ if(e.key==="Escape"){closeModal();return}
+ /* 自定义快捷键优先于内置 */
+ if(ckLoad()[combo]){e.preventDefault();ckTrigger(combo);return}
+ if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="s"){
+  e.preventDefault();
+  if(!p3ClickBtnByText("保存"))alert("当前页没有「保存」按钮");
+  return}
+ if(isF&&!e.ctrlKey&&!e.altKey&&!e.shiftKey){
+  var fk=e.key;
+  if(fk==="F1"){e.preventDefault();go("help")}
+  else if(fk==="F2"){e.preventDefault();go("voucher")}
+  else if(fk==="F3"){e.preventDefault();
+   if(!p3ClickBtnByText("保存"))alert("当前页没有「保存」按钮")}
+  else if(fk==="F5"){e.preventDefault();go(curView)}
+  else if(fk==="F7"){e.preventDefault();window.print()}
+  else if(fk==="F8"){e.preventDefault();
+   if(!p3ClickBtnByText("导出"))alert("当前页没有「导出」按钮")}
+  return}
+ if(e.altKey&&!e.ctrlKey&&/^[0-9]$/.test(e.key)){
+  var idx=e.key==="0"?9:(+e.key-1);
+  var nav=(typeof NAV!=="undefined"?NAV:[]).slice(0,10);
+  if(nav[idx]){e.preventDefault();go(nav[idx][0])}}});
+/* 任意按钮双击右键（700ms 内两次）弹自定义快捷键设置；排除「联系作者」（其三击右键是开发者文档入口） */
+var p3LastCtx={el:null,t:0};
+document.addEventListener("contextmenu",function(e){
+ if(!me)return;
+ var btn=e.target&&e.target.closest?e.target.closest("button"):null;
+ if(!btn)return;
+ var text=p3Norm(btn.textContent);
+ if(!text||text.indexOf("联系作者")>=0)return;
+ var now=Date.now();
+ if(p3LastCtx.el===btn&&now-p3LastCtx.t<700){
+  e.preventDefault();p3LastCtx={el:null,t:0};ckOpenBind(text)}
+ else p3LastCtx={el:btn,t:now}});
+function ckOpenBind(text){
+ var m=ckLoad(),exist="";
+ Object.keys(m).forEach(function(c){
+  if(m[c].text===text&&m[c].view===curView)exist=c});
+ openModal("自定义快捷键",
+  '<p>按钮：<b>'+esc(text)+'</b>（页面：'+esc(curView)+'）</p>'+
+  '<p style="font-size:13px;color:#64748b">点下方输入框后按下组合键（Ctrl/Alt/Shift+键，或 F1–F12）。'+
+  (exist?'当前已绑定：<b>'+esc(exist)+'</b>，重新捕获将改绑。':'')+'</p>'+
+  '<div class="row"><input id="ckComboInput" class="grow" readonly placeholder="点这里，然后按组合键…" value="'+esc(exist)+'"></div>'+
+  '<div id="ckMsg"></div>'+
+  '<div class="row" style="margin-top:12px">'+
+  '<button class="btn2" onclick="ckBindSave(\''+esc(text).replace(/'/g,"\\'")+'\')">保存绑定</button>'+
+  (exist?'<button class="btn2 danger" onclick="ckBindClear(\''+esc(exist)+'\')">清除此绑定</button>':"")+
+  '<button class="btn2" onclick="ckCaptureOff();closeModal()">取消</button></div>');
+ var inp=document.getElementById("ckComboInput");
+ window.__p3CkCapture=true;
+ inp.focus();
+ inp.addEventListener("keydown",function(ev){
+  ev.preventDefault();ev.stopPropagation();
+  var combo=ckComboOf(ev);if(!combo)return;
+  var isF=/^F([1-9]|1[0-2])$/.test(ev.key);
+  if(!isF&&!ev.ctrlKey&&!ev.metaKey&&!ev.altKey&&!ev.shiftKey){
+   document.getElementById("ckMsg").innerHTML=msg("单键不能绑定：请用 Ctrl/Alt/Shift+键，或 F1–F12","err");
+   return}
+  inp.value=combo;
+  var cur=ckLoad()[combo];
+  document.getElementById("ckMsg").innerHTML=cur&&!(cur.text===text&&cur.view===curView)?
+   msg("注意："+combo+" 已绑定「"+cur.text+"」（"+cur.view+" 页），保存将覆盖","err"):
+   msg("已捕获："+combo+"，点「保存绑定」生效","ok")});
+ inp.addEventListener("blur",function(){setTimeout(ckCaptureOff,200)})}
+function ckCaptureOff(){window.__p3CkCapture=false}
+function ckBindSave(text){
+ var inp=document.getElementById("ckComboInput");
+ var combo=inp?inp.value.trim():"";
+ if(!combo){alert("请先点输入框并按下组合键");return}
+ var m=ckLoad(),cur=m[combo];
+ if(cur&&!(cur.text===text&&cur.view===curView)){
+  if(!confirm(combo+" 已绑定「"+cur.text+"」（"+cur.view+" 页），覆盖为「"+text+"」？"))return}
+ /* 同按钮旧绑定先移除，避免一个按钮多个组合 */
+ Object.keys(m).forEach(function(c){
+  if(m[c].text===text&&m[c].view===curView)delete m[c]});
+ m[combo]={text:text,view:curView};
+ ckSave(m);ckCaptureOff();closeModal();
+ logAct("自定义快捷键",combo+" → "+text+"（"+curView+"）");save();
+ alert("已绑定：按 "+combo+" 将打开「"+curView+"」页并点击「"+text+"」")}
+function ckBindClear(combo){
+ var m=ckLoad();delete m[combo];ckSave(m);ckCaptureOff();closeModal();
+ logAct("清除自定义快捷键",combo);save();alert("已清除绑定 "+combo)}
+/* ---------- 4. 设置页追加：自定义快捷键管理 ---------- */
+function ckDel(enc){
+ var combo=decodeURIComponent(enc),m=ckLoad();
+ if(!confirm("删除自定义快捷键 "+combo+"（"+(m[combo]?m[combo].text:"")+"）？"))return;
+ delete m[combo];ckSave(m);logAct("删除自定义快捷键",combo);save();vSettings()}
+function ckClearAll(){
+ if(!confirm("清除全部自定义快捷键？"))return;
+ ckSave({});logAct("清除全部自定义快捷键","");save();vSettings()}
+function ckCardHtml(){
+ var m=ckLoad(),keys=Object.keys(m).sort();
+ var body=keys.length?
+  '<div class="tblwrap"><table><thead><tr><th>组合键</th><th>按钮</th><th>页面</th><th>操作</th></tr></thead><tbody>'+
+  keys.map(function(c){return "<tr><td><b>"+esc(c)+"</b></td><td>"+esc(m[c].text)+"</td><td>"+esc(m[c].view)+
+   '</td><td><button class="btn2 danger" data-combo="'+encodeURIComponent(c)+'" onclick="ckDel(this.dataset.combo)">删除</button></td></tr>'}).join("")+
+  '</tbody></table></div><div class="row" style="margin-top:10px">'+
+  '<button class="btn2 danger" onclick="ckClearAll()">清除全部</button></div>':
+  '<p style="color:#64748b;font-size:14px">还没有自定义快捷键。用法：在任意按钮上<b>右击 2 下</b>（700ms 内连点两次右键），弹出设置框后按组合键保存；之后按该组合即可直达该按钮。</p>';
+ return '<div class="card"><h2>自定义快捷键管理</h2>'+body+
+  '<p style="font-size:12px;color:#64748b">内置快捷键：F1 帮助 · F2 新增凭证 · F3/Ctrl+S 保存 · F5 刷新当前页 · F7 打印 · F8 导出 · Alt+1…9,0 切前 10 个菜单页 · Esc 关弹窗。自定义绑定保存在本机浏览器。</p></div>'}
+var p3OrigSettings=vSettings;
+vSettings=function(){p3OrigSettings();p3Append(ckCardHtml())};
+
+/* ---------- 5. 主题扩展 ---------- */
+var P3_GRAD_DIRS=[[0,"↑ 上"],[45,"↗ 右上"],[90,"→ 右"],[135,"↘ 右下"],
+ [180,"↓ 下"],[225,"↙ 左下"],[270,"← 左"],[315,"↖ 左上"]];
+var P3_GRAD_FORMS=[["linear","线性"],["radial","径向"],["diag","对角"],["band","双色带"]];
+function p3ThemeExt(){
+ var t=themePref();
+ return {graddir:t.graddir==null?160:+t.graddir,
+  gradform:t.gradform||"linear",bgmode:t.bgmode||"theme",
+  bgstart:t.bgstart||"#d9f2e3",bgend:t.bgend||"#f4faf6",
+  navalpha:t.navalpha==null?100:+t.navalpha,
+  minimal:!!t.minimal,divider:!!t.divider}}
+function p3HexOk(h){return /^#[0-9a-fA-F]{6}$/.test(String(h||""))}
+function p3Lum(h){if(!p3HexOk(h))return 1;
+ var r=parseInt(h.slice(1,3),16)/255,g=parseInt(h.slice(3,5),16)/255,b=parseInt(h.slice(5,7),16)/255;
+ return 0.2126*r+0.7152*g+0.0722*b}
+function p3Gradient(form,dir,c1,c2){
+ if(form==="radial")return "radial-gradient(circle at 50% 30%,"+c1+","+c2+")";
+ if(form==="diag")return "linear-gradient(135deg,"+c1+","+c2+")";
+ if(form==="band")return "linear-gradient("+dir+"deg,"+c1+" 0 50%,"+c2+" 50% 100%)";
+ return "linear-gradient("+dir+"deg,"+c1+","+c2+")"}
+function p3InjectStyle(){
+ if(document.getElementById("p3ThemeStyle"))return;
+ var st=document.createElement("style");st.id="p3ThemeStyle";
+ st.textContent=
+  ".sidebar .btn{background:rgba(255,255,255,calc(var(--navalpha,1)*0.10))}"+
+  ".sidebar .btn.on{background:rgba(255,255,255,calc(var(--navalpha,1)*0.22))}"+
+  "body.p3-divider .sidebar .btn{border-bottom:1px solid rgba(255,255,255,.16)}"+
+  "body.p3-minimal .nav button>span:first-child{filter:grayscale(1);opacity:.8}";
+ document.head.appendChild(st)}
+function applyExtTheme(){
+ p3InjectStyle();
+ var x=p3ThemeExt();
+ document.documentElement.style.setProperty("--navalpha",
+  Math.max(0,Math.min(100,x.navalpha))/100);
+ document.body.classList.toggle("p3-minimal",x.minimal);
+ document.body.classList.toggle("p3-divider",x.divider);
+ if(!me){document.body.style.background="";return} /* 登录页保持原深色背景 */
+ if(x.bgmode==="solid"&&p3HexOk(x.bgstart))
+  document.body.style.background=x.bgstart;
+ else if(x.bgmode==="grad"&&p3HexOk(x.bgstart)&&p3HexOk(x.bgend))
+  document.body.style.background=p3Gradient(x.gradform,x.graddir,x.bgstart,x.bgend);
+ else /* 主题背景：用当前主题 bg1/bg2，按方向/形式生成 */
+  document.body.style.background=p3Gradient(x.gradform,x.graddir,"var(--bg1)","var(--bg2)");
+ var warn=document.getElementById("p3BgWarn");
+ if(warn){
+  var dark=(x.bgmode!=="theme")&&(p3Lum(x.bgstart)<0.35||(x.bgmode==="grad"&&p3Lum(x.bgend)<0.35));
+  warn.innerHTML=dark?msg("提醒：所选背景色偏深，页面文字可能看不清，建议选浅色","err"):""}}
+var p3OrigApplyTheme=applyTheme;
+applyTheme=function(){p3OrigApplyTheme();applyExtTheme()};
+function setExtTheme(key,val){
+ var t=themePref();t[key]=val;
+ try{localStorage.setItem("xhcw_theme",JSON.stringify(t))}catch(e){}
+ applyTheme();p3RefreshThemeExtUI()}
+function setExtBg(which,val){ /* which: bgstart/bgend，来自 color input 或 HEX 输入 */
+ val=String(val||"").trim();
+ if(val&&val[0]!=="#")val="#"+val;
+ if(!p3HexOk(val)){alert("颜色格式不正确：请填 6 位 HEX，如 #d9f2e3");p3RefreshThemeExtUI();return}
+ var t=themePref();t[which]=val.toLowerCase();
+ if(!t.bgmode||t.bgmode==="theme")t.bgmode="grad";
+ try{localStorage.setItem("xhcw_theme",JSON.stringify(t))}catch(e){}
+ applyTheme();p3RefreshThemeExtUI()}
+function p3RefreshThemeExtUI(){
+ var x=p3ThemeExt();
+ document.querySelectorAll("[data-graddir]").forEach(function(b){
+  b.classList.toggle("on",+b.getAttribute("data-graddir")===x.graddir)});
+ document.querySelectorAll("[data-gradform]").forEach(function(b){
+  b.classList.toggle("on",b.getAttribute("data-gradform")===x.gradform)});
+ document.querySelectorAll("[data-bgmode]").forEach(function(b){
+  b.classList.toggle("on",b.getAttribute("data-bgmode")===x.bgmode)});
+ var set=function(id,v){var el=document.getElementById(id);if(el&&el.value!==String(v))el.value=v};
+ set("p3BgStart",x.bgstart);set("p3BgStartHex",x.bgstart);
+ set("p3BgEnd",x.bgend);set("p3BgEndHex",x.bgend);
+ set("p3NavAlpha",x.navalpha);
+ var nv=document.getElementById("p3NavAlphaVal");if(nv)nv.textContent=x.navalpha+"%";
+ var mn=document.getElementById("p3Minimal");if(mn)mn.checked=x.minimal;
+ var dv=document.getElementById("p3Divider");if(dv)dv.checked=x.divider}
+function p3ThemeExtCard(){
+ var x=p3ThemeExt();
+ return '<div class="card"><h2>背景渐变与导航样式</h2>'+
+ '<h3>渐变方向（8 方向）</h3><div class="subnav">'+
+ P3_GRAD_DIRS.map(function(d){
+  return '<button data-graddir="'+d[0]+'"'+(x.graddir===d[0]?' class="on"':"")+
+   ' onclick="setExtTheme(\'graddir\','+d[0]+')">'+d[1]+"</button>"}).join("")+"</div>"+
+ '<h3>渐变形式</h3><div class="subnav">'+
+ P3_GRAD_FORMS.map(function(f){
+  return '<button data-gradform="'+f[0]+'"'+(x.gradform===f[0]?' class="on"':"")+
+   ' onclick="setExtTheme(\'gradform\',\''+f[0]+'\')">'+f[1]+"</button>"}).join("")+"</div>"+
+ '<h3>自定义背景</h3><div class="subnav">'+
+ [["theme","主题背景"],["solid","纯色"],["grad","渐变"]].map(function(m){
+  return '<button data-bgmode="'+m[0]+'"'+(x.bgmode===m[0]?' class="on"':"")+
+   ' onclick="setExtTheme(\'bgmode\',\''+m[0]+'\')">'+m[1]+"</button>"}).join("")+
+ '<button onclick="setExtTheme(\'bgmode\',\'theme\')">恢复主题背景</button></div>'+
+ '<div class="row"><label>起始色<input type="color" id="p3BgStart" value="'+esc(x.bgstart)+'" oninput="setExtBg(\'bgstart\',this.value)"></label>'+
+ '<label>HEX<input id="p3BgStartHex" value="'+esc(x.bgstart)+'" style="width:110px" onchange="setExtBg(\'bgstart\',this.value)"></label>'+
+ '<label>结束色<input type="color" id="p3BgEnd" value="'+esc(x.bgend)+'" oninput="setExtBg(\'bgend\',this.value)"></label>'+
+ '<label>HEX<input id="p3BgEndHex" value="'+esc(x.bgend)+'" style="width:110px" onchange="setExtBg(\'bgend\',this.value)"></label></div>'+
+ '<div id="p3BgWarn"></div>'+
+ '<p style="font-size:12px;color:#64748b">纯色只用起始色；渐变用起始→结束两色并按上方方向/形式生成。改动立即生效并保存。</p>'+
+ '<h3>导航栏</h3>'+
+ '<div class="row"><label class="grow">导航按钮透明度<input type="range" id="p3NavAlpha" min="0" max="100" value="'+x.navalpha+'" oninput="setExtTheme(\'navalpha\',+this.value)"></label><b id="p3NavAlphaVal">'+x.navalpha+'%</b></div>'+
+ '<div class="row"><label><input type="checkbox" id="p3Minimal"'+(x.minimal?" checked":"")+' onchange="setExtTheme(\'minimal\',this.checked)"> 极简图标（导航图标单色化）</label>'+
+ '<label><input type="checkbox" id="p3Divider"'+(x.divider?" checked":"")+' onchange="setExtTheme(\'divider\',this.checked)"> 导航分割线</label></div></div>'}
+var p3OrigTheme=vTheme;
+vTheme=function(){p3OrigTheme();p3Append(p3ThemeExtCard());applyExtTheme()};
+/* ---------- 6. 首页追加：业务模块 ---------- */
+var P3_MODULES=[["assets","🏭","固定资产"],["cashier","💵","出纳"],["aux","🧩","辅助核算"],
+ ["ar","🤝","往来"],["stock","📦","库存"],["payroll","👛","工资"],["tax","🧮","税务"],
+ ["budget","🎯","预算"],["expense","🧾","报销"],["contract","📄","合同"],
+ ["approve","✅","审批"],["import","📥","数据接口"]];
+var p3OrigHome=vHome;
+vHome=function(){p3OrigHome();
+ p3Append('<div class="card"><h2>业务模块</h2>'+
+  '<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:10px">'+
+  P3_MODULES.map(function(m){
+   return '<button class="btn2" style="padding:16px 6px;font-size:16px" onclick="go(\''+m[0]+'\')">'+
+    m[1]+" "+m[2]+"</button>"}).join("")+"</div></div>")};
+/* ---------- 7. HELP 新条目 ---------- */
+if(typeof HELP!=="undefined"&&Array.isArray(HELP)){
+ [["数据接口：Excel导入凭证","「数据接口」页下载模板 CSV，按日期/凭证字/摘要/科目编码/借方/贷方填好（同一凭证字+日期+摘要合并一张），选择 .xlsx/.csv 后先看校验报告：科目不存在、借贷不平、日期错误、已结账月份逐行列出；确认后批量生成凭证，可选草稿或已审核（已审核需审核权限）。xlsx 由软件自解析，无需联网。"],
+  ["数据接口：电子发票导入","「数据接口」页可多选 .ofd/.xml 数电票文件，自动识别号码/日期/销售方/购买方/金额/税额/价税合计；购买方是本公司判进项、销售方是本公司判销项，判不了按页面选择；按发票号码去重，无号码的跳过并列明原因。"],
+  ["数据接口：银行流水导入","「数据接口」页选择银行 .xlsx/.csv 流水，自动匹配日期/摘要/对方/收入/支出/余额，确认导入流水库（自动去重）后去「出纳」页对账；规则每行「关键词=科目编码」，按规则生成凭证：收入借1002贷该科目、支出借该科目贷1002，已生成的流水不重复生成。"],
+  ["快捷键","登录后生效：F1 帮助、F2 新增凭证、F3 保存（当前页保存按钮）、Ctrl+S 保存、F5 刷新当前页、F7 打印、F8 导出（当前页第一个导出按钮）、Alt+1…9,0 切换前10个菜单页、Esc 关闭弹窗。输入框内单键不触发，F键与Ctrl组合可用。"],
+  ["自定义快捷键","在任意按钮上右击2下（700ms内连点两次右键）弹出设置框，按 Ctrl/Alt/Shift+键 或 F1–F12 捕获组合并保存；之后按该组合自动打开对应页面并点击该按钮。冲突时会提示覆盖确认；在「设置→自定义快捷键管理」可逐条删除或清除全部。绑定保存在本机浏览器。"],
+  ["主题：渐变与自定义背景","「主题」页新增：渐变方向8种、形式4种（线性/径向/对角/双色带）；自定义背景可选主题/纯色/渐变，起止色可用取色器或填HEX，深色会警告文字可能看不清，可一键恢复主题背景；另有导航按钮透明度滑杆、极简图标（导航图标单色化）、导航分割线开关，改动立即生效并保存。"],
+  ["首页业务模块","首页底部「业务模块」卡片直达：固定资产、出纳、辅助核算、往来、库存、工资、税务、预算、报销、合同、审批、数据接口。"]
+ ].forEach(function(h){
+  if(!HELP.some(function(x){return x[0]===h[0]}))HELP.push(h)})}
+
+</script>
+</body></html>'}
 function exportBSxls(){if(!gate("export","导出"))return;logAct("导出资产负债表Excel",curMonth);save();
  var bs=bsLines(curMonth);
  function cell(r){if(!r)return '<td></td><td></td><td class="num"></td><td class="num"></td>';
@@ -1334,7 +3988,8 @@ function openModal(t,html){document.getElementById("modalTitle").textContent=t;
  document.getElementById("modalBody").innerHTML=html;
  document.getElementById("modal").style.display="flex"}
 function closeModal(){document.getElementById("modal").style.display="none"}
-var DEV_DOC="夏种财务 开发者文档\n版本：v0.5.8 本地多账套版（2026-12-21）\n开发进度：\n"+
+var DEV_DOC="夏种财务 开发者文档\n版本：v0.6.0 本地多账套版（2026-12-22）\n开发进度：\n"+
+"v0.6.0 功能补全版（Han 2026-12-22 要求补全功能增加HTML版）：与专业版一致功能集全部本地真功能——固定资产卡片折旧处置、出纳日记账对账调节表、辅助核算、凭证模板复制冲销批量审核、账簿细化五账（总账/明细/多栏/数量金额/序时）、现金流量表科目汇总自定义报表公式取数、增值税申报发票勾选（本地台账不直连税务局）、账龄催款核销、库存成本核算（移动平均/先进先出）盘点、工资条个税社保公积金银行代发、预算费用报销合同审批流、数据接口（Excel批量导入凭证/电子发票OFD-XML/银行流水）；12主题渐变浅上深下+8方向4形式+自定义背景+导航透明度分割线极简图标；快捷键（F1/F2/F3/F5/F7/F8/Alt+数字）+右击2下任意按钮自定义快捷键+设置管理；移动优化集保留。\n"+
 "v0.5.8 手机端适配与扫码（Han 2026-12-21 20:56 要求）：手机端登录自动适配手机比例（大字号、按钮触控≥44px、表格横向滑动、卡片单列、弹窗全宽，登录页与系统页一致）；手机端底部固定工具条「↑上滑 / 扫码 / ↓下滑」（点按平滑滚动一屏，长按连滚）；新增扫码：调用手机后置摄像头识别二维码（BarcodeDetector 优先，不支持时用内嵌 jsQR 离线解码），扫到链接询问后打开、扫到扫码登录确认码（qrconfirm）进入确认流程、其他文本可复制；摄像头不可用时可手动粘贴处理（摄像头需 https，http 局域网会被浏览器拦截）。电脑端不变。设置新增「员工扫码登录」（仅管理员）：随机生成一次性登录二维码（10 分钟有效、用后失效、带签名防伪造），员工手机扫码免输密码登录，生成与登录均记日志；HTML 版扫码登录在同一浏览器/已同步数据的设备上有效，跨设备真扫码用 EXE 版。\nv0.5.7 手机端免缓存设置（Han 2026-12-21 要求）：手机端登录取消强制缓存文件设置——手机端（触屏且无精确指针 / 屏幕宽度≤820px / 移动 UA，任一命中）登录后不再弹出缓存设置，直接进入系统，数据保存在本机浏览器（IDB/localStorage），顶部显示可关闭轻提示「手机端已跳过缓存文件设置，数据保存在本机浏览器；建议定期在设置里导出备份」。手机端仍可在「设置 → 缓存地址设置」自愿打开向导设置（可随时取消关闭）。电脑端行为完全不变（强制两步+「已设置，跳过」按钮）。\nv0.5.6 缓存设置跳过按钮（Han 2026-12-21 追加）：缓存设置弹窗新增「已设置，跳过」按钮与顶部提示——系统检测到该账号已有缓存设置记录（cacheSetup 记录/数据文件句柄/上次云盘备份记录）时按钮可用，点击按已有记录恢复完成状态直接进入系统；完全没设置过的账号按钮禁用并提示「未检测到已有设置，请完成两步设置」。\n"+
 "v0.5.4 网盘同步文件夹自动同步（Han 2026-12-21 选定）：缓存设置第②步由「选备份网盘」改为「放到网盘同步文件夹」——选网盘（百度/微云/夸克/阿里云盘/其他）后页面给出该网盘同步文件夹的找法指引，提示第①步把缓存文件选到同步文件夹里，勾选「我已把缓存文件放到同步文件夹」确认后才算完成；也可选「暂不用网盘同步，只用本地缓存文件」。软件每次操作自动写入缓存文件后，由网盘客户端自动同步上传（网页本身不能直写网盘）。设置页「缓存地址设置」显示同步状态（已开启/未开启）、可更换网盘/备注/重看指引。v0.5.3 旧设置兼容不强制重弹，设置页标注未开启同步建议开启。\n"+
 "v0.5.3 缓存设置流程（Han 2026-12-21 要求）：登录后弹出「缓存设置」——未完成设置的账号必须先①选定缓存文件存放地址（电脑 Chrome/Edge 直接选文件，之后每次保存自动写入；不支持的浏览器改为下载缓存文件并提示存放），再②增加缓存备份网盘（百度/微云/夸克/阿里云盘选一并确认备份说明），两步完成才能进入系统，弹窗不可跳过关闭（可退出登录）；已完成设置的账号不再强制弹出。「设置」页新增「缓存地址设置」：查看当前缓存文件与备份网盘、更换缓存文件、下载最新缓存、修改备份网盘、重开设置向导。下载方式下数据变更后页面上方提示下载最新缓存。缓存文件为全部账套数据快照，与数据文件/云盘备份同一格式。\n"+

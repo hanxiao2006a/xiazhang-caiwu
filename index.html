@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>夏种财务 v0.6.0 本地多账套版</title></head><body><style>
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>夏种财务 v0.6.1 本地多账套版</title></head><body><style>
 *{box-sizing:border-box}body{margin:0;font-family:"Microsoft YaHei",system-ui,sans-serif;background:linear-gradient(160deg,var(--bg1,#eef2ff),var(--bg2,#f8fafc));color:#1e293b}
 .appwrap{max-width:1080px;margin:0 auto;padding:14px}
 .hdr{background:linear-gradient(120deg,#1d4ed8,#7c3aed);color:#fff;border-radius:18px;padding:18px 20px;box-shadow:0 8px 24px rgba(37,99,235,.25)}
@@ -118,7 +118,7 @@ body.mobile #mobileBar{display:flex;position:fixed;left:0;right:0;bottom:0;z-ind
 @media print{#mobileBar{display:none!important}}
 
 </style>
-<div class="sidebar"><div class="logo">夏种财务<span class="ver">HTML版 v0.6.0</span></div><div class="nav" id="nav"></div></div>
+<div class="sidebar"><div class="logo">夏种财务<span class="ver">HTML版 v0.6.1</span></div><div class="nav" id="nav"></div></div>
 <div class="mainwrap">
 <div class="topbar2"><select id="bookSel" onchange="switchBook(this.value)"></select>
 <label class="mlab"><input type="month" id="topMonth" onchange="curMonth=this.value;go(curView)"></label>
@@ -180,7 +180,7 @@ function logAct(action,detail){if(!DB)return;var b=curBook();
   book:b?b.company:"-",action:action,detail:detail||""});
  if(DB.logs.length>3000)DB.logs=DB.logs.slice(-3000)}
 var saveTimer=null;
-function save(){var b=curBook();
+function save(){if(window.ssOnSave)ssOnSave();var b=curBook();
  if(b){b.company=S.company;b.startYM=S.startYM;b.standard=S.standard}
  renderHdr();clearTimeout(saveTimer);saveTimer=setTimeout(persist,60)}
 function flushPersist(){clearTimeout(saveTimer);persist()}
@@ -1341,7 +1341,9 @@ function openModal(t,html){document.getElementById("modalTitle").textContent=t;
  document.getElementById("modalBody").innerHTML=html;
  document.getElementById("modal").style.display="flex"}
 function closeModal(){document.getElementById("modal").style.display="none"}
-var DEV_DOC="夏种财务 开发者文档\n版本：v0.6.0 本地多账套版（2026-12-22）\n开发进度：\n"+
+var DEV_DOC="夏种财务 开发者文档\n版本：v0.6.1 本地多账套版（2026-12-22）\n开发进度：\n" +
+"v0.6.1 服务器同步（Han 2026-12-22 选定，数据以专业版服务器为中心）：设置新增服务器同步——填服务器地址+账号密码登录专业版服务器，账套列表拉取、一键下载覆盖/另存、一键上传、保存后自动上传（默认开，冲突最后上传为准并提示）、异地登录自动提示拉取；需专业版 v0.4.1 服务器（CORS+账套列表/导出接口）。\n" +
+""+
 "v0.6.0 功能补全版（Han 2026-12-22 要求补全功能增加HTML版）：与专业版一致功能集全部本地真功能——固定资产卡片折旧处置、出纳日记账对账调节表、辅助核算、凭证模板复制冲销批量审核、账簿细化五账（总账/明细/多栏/数量金额/序时）、现金流量表科目汇总自定义报表公式取数、增值税申报发票勾选（本地台账不直连税务局）、账龄催款核销、库存成本核算（移动平均/先进先出）盘点、工资条个税社保公积金银行代发、预算费用报销合同审批流、数据接口（Excel批量导入凭证/电子发票OFD-XML/银行流水）；12主题渐变浅上深下+8方向4形式+自定义背景+导航透明度分割线极简图标；快捷键（F1/F2/F3/F5/F7/F8/Alt+数字）+右击2下任意按钮自定义快捷键+设置管理；移动优化集保留。\n"+
 "v0.5.8 手机端适配与扫码（Han 2026-12-21 20:56 要求）：手机端登录自动适配手机比例（大字号、按钮触控≥44px、表格横向滑动、卡片单列、弹窗全宽，登录页与系统页一致）；手机端底部固定工具条「↑上滑 / 扫码 / ↓下滑」（点按平滑滚动一屏，长按连滚）；新增扫码：调用手机后置摄像头识别二维码（BarcodeDetector 优先，不支持时用内嵌 jsQR 离线解码），扫到链接询问后打开、扫到扫码登录确认码（qrconfirm）进入确认流程、其他文本可复制；摄像头不可用时可手动粘贴处理（摄像头需 https，http 局域网会被浏览器拦截）。电脑端不变。设置新增「员工扫码登录」（仅管理员）：随机生成一次性登录二维码（10 分钟有效、用后失效、带签名防伪造），员工手机扫码免输密码登录，生成与登录均记日志；HTML 版扫码登录在同一浏览器/已同步数据的设备上有效，跨设备真扫码用 EXE 版。\nv0.5.7 手机端免缓存设置（Han 2026-12-21 要求）：手机端登录取消强制缓存文件设置——手机端（触屏且无精确指针 / 屏幕宽度≤820px / 移动 UA，任一命中）登录后不再弹出缓存设置，直接进入系统，数据保存在本机浏览器（IDB/localStorage），顶部显示可关闭轻提示「手机端已跳过缓存文件设置，数据保存在本机浏览器；建议定期在设置里导出备份」。手机端仍可在「设置 → 缓存地址设置」自愿打开向导设置（可随时取消关闭）。电脑端行为完全不变（强制两步+「已设置，跳过」按钮）。\nv0.5.6 缓存设置跳过按钮（Han 2026-12-21 追加）：缓存设置弹窗新增「已设置，跳过」按钮与顶部提示——系统检测到该账号已有缓存设置记录（cacheSetup 记录/数据文件句柄/上次云盘备份记录）时按钮可用，点击按已有记录恢复完成状态直接进入系统；完全没设置过的账号按钮禁用并提示「未检测到已有设置，请完成两步设置」。\n"+
 "v0.5.4 网盘同步文件夹自动同步（Han 2026-12-21 选定）：缓存设置第②步由「选备份网盘」改为「放到网盘同步文件夹」——选网盘（百度/微云/夸克/阿里云盘/其他）后页面给出该网盘同步文件夹的找法指引，提示第①步把缓存文件选到同步文件夹里，勾选「我已把缓存文件放到同步文件夹」确认后才算完成；也可选「暂不用网盘同步，只用本地缓存文件」。软件每次操作自动写入缓存文件后，由网盘客户端自动同步上传（网页本身不能直写网盘）。设置页「缓存地址设置」显示同步状态（已开启/未开启）、可更换网盘/备注/重看指引。v0.5.3 旧设置兼容不强制重弹，设置页标注未开启同步建议开启。\n"+
@@ -1480,7 +1482,7 @@ function doLogin(){var bad=function(t){var m=document.getElementById("loginMsg")
  if(vis.length){curBookId=vis[0].id;S=vis[0].data;
   if(!S.subjects)S.subjects=defState().subjects;curMonth=S.startYM||"2026-01"}
  save();renderHdr();
- go(curBook()?"home":"bookset")}
+ go(curBook()?"home":"bookset");if(window.ssAfterLogin)ssAfterLogin()}
 function logout(){logAct("退出登录","");document.body.classList.add("notlogin");me=null;curBookId=null;cacheDraft=null;cacheDirty=false;hideCacheSetup();save();renderHdr();go("home")}
 function changePass(){go("changepass")}
 function vChangePass(force){
@@ -1779,7 +1781,7 @@ function vSettings(){document.getElementById("view").innerHTML=
  '<label>新密码<input id="cpNew" type="password" placeholder="至少 6 位"></label>'+
  '<label>确认新密码<input id="cpNew2" type="password" placeholder="再输入一次"></label></div>'+
  '<div id="cpMsg"></div><div class="row" style="margin-top:12px"><button class="btn2" onclick="doChangePass()">修改密码</button></div></div>'+
- cacheSettingsCardHtml()+empQrCardHtml()+'<div class="card"><h2>其他设置</h2><div class="row"><button class="btn2" onclick="go(\'theme\')">主题颜色与透明度</button>'+
+ srvSyncCardHtml()+cacheSettingsCardHtml()+empQrCardHtml()+'<div class="card"><h2>其他设置</h2><div class="row"><button class="btn2" onclick="go(\'theme\')">主题颜色与透明度</button>'+
  '<button class="btn2" onclick="go(\'help\')">帮助文档</button></div></div>';cacheSettingsGuide()}
 function vUsers(){if(me.role!=="admin")return alert("仅管理员可管理员工");
  var eu=editUserId?DB.users.find(function(u){return u.id===editUserId}):null;
@@ -4574,6 +4576,140 @@ if(typeof HELP!=="undefined"&&Array.isArray(HELP)){
   ["首页业务模块","首页底部「业务模块」卡片直达：固定资产、出纳、辅助核算、往来、库存、工资、税务、预算、报销、合同、审批、数据接口。"]
  ].forEach(function(h){
   if(!HELP.some(function(x){return x[0]===h[0]}))HELP.push(h)})}
+
+</script>
+<script>
+/* ===== v0.6.1 服务器同步：数据以专业版服务器为中心 =====
+   设置里填服务器地址+账号密码登录；账套列表拉取、一键下载（覆盖/另存）、一键上传；
+   保存后自动上传（开关默认开，3 秒防抖）；冲突以最后上传为准并弹窗提示；
+   异地登录后自动提示拉取。同步范围：科目/凭证/发票/结账期间（核心账套数据）。 */
+var SS_KEY="xhcw_srv_sync",ssSuppress=false,ssTimer=null,ssBusy=false,ssPrompted=false,ssHold=false;
+function ssCfg(){try{var c=JSON.parse(localStorage.getItem(SS_KEY)||"null")||{};
+ if(c.auto===undefined)c.auto=true; if(!c.baseline)c.baseline={}; return c}catch(e){return{auto:true,baseline:{}}}}
+function ssSaveCfg(c){try{localStorage.setItem(SS_KEY,JSON.stringify(c))}catch(e){}}
+function ssStatus(t){var el=document.getElementById("ssStatus");if(el)el.innerHTML=t;
+ var c=ssCfg();c.lastStatus=t;ssSaveCfg(c)}
+function ssBase(){var c=ssCfg();return (c.base||"").replace(/\/$/,"")}
+function ssApi(path,opt){opt=opt||{};opt.headers=opt.headers||{};
+ var c=ssCfg();if(c.token)opt.headers["X-Token"]=c.token;
+ return fetch(ssBase()+path,opt).then(function(r){return r.json()})}
+function ssFail(e){ssStatus('<span style="color:#dc2626">连接失败：请确认服务器已启动、地址正确、网络可达。'+
+ (location.protocol==="https:"?'当前是在线 https 页面，浏览器会拦截连接 http 服务器——请下载 HTML 文件到本机打开，或用 http 方式打开本页。':'')+'</span>')}
+function srvSyncCardHtml(){var c=ssCfg();
+ var localOpts=DB.books.map(function(b){return '<option value="'+b.id+'"'+(b.id===curBookId?" selected":"")+'>'+esc(b.company)+'</option>'}).join("");
+ return '<div class="card"><h2>服务器同步（数据以专业版服务器为中心）</h2>'+
+ '<p style="font-size:13px;color:#475569">填专业版服务器地址和服务器账号登录后，可拉取服务器账套到本地缓存、把本地账套上传回服务器；'+
+ '开启自动上传后，本地每次保存会自动上传，专业版客户端刷新即最新。冲突以最后上传为准，覆盖前会弹窗提示。'+
+ '同步范围：科目、凭证、发票、结账期间。异地使用需服务器有公网地址/域名或内网穿透；'+
+ '在线 https 页面受浏览器安全限制连不了 http 服务器，请下载 HTML 文件打开使用。</p>'+
+ '<div class="row"><label>服务器地址<input id="ssAddr" placeholder="如 http://192.168.1.10:8866" value="'+esc(c.base||"")+'" style="min-width:240px"></label>'+
+ '<label>服务器账号<input id="ssUser" placeholder="如 hecunzhen" value="'+esc(c.username||(me?me.username:""))+'"></label>'+
+ '<label>服务器密码<input id="ssPass" type="password" placeholder="服务器账号密码"></label>'+
+ '<button class="btn2" onclick="ssConnect()">连接登录服务器</button></div>'+
+ '<div class="row" style="margin-top:10px"><label><input type="checkbox" id="ssAuto" '+(c.auto?"checked":"")+' onchange="ssToggleAuto(this)"> 保存后自动上传服务器（默认开）</label>'+
+ '<button class="btn2" onclick="ssRefreshBooks(true)">刷新服务器账套列表</button>'+
+ '<label>本地账套<select id="ssLocalBook">'+localOpts+'</select></label>'+
+ '<button class="btn2" onclick="ssUpload(document.getElementById(\'ssLocalBook\').value,true)">一键上传到服务器</button></div>'+
+ '<div id="ssStatus" style="margin-top:10px;font-size:13px">'+(c.lastStatus||(c.token?'已保存服务器登录，点「刷新服务器账套列表」查看。':'尚未连接服务器。'))+
+ (c.lastSync?'<br>上次同步：'+esc(c.lastSync):"")+'</div>'+
+ '<div id="ssBooks" style="margin-top:8px"></div></div>'}
+function ssToggleAuto(el){var c=ssCfg();c.auto=!!el.checked;ssSaveCfg(c);
+ ssStatus(c.auto?"自动上传已开启：保存后自动上传服务器。":"自动上传已关闭：需手动点「一键上传到服务器」。")}
+function ssConnect(){var a=document.getElementById("ssAddr").value.trim().replace(/\/$/,"");
+ var u=document.getElementById("ssUser").value.trim(),p=document.getElementById("ssPass").value;
+ if(!a)return alert("请输入服务器地址，如 http://192.168.1.10:8866");
+ if(!/^https?:\/\//.test(a))a="http://"+a;
+ if(!u||!p)return alert("请输入服务器账号和密码");
+ ssStatus("正在连接服务器…");
+ fetch(a+"/api/login",{method:"POST",headers:{"Content-Type":"application/json"},
+  body:JSON.stringify({username:u,password:p})})
+ .then(function(r){return r.json()}).then(function(r){
+  if(!r.ok)return ssStatus('<span style="color:#dc2626">登录失败：'+esc(r.err||"")+'</span>');
+  var c=ssCfg();c.base=a;c.username=u;c.token=r.token;ssSaveCfg(c);
+  ssStatus('<span style="color:#16a34a">已连接服务器（'+esc(r.user.name||u)+'），正在拉取账套列表…</span>');
+  ssRefreshBooks(true)}).catch(ssFail)}
+function ssRefreshBooks(manual){var c=ssCfg();
+ if(!c.base||!c.token){if(manual)alert("请先填服务器地址、账号密码并连接登录");return Promise.resolve(null)}
+ return ssApi("/api/books/list").then(function(r){
+  if(!r.ok){ssStatus('<span style="color:#dc2626">拉取账套列表失败：'+esc(r.err||"")+'（可能登录过期，请重新连接登录）</span>');return null}
+  var el=document.getElementById("ssBooks");
+  if(el)el.innerHTML=r.books.length?r.books.map(function(b){
+   return '<div class="row" style="justify-content:space-between;border-bottom:1px solid var(--line);padding:6px 0">'+
+   '<span><b>'+esc(b.company)+'</b> <small style="color:#94a3b8">科目'+b.subjects+' · 凭证'+b.vouchers+' · 发票'+b.invoices+
+   (b.data_updated_at?' · 服务器更新 '+esc(String(b.data_updated_at).replace("T"," ").slice(0,19)):"")+'</small></span>'+
+   '<span><button class="btn2" onclick="ssDownload(\''+b.id+'\',\'overwrite\')">下载覆盖本地</button> '+
+   '<button class="btn2" onclick="ssDownload(\''+b.id+'\',\'new\')">另存为新账套</button></span></div>'}).join("")
+   :'<p style="color:#64748b">服务器上暂无账套，可把本地账套一键上传。</p>';
+  return r.books}).catch(function(e){ssFail(e);return null})}
+function ssMarkSync(company,serverUpdated){var c=ssCfg();
+ c.lastSync=new Date().toLocaleString("zh-CN");
+ if(company&&serverUpdated)c.baseline[company]=serverUpdated;ssSaveCfg(c)}
+function ssDownload(id,mode){ssStatus("正在从服务器下载账套…");
+ ssApi("/api/books/export?id="+encodeURIComponent(id)).then(function(r){
+  if(!r.ok)return ssStatus('<span style="color:#dc2626">下载失败：'+esc(r.err||"")+'</span>');
+  var meta=r.book||{},data=r.data;
+  if(!data||!data.subjects||!data.vouchers)return ssStatus('<span style="color:#dc2626">服务器返回数据格式不正确</span>');
+  ssSuppress=true;
+  try{
+   if(mode==="overwrite"){
+    var local=DB.books.find(function(b){return b.company===meta.company});
+    if(local&&!confirm("本地已有账套「"+meta.company+"」，下载将覆盖本地数据（科目/凭证/发票/结账期间），确定？")){ssSuppress=false;return}
+    if(local){local.data=data;local.taxNo=meta.taxNo||local.taxNo;local.startYM=meta.startYM||local.startYM;
+     local.standard=meta.standard||local.standard;
+     if(local.id===curBookId){S=data;curMonth=S.startYM||curMonth}}
+    else{var nb=mkBook(meta.company,meta.taxNo||"",meta.startYM,meta.standard,"",[],data);DB.books.push(nb)}
+   }else{
+    var name=meta.company;
+    if(DB.books.some(function(b){return b.company===name}))name=name+"（服务器）";
+    data.company=name;
+    DB.books.push(mkBook(name,meta.taxNo||"",meta.startYM,meta.standard,"",[],data));
+   }
+   logAct("服务器同步下载",meta.company);save();flushPersist();
+  }finally{ssSuppress=false}
+  ssRefreshBooks(false).then(function(books){
+   var sb=books&&books.find(function(b){return b.company===meta.company});
+   ssMarkSync(meta.company,sb?sb.data_updated_at:null);
+   ssStatus('<span style="color:#16a34a">已从服务器下载账套「'+esc(meta.company)+'」到本地缓存。</span>')});
+ }).catch(ssFail)}
+function ssUpload(bookId,manual){var book=DB.books.find(function(b){return b.id===bookId})||curBook();
+ if(!book)return;
+ var c=ssCfg();
+ if(!c.base||!c.token){if(manual)alert("请先在设置里连接登录服务器");return}
+ if(ssBusy)return;ssBusy=true;
+ ssRefreshBooks(false).then(function(books){
+  var sb=books&&books.find(function(b){return b.company===book.company});
+  var base=c.baseline[book.company];
+  if(sb&&sb.data_updated_at&&base!==sb.data_updated_at){
+   if(!confirm("冲突提示：服务器上的「"+book.company+"」已有更新（"+String(sb.data_updated_at).replace("T"," ").slice(0,19)+
+    "），与你上次同步的版本不一致。\n继续上传将以本地为准覆盖服务器（最后上传为准），确定上传？")){
+    ssBusy=false;ssHold=true;
+    ssStatus('<span style="color:#d97706">已暂停上传「'+esc(book.company)+'」：服务器有更新版本。可先下载覆盖本地，或再次点一键上传确认覆盖。</span>');
+    return}
+  }
+  ssStatus("正在上传账套「"+esc(book.company)+"」到服务器…");
+  return ssApi("/api/import/book?mode=replace",{method:"POST",headers:{"Content-Type":"application/json"},
+   body:JSON.stringify({book:{company:book.company,taxNo:book.taxNo,startYM:book.startYM,standard:book.standard},data:book.data})})
+  .then(function(r){ssBusy=false;
+   if(!r.ok)return ssStatus('<span style="color:#dc2626">上传失败：'+esc(r.err||"")+'</span>');
+   ssHold=false;
+   ssRefreshBooks(false).then(function(bs){
+    var nb=bs&&bs.find(function(b){return b.company===book.company});
+    ssMarkSync(book.company,nb?nb.data_updated_at:null);
+    ssStatus('<span style="color:#16a34a">已上传「'+esc(book.company)+'」到服务器（科目'+r.subjects+' 凭证'+r.vouchers+' 发票'+r.invoices+'），专业版客户端刷新即最新。</span>')});
+  });
+ }).catch(function(e){ssBusy=false;ssFail(e)})}
+function ssOnSave(){if(ssSuppress||!me)return;var c=ssCfg();
+ if(!c.auto||!c.base||!c.token||ssHold)return;
+ clearTimeout(ssTimer);
+ ssTimer=setTimeout(function(){var b=curBook();if(b)ssUpload(b.id,false)},3000)}
+function ssAfterLogin(){if(ssPrompted)return;ssPrompted=true;
+ var c=ssCfg();if(!c.base||!c.token)return;
+ ssRefreshBooks(false).then(function(books){
+  if(!books||!books.length)return;
+  if(confirm("检测到已连接专业版服务器（"+c.base+"），服务器上有 "+books.length+" 个账套。\n是否立即拉取最新账套数据到本地缓存？（同名账套覆盖本地，冲突以服务器为准）")){
+   books.forEach(function(b){ssDownload(b.id,"overwrite")});
+  }})}
+if(typeof HELP!=="undefined")HELP.push(["服务器同步","设置→服务器同步：填专业版服务器地址（如 http://192.168.1.10:8866）、服务器账号密码连接登录；可刷新服务器账套列表、一键下载覆盖本地或另存、一键上传本地账套。保存后自动上传开关默认开，冲突以最后上传为准并弹窗提示。异地需公网/穿透地址；在线 https 页面连不了 http 服务器，请下载 HTML 文件打开。"]);
 
 </script>
 </body></html>

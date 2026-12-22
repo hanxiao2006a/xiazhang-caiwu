@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>夏种财务 v0.6.1 本地多账套版</title></head><body><style>
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>夏种财务 v0.6.2 本地多账套版</title></head><body><style>
 *{box-sizing:border-box}body{margin:0;font-family:"Microsoft YaHei",system-ui,sans-serif;background:linear-gradient(160deg,var(--bg1,#eef2ff),var(--bg2,#f8fafc));color:#1e293b}
 .appwrap{max-width:1080px;margin:0 auto;padding:14px}
 .hdr{background:linear-gradient(120deg,#1d4ed8,#7c3aed);color:#fff;border-radius:18px;padding:18px 20px;box-shadow:0 8px 24px rgba(37,99,235,.25)}
@@ -118,7 +118,7 @@ body.mobile #mobileBar{display:flex;position:fixed;left:0;right:0;bottom:0;z-ind
 @media print{#mobileBar{display:none!important}}
 
 </style>
-<div class="sidebar"><div class="logo">夏种财务<span class="ver">HTML版 v0.6.1</span></div><div class="nav" id="nav"></div></div>
+<div class="sidebar"><div class="logo">夏种财务<span class="ver">HTML版 v0.6.2</span></div><div class="nav" id="nav"></div></div>
 <div class="mainwrap">
 <div class="topbar2"><select id="bookSel" onchange="switchBook(this.value)"></select>
 <label class="mlab"><input type="month" id="topMonth" onchange="curMonth=this.value;go(curView)"></label>
@@ -1341,7 +1341,8 @@ function openModal(t,html){document.getElementById("modalTitle").textContent=t;
  document.getElementById("modalBody").innerHTML=html;
  document.getElementById("modal").style.display="flex"}
 function closeModal(){document.getElementById("modal").style.display="none"}
-var DEV_DOC="夏种财务 开发者文档\n版本：v0.6.1 本地多账套版（2026-12-22）\n开发进度：\n" +
+var DEV_DOC="夏种财务 开发者文档\n版本：v0.6.2 本地多账套版（2026-12-22）\n开发进度：\n" +
+"v0.6.2 扫码授权登录（Han 2026-12-22 要求）：10 台电脑各绑一个员工——管理员在设置→设备绑定管理生成设备绑定码，员工电脑登录页首次绑定本机，之后显示一次性登录二维码（2 分钟过期），管理员扫码（摄像头+粘贴令牌兜底）登录管理员账号批准后员工电脑自动登录；解绑/重置绑定码、审计日志齐全。需专业版 v0.4.2 服务器。\n" +
 "v0.6.1 服务器同步（Han 2026-12-22 选定，数据以专业版服务器为中心）：设置新增服务器同步——填服务器地址+账号密码登录专业版服务器，账套列表拉取、一键下载覆盖/另存、一键上传、保存后自动上传（默认开，冲突最后上传为准并提示）、异地登录自动提示拉取；需专业版 v0.4.1 服务器（CORS+账套列表/导出接口）。\n" +
 ""+
 "v0.6.0 功能补全版（Han 2026-12-22 要求补全功能增加HTML版）：与专业版一致功能集全部本地真功能——固定资产卡片折旧处置、出纳日记账对账调节表、辅助核算、凭证模板复制冲销批量审核、账簿细化五账（总账/明细/多栏/数量金额/序时）、现金流量表科目汇总自定义报表公式取数、增值税申报发票勾选（本地台账不直连税务局）、账龄催款核销、库存成本核算（移动平均/先进先出）盘点、工资条个税社保公积金银行代发、预算费用报销合同审批流、数据接口（Excel批量导入凭证/电子发票OFD-XML/银行流水）；12主题渐变浅上深下+8方向4形式+自定义背景+导航透明度分割线极简图标；快捷键（F1/F2/F3/F5/F7/F8/Alt+数字）+右击2下任意按钮自定义快捷键+设置管理；移动优化集保留。\n"+
@@ -1451,7 +1452,7 @@ function vLogin(){document.body.classList.add("notlogin");
  '示例员工：zhangsan / 123456（张三）、lisi / 123456（李四）<br>'+
  '本地多账套版：数据存本机浏览器，10 人在本机轮流登录使用。</p>'+
  '<p style="text-align:center"><a href="javascript:void(0)" onclick="resetAdminPass()" style="color:#166534;font-size:13px">忘记管理员密码？重置为初始密码</a></p></div>'+
- '<div class="loginwrap" style="margin:14px auto">'+loginFileCardHtml()+fileCardHtml()+'</div>';
+ qaLoginCardHtml()+'<div class="loginwrap" style="margin:14px auto">'+loginFileCardHtml()+fileCardHtml()+'</div>';
  renderLoginFiles();
  ["lgUser","lgPass"].forEach(function(id){var el=document.getElementById(id);
   el.addEventListener("keydown",function(e){if(e.key==="Enter")doLogin()})});
@@ -1781,7 +1782,7 @@ function vSettings(){document.getElementById("view").innerHTML=
  '<label>新密码<input id="cpNew" type="password" placeholder="至少 6 位"></label>'+
  '<label>确认新密码<input id="cpNew2" type="password" placeholder="再输入一次"></label></div>'+
  '<div id="cpMsg"></div><div class="row" style="margin-top:12px"><button class="btn2" onclick="doChangePass()">修改密码</button></div></div>'+
- srvSyncCardHtml()+cacheSettingsCardHtml()+empQrCardHtml()+'<div class="card"><h2>其他设置</h2><div class="row"><button class="btn2" onclick="go(\'theme\')">主题颜色与透明度</button>'+
+ srvSyncCardHtml()+qaDeviceCardHtml()+cacheSettingsCardHtml()+empQrCardHtml()+'<div class="card"><h2>其他设置</h2><div class="row"><button class="btn2" onclick="go(\'theme\')">主题颜色与透明度</button>'+
  '<button class="btn2" onclick="go(\'help\')">帮助文档</button></div></div>';cacheSettingsGuide()}
 function vUsers(){if(me.role!=="admin")return alert("仅管理员可管理员工");
  var eu=editUserId?DB.users.find(function(u){return u.id===editUserId}):null;
@@ -4711,5 +4712,210 @@ function ssAfterLogin(){if(ssPrompted)return;ssPrompted=true;
   }})}
 if(typeof HELP!=="undefined")HELP.push(["服务器同步","设置→服务器同步：填专业版服务器地址（如 http://192.168.1.10:8866）、服务器账号密码连接登录；可刷新服务器账套列表、一键下载覆盖本地或另存、一键上传本地账套。保存后自动上传开关默认开，冲突以最后上传为准并弹窗提示。异地需公网/穿透地址；在线 https 页面连不了 http 服务器，请下载 HTML 文件打开。"]);
 
+</script>
+<script>
+/* ===== v0.6.2 扫码授权登录：10 台电脑各绑一个员工，管理员扫码批准 =====
+   员工电脑登录页显示本机一次性二维码（2 分钟过期），管理员手机/电脑扫码、
+   用管理员账号登录服务器后批准，员工电脑轮询拿到会话自动登录。
+   绑定：管理员在「设置→设备绑定管理」给员工生成设备绑定码，员工电脑首次填码绑定本机。
+   二维码离线生成（内嵌 qrcode 库），扫码用摄像头（BarcodeDetector/jsQR）+手动粘贴兜底。 */
+var QA_KEY="xhcw_qr_device",qaPollTimer=null,qaCountTimer=null,qaReq=null,qaAdminTok=null,qaAdminBase="";
+function qaCfg(){try{return JSON.parse(localStorage.getItem(QA_KEY)||"null")||{}}catch(e){return{}}}
+function qaSaveCfg(c){try{localStorage.setItem(QA_KEY,JSON.stringify(c))}catch(e){}}
+function qaNormBase(a){a=String(a||"").trim().replace(/\/$/,"");if(a&&!/^https?:\/\//.test(a))a="http://"+a;return a}
+function qaFetch(base,path,body,token){var opt={method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body||{})};
+ if(token)opt.headers["X-Token"]=token;
+ return fetch(base+path,opt).then(function(r){return r.json()})}
+function qaNetErr(el){var t='<span style="color:#dc2626">连接服务器失败：请确认专业版服务器已启动（v0.4.2+）、地址正确、网络可达。'+
+ (location.protocol==="https:"?'当前是在线 https 页面，浏览器会拦截连接 http 服务器——请下载 HTML 文件到本机打开，或给服务器配 https。':'')+'</span>';
+ if(el)el.innerHTML=t;return t}
+/* ---- 员工电脑：登录页卡片 ---- */
+function qaLoginCardHtml(){var c=qaCfg();
+ var head='<div class="card loginwrap" style="margin:14px auto"><h2 style="text-align:center">扫码授权登录</h2>';
+ if(c.device_code&&c.base){
+  return head+'<p style="text-align:center;color:#475569;font-size:14px">本机已绑定：<b>'+esc(c.name||c.username||"")+'（'+esc(c.username||"")+'）</b>'+
+  (c.device_name?' · '+esc(c.device_name):"")+'<br>点下方按钮显示登录二维码，请管理员扫码授权（二维码 2 分钟有效）。</p>'+
+  '<div id="qaBox" style="text-align:center"></div>'+
+  '<button class="btn" style="width:100%;margin-top:10px" onclick="qaStart()">显示登录二维码</button>'+
+  '<div class="row" style="margin-top:10px;justify-content:center"><button class="btn2" onclick="qaUnbindLocal()">解除本机绑定</button>'+
+  '<button class="btn2" onclick="qaOpenApprove()">我是管理员，扫码授权</button></div></div>';
+ }
+ return head+'<p style="color:#475569;font-size:14px">首次使用先绑定本机：管理员在「设置→设备绑定管理」给员工生成设备绑定码，'+
+ '在这台电脑填服务器地址、员工账号和绑定码绑定一次；之后登录只需显示二维码、管理员扫码批准。</p>'+
+ '<label>服务器地址<input id="qaAddr" placeholder="如 http://192.168.1.10:8866" value="'+esc(c.base||ssCfg().base||"")+'"></label>'+
+ '<label style="margin-top:8px">员工账号<input id="qaUser" placeholder="如 zhangsan"></label>'+
+ '<label style="margin-top:8px">设备绑定码<input id="qaCode" placeholder="管理员发放的绑定码，如 XZ…"></label>'+
+ '<button class="btn" style="width:100%;margin-top:12px" onclick="qaBindLocal()">绑定本机</button>'+
+ '<div id="qaBox" style="margin-top:10px;font-size:14px"></div>'+
+ '<div class="row" style="margin-top:10px;justify-content:center"><button class="btn2" onclick="qaOpenApprove()">我是管理员，扫码授权</button></div></div>';
+}
+function qaBindLocal(){var base=qaNormBase(document.getElementById("qaAddr").value);
+ var user=document.getElementById("qaUser").value.trim(),code=document.getElementById("qaCode").value.trim();
+ var box=document.getElementById("qaBox");
+ if(!base||!user||!code){box.innerHTML='<span style="color:#dc2626">请填服务器地址、员工账号和设备绑定码</span>';return}
+ box.innerHTML="正在校验绑定…";
+ qaFetch(base,"/api/qr/device/check",{device_code:code,username:user}).then(function(r){
+  if(!r.ok){box.innerHTML='<span style="color:#dc2626">'+esc(r.err||"绑定失败")+'</span>';return}
+  qaSaveCfg({base:base,device_code:code.toUpperCase(),username:r.username,name:r.name,device_name:r.device_name});
+  vLogin();qaStart();
+ }).catch(function(){qaNetErr(box)})}
+function qaUnbindLocal(){if(!confirm("解除本机绑定？之后扫码登录需重新填绑定码。"))return;
+ qaStop();qaSaveCfg({});vLogin()}
+function qaStop(){if(qaPollTimer){clearInterval(qaPollTimer);qaPollTimer=null}
+ if(qaCountTimer){clearInterval(qaCountTimer);qaCountTimer=null}qaReq=null}
+function qaStart(){var c=qaCfg();var box=document.getElementById("qaBox");if(!box)return;
+ qaStop();box.innerHTML="正在生成登录二维码…";
+ qaFetch(c.base,"/api/qr/request",{device_code:c.device_code}).then(function(r){
+  if(!r.ok){box.innerHTML='<span style="color:#dc2626">'+esc(r.err||"生成失败")+'</span>';return}
+  qaReq=r;
+  var payload="XZQR1\nserver="+c.base+"\ntoken="+r.token;
+  box.innerHTML='<div>'+makeQrSvg(payload)+'</div>'+
+  '<p style="font-size:15px">员工：<b>'+esc(r.name||r.username)+'（'+esc(r.username)+'）</b>'+(r.device_name?' · '+esc(r.device_name):"")+'</p>'+
+  '<p id="qaWait" style="color:#d97706;font-size:15px">等待管理员扫码授权…（<span id="qaCount">120</span> 秒内有效）</p>'+
+  '<p style="font-size:12px;color:#94a3b8;word-break:break-all">管理员无法扫码时，可手动粘贴此令牌：'+esc(r.token)+'</p>';
+  var left=120;
+  qaCountTimer=setInterval(function(){left--;var el=document.getElementById("qaCount");
+   if(el)el.textContent=Math.max(left,0);if(left<=0)qaStop()},1000);
+  qaPollTimer=setInterval(qaPoll,2000);
+ }).catch(function(){qaNetErr(box)})}
+function qaPoll(){var c=qaCfg();if(!qaReq)return;
+ qaFetch(c.base,"/api/qr/poll",{request_id:qaReq.request_id,poll_key:qaReq.poll_key}).then(function(r){
+  var box=document.getElementById("qaBox");
+  if(!r.ok){qaStop();if(box)box.innerHTML='<span style="color:#dc2626">'+esc(r.err||"登录请求失效")+'</span>';return}
+  if(r.status==="pending")return;
+  var req=qaReq;qaStop();
+  if(r.status==="approved"&&r.token)qaCompleteLogin(c,r);
+  else if(box)box.innerHTML='<span style="color:#dc2626">'+
+   (r.status==="rejected"?"管理员已拒绝本次登录。":r.status==="expired"?"二维码已过期（2 分钟），请重新生成。":"二维码已使用，请重新生成。")+
+   '</span><br><button class="btn2" style="margin-top:8px" onclick="qaStart()">重新生成二维码</button>';
+ }).catch(function(){/* 网络抖动继续轮询 */})}
+function qaCompleteLogin(c,r){var u=r.user||{};
+ var sc=ssCfg();sc.base=c.base;sc.username=u.username||c.username;sc.token=r.token;ssSaveCfg(sc);
+ var local=DB.users.find(function(x){return x.username.toLowerCase()===String(u.username||"").toLowerCase()});
+ if(!local){local=mkUser(u.username,u.name||u.username,randHex(12),u.role_id==="role-admin"?"admin":"staff",{});
+  DB.users.push(local)}
+ local.enabled=true;me=local;document.body.classList.remove("notlogin");
+ logAct("扫码授权登录",(u.name||u.username)+" 经管理员扫码授权登录");
+ var vis=visibleBooks().filter(function(b){return b.enabled});
+ if(vis.length){curBookId=vis[0].id;S=vis[0].data;
+  if(!S.subjects)S.subjects=defState().subjects;curMonth=S.startYM||"2026-01"}
+ save();renderHdr();go(curBook()?"home":"bookset");
+ alert("扫码授权登录成功：欢迎 "+(u.name||u.username));
+ if(window.ssAfterLogin)ssAfterLogin()}
+/* ---- 管理员：扫码授权（登录页与设置共用弹窗） ---- */
+function qaOpenApprove(prefill){var c=qaCfg();var sc=ssCfg();
+ var base=(prefill&&prefill.server)||c.base||sc.base||"";
+ openModal("管理员扫码授权",
+ '<p style="color:#475569;font-size:14px">用管理员账号登录专业版服务器后，扫员工电脑上的登录二维码（或粘贴令牌），确认员工与设备无误再批准。令牌一次性、2 分钟过期。</p>'+
+ '<label>服务器地址<input id="qaAAddr" placeholder="如 http://192.168.1.10:8866" value="'+esc(base)+'"></label>'+
+ '<div class="row" style="margin-top:8px"><label>管理员账号<input id="qaAUser" value="'+esc(sc.username||"hecunzhen")+'"></label>'+
+ '<label>管理员密码<input id="qaAPass" type="password" placeholder="管理员密码"></label>'+
+ '<button class="btn2" onclick="qaAdminLogin()">登录服务器</button></div>'+
+ '<div class="row" style="margin-top:10px"><button class="btn2" onclick="openQrScan()">📷 摄像头扫码</button>'+
+ '<label style="flex:1">或粘贴令牌<input id="qaAToken" placeholder="扫码内容或令牌" value="'+esc(prefill&&prefill.token?prefill.token:"")+'"></label>'+
+ '<button class="btn2" onclick="qaAdminInfo()">查询请求</button></div>'+
+ '<div id="qaABox" style="margin-top:12px;font-size:15px"></div>');
+ if(prefill&&prefill.token&&qaAdminTok)qaAdminInfo()}
+function qaAdminLogin(){var base=qaNormBase(document.getElementById("qaAAddr").value);
+ var user=document.getElementById("qaAUser").value.trim(),pass=document.getElementById("qaAPass").value;
+ var box=document.getElementById("qaABox");
+ if(!base||!user||!pass){box.innerHTML='<span style="color:#dc2626">请填服务器地址、管理员账号和密码</span>';return}
+ box.innerHTML="正在登录服务器…";
+ qaFetch(base,"/api/login",{username:user,password:pass}).then(function(r){
+  if(!r.ok){box.innerHTML='<span style="color:#dc2626">登录失败：'+esc(r.err||"")+'</span>';return}
+  if(!r.user||r.user.role_id!=="role-admin"){box.innerHTML='<span style="color:#dc2626">该账号不是管理员，不能授权扫码登录</span>';return}
+  qaAdminTok=r.token;qaAdminBase=base;
+  box.innerHTML='<span style="color:#16a34a">管理员已登录服务器（'+esc(r.user.name||user)+'），请扫码或粘贴令牌查询。</span>';
+  var tok=document.getElementById("qaAToken").value.trim();if(tok)qaAdminInfo();
+ }).catch(function(){qaNetErr(box)})}
+function qaParseToken(text){text=String(text||"").trim();
+ var m=text.match(/token=([0-9a-fA-F]+)/);if(m)return m[1];
+ m=text.match(/^[0-9a-fA-F]{32,}$/);return m?text:""}
+function qaAdminInfo(){var box=document.getElementById("qaABox");
+ if(!qaAdminTok){box.innerHTML='<span style="color:#dc2626">请先用管理员账号登录服务器</span>';return}
+ var raw=document.getElementById("qaAToken").value;
+ var sm=String(raw).match(/server=(\S+)/);
+ if(sm&&qaNormBase(sm[1])!==qaAdminBase){box.innerHTML='<span style="color:#dc2626">二维码指向的服务器（'+esc(sm[1])+'）与当前登录服务器不一致，请改地址重新登录</span>';return}
+ var token=qaParseToken(raw);
+ if(!token){box.innerHTML='<span style="color:#dc2626">令牌格式不正确，请重新扫码或粘贴完整内容</span>';return}
+ box.innerHTML="正在查询登录请求…";
+ qaFetch(qaAdminBase,"/api/qr/info",{token:token},qaAdminTok).then(function(r){
+  if(!r.ok){box.innerHTML='<span style="color:#dc2626">'+esc(r.err||"查询失败")+'</span>';return}
+  if(r.status!=="pending"){box.innerHTML='<span style="color:#dc2626">该二维码状态：'+esc(r.status)+'（已过期/已处理，不能再授权，请员工重新生成）</span>';return}
+  box.innerHTML='<p>登录请求：员工 <b>'+esc(r.name||r.username)+'（'+esc(r.username)+'）</b>'+
+  (r.device_name?' · 设备 <b>'+esc(r.device_name)+'</b>':"")+'</p>'+
+  '<p style="color:#475569;font-size:13px">请确认是该员工本人在其电脑前操作，再批准。</p>'+
+  '<div class="row"><button class="btn2" style="background:#16a34a;color:#fff" onclick="qaDecide(true)">✅ 批准登录</button>'+
+  '<button class="btn2" style="background:#dc2626;color:#fff" onclick="qaDecide(false)">拒绝</button></div>';
+ }).catch(function(){qaNetErr(box)})}
+function qaDecide(approve){var box=document.getElementById("qaABox");
+ var token=qaParseToken(document.getElementById("qaAToken").value);
+ qaFetch(qaAdminBase,"/api/qr/decide",{token:token,approve:approve?"true":"false"},qaAdminTok).then(function(r){
+  if(!r.ok){box.innerHTML='<span style="color:#dc2626">'+esc(r.err||"操作失败")+'</span>';return}
+  box.innerHTML=approve?'<span style="color:#16a34a">已批准 '+(r.username?esc(r.username):"")+' 登录，员工电脑将自动进入系统。</span>'
+   :'<span style="color:#d97706">已拒绝本次登录请求。</span>';
+  if(me&&me.role==="admin"){logAct(approve?"扫码授权批准":"扫码授权拒绝",r.username||"");save()}
+ }).catch(function(){qaNetErr(box)})}
+/* 扫码结果拦截：XZQR1 内容直接进管理员授权 */
+var qaOrigHandleQrText=handleQrText;
+handleQrText=function(raw){var text=String(raw||"").trim();
+ if(/^XZQR1/i.test(text)||/token=[0-9a-fA-F]{32,}/.test(text)){
+  var sm=text.match(/server=(\S+)/);
+  qaOpenApprove({server:sm?sm[1]:"",token:qaParseToken(text)});
+  return {type:"xzqr"}}
+ return qaOrigHandleQrText(raw)};
+/* ---- 管理员：设置→设备绑定管理（10 台） ---- */
+function qaDeviceCardHtml(){if(!me||me.role!=="admin")return "";
+ return '<div class="card"><h2>设备绑定管理（扫码授权登录）</h2>'+
+ '<p style="font-size:13px;color:#475569">10 台电脑各绑一个员工：选员工生成设备绑定码，交给对应电脑在登录页「扫码授权登录」首次绑定；'+
+ '之后员工登录显示二维码，你扫码批准即可。需先在上方「服务器同步」用管理员账号连接专业版服务器（v0.4.2+）。绑定码相当于设备钥匙，请勿外传。</p>'+
+ '<div class="row"><label>员工账号<input id="qaDevUser" placeholder="如 zhangsan"></label>'+
+ '<label>设备名<input id="qaDevName" placeholder="如 1号机"></label>'+
+ '<button class="btn2" onclick="qaDevBind()">生成设备绑定</button>'+
+ '<button class="btn2" onclick="qaDevList()">刷新绑定列表</button>'+
+ '<button class="btn2" onclick="qaOpenApprove()">扫码授权</button></div>'+
+ '<div id="qaDevBox" style="margin-top:10px;font-size:14px"></div><div id="qaDevList" style="margin-top:8px"></div></div>'}
+function qaSrv(){var c=ssCfg();
+ if(!c.base||!c.token){alert("请先在上方「服务器同步」填服务器地址、用管理员账号连接登录");return null}
+ return c}
+function qaDevBind(){var c=qaSrv();if(!c)return;
+ var user=document.getElementById("qaDevUser").value.trim(),name=document.getElementById("qaDevName").value.trim();
+ var box=document.getElementById("qaDevBox");
+ if(!user){box.innerHTML='<span style="color:#dc2626">请输入员工账号</span>';return}
+ qaFetch(c.base,"/api/qr/devices/bind",{username:user,device_name:name},c.token).then(function(r){
+  if(!r.ok){box.innerHTML='<span style="color:#dc2626">'+esc(r.err||"绑定失败（确认服务器已升 v0.4.2 且用管理员账号连接）")+'</span>';return}
+  box.innerHTML='<div style="text-align:center">'+makeQrSvg("XZDEV1\nserver="+c.base+"\ncode="+r.device_code+"\nusername="+r.username)+'</div>'+
+  '<p style="text-align:center">员工 <b>'+esc(r.name||r.username)+'（'+esc(r.username)+'）</b> · '+esc(r.device_name)+
+  '<br>设备绑定码：<b style="font-size:18px">'+esc(r.device_code)+'</b>'+
+  '<br><span style="color:#64748b;font-size:13px">在该员工电脑登录页「扫码授权登录」填服务器地址、员工账号和此绑定码完成首次绑定。</span></p>';
+  logAct("生成设备绑定",r.device_name+" 绑定 "+r.username);save();qaDevList();
+ }).catch(function(){qaNetErr(box)})}
+function qaDevList(){var c=qaSrv();if(!c)return;
+ var el=document.getElementById("qaDevList");if(el)el.innerHTML="正在拉取绑定列表…";
+ fetch(c.base+"/api/qr/devices",{headers:{"X-Token":c.token}}).then(function(r){return r.json()}).then(function(r){
+  if(!r.ok){el.innerHTML='<span style="color:#dc2626">'+esc(r.err||"拉取失败（需管理员账号连接 v0.4.2 服务器）")+'</span>';return}
+  el.innerHTML=r.devices.length?r.devices.map(function(d){
+   return '<div class="row" style="justify-content:space-between;border-bottom:1px solid var(--line);padding:6px 0">'+
+   '<span><b>'+esc(d.device_name||"")+'</b> · '+esc(d.name||d.username)+'（'+esc(d.username)+'）'+
+   ' <small style="color:#94a3b8">绑定码 '+esc(d.device_code)+'</small></span>'+
+   '<span><button class="btn2" onclick="qaDevReset(\''+d.id+'\')">重置绑定码</button> '+
+   '<button class="btn2" onclick="qaDevUnbind(\''+d.id+'\',\''+esc(d.device_name||"")+'\')">解绑</button></span></div>'}).join("")
+   :'<p style="color:#64748b">暂无设备绑定，在上方给员工生成。</p>';
+ }).catch(function(){qaNetErr(el)})}
+function qaDevReset(id){var c=qaSrv();if(!c)return;
+ if(!confirm("重置绑定码？旧码立即失效，该电脑需用新码重新绑定。"))return;
+ qaFetch(c.base,"/api/qr/devices/reset",{id:id},c.token).then(function(r){
+  var box=document.getElementById("qaDevBox");
+  if(!r.ok){box.innerHTML='<span style="color:#dc2626">'+esc(r.err||"重置失败")+'</span>';return}
+  box.innerHTML='新设备绑定码：<b style="font-size:18px">'+esc(r.device_code)+'</b>（旧码已失效）';
+  logAct("重置设备绑定码","");save();qaDevList();
+ }).catch(function(){qaNetErr(document.getElementById("qaDevBox"))})}
+function qaDevUnbind(id,name){var c=qaSrv();if(!c)return;
+ if(!confirm("解绑「"+name+"」？该电脑将不能再扫码登录。"))return;
+ qaFetch(c.base,"/api/qr/devices/unbind",{id:id},c.token).then(function(r){
+  if(!r.ok){alert(r.err||"解绑失败");return}
+  logAct("解绑设备",name);save();qaDevList();
+ }).catch(function(){qaNetErr(document.getElementById("qaDevBox"))})}
+if(typeof HELP!=="undefined")HELP.push(["扫码授权登录","10 台电脑各绑一个员工：管理员在「设置→设备绑定管理」给员工生成设备绑定码（需先在服务器同步用管理员账号连接专业版 v0.4.2 服务器）；员工电脑登录页「扫码授权登录」首次填服务器地址+员工账号+绑定码绑定本机；之后点「显示登录二维码」，管理员用手机/电脑打开本页点「我是管理员，扫码授权」，登录管理员账号后扫码（摄像头需 https，无法扫码可粘贴令牌），确认员工与设备后批准，员工电脑自动登录。二维码一次性、2 分钟过期，批准/拒绝/过期均记服务器审计日志。解绑或重置绑定码在设置里操作，旧码立即失效。"]);
 </script>
 </body></html>

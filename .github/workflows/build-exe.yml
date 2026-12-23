@@ -7,18 +7,19 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: {python-version: '3.12'}
-      - run: pip install pyinstaller qrcode
+      - run: pip install pyinstaller
       - name: Build admin
-        run: pyinstaller --onefile --hidden-import qrcode.image.svg --collect-submodules qrcode --name XiazhangCaiwu-Admin --add-data "ui.html;." admin_app.py
+        run: pyinstaller --onefile --icon app.ico --name XiazhangCaiwu-Admin --add-data "ui.html;." admin_app.py
       - name: Build employee
-        run: pyinstaller --onefile --name XiazhangCaiwu-Employee --add-data "ui.html;." employee_app.py
+        run: pyinstaller --onefile --icon app.ico --name XiazhangCaiwu-Employee --add-data "ui.html;." employee_app.py
       - name: Make installers
         shell: pwsh
         run: |
           $issAdmin = @"
           [Setup]
           AppName=夏种财务管理员版
-          AppVersion=0.5.9
+          AppVersion=0.6.2
+          SetupIconFile=app.ico
           PrivilegesRequired=lowest
           DefaultDirName={localappdata}\Programs\XiazhangCaiwuAdmin
           OutputBaseFilename=XiazhangCaiwu-Admin-Setup
@@ -33,7 +34,8 @@ jobs:
           $issEmp = @"
           [Setup]
           AppName=夏种财务员工版
-          AppVersion=0.5.9
+          AppVersion=0.6.2
+          SetupIconFile=app.ico
           PrivilegesRequired=lowest
           DefaultDirName={localappdata}\Programs\XiazhangCaiwuEmployee
           OutputBaseFilename=XiazhangCaiwu-Employee-Setup
@@ -58,9 +60,8 @@ jobs:
       - name: Publish release
         uses: softprops/action-gh-release@v2
         with:
-          fail_on_unmatched_files: true
-          tag_name: v0.5.9
-          name: 夏种财务 v0.5.9 EXE版
+          tag_name: v0.6.2
+          name: 夏种财务 v0.6.2 EXE版
           files: |
             Output/XiazhangCaiwu-Admin-Setup.exe
             Output/XiazhangCaiwu-Employee-Setup.exe

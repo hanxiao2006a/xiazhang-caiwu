@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>夏种财务 v0.6.2 本地多账套版</title></head><body><style>
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>夏种财务 v0.6.3 本地多账套版</title></head><body><style>
 *{box-sizing:border-box}body{margin:0;font-family:"Microsoft YaHei",system-ui,sans-serif;background:linear-gradient(160deg,var(--bg1,#eef2ff),var(--bg2,#f8fafc));color:#1e293b}
 .appwrap{max-width:1080px;margin:0 auto;padding:14px}
 .hdr{background:linear-gradient(120deg,#1d4ed8,#7c3aed);color:#fff;border-radius:18px;padding:18px 20px;box-shadow:0 8px 24px rgba(37,99,235,.25)}
@@ -118,7 +118,7 @@ body.mobile #mobileBar{display:flex;position:fixed;left:0;right:0;bottom:0;z-ind
 @media print{#mobileBar{display:none!important}}
 
 </style>
-<div class="sidebar"><div class="logo">夏种财务<span class="ver">HTML版 v0.6.2</span></div><div class="nav" id="nav"></div></div>
+<div class="sidebar"><div class="logo">夏种财务<span class="ver">HTML版 v0.6.3</span></div><div class="nav" id="nav"></div></div>
 <div class="mainwrap">
 <div class="topbar2"><select id="bookSel" onchange="switchBook(this.value)"></select>
 <label class="mlab"><input type="month" id="topMonth" onchange="curMonth=this.value;go(curView)"></label>
@@ -211,7 +211,7 @@ function encPw(p){try{return btoa(unescape(encodeURIComponent("xzc:"+p)))}catch(
 function decPw(v){try{var t=decodeURIComponent(escape(atob(v||"")));return t.indexOf("xzc:")===0?t.slice(4):""}catch(e){return ""}}
 function mkUser(username,name,pass,role,perms){return{id:uid("u"),username:username,name:name,passPlain:encPw(pass),
  pass:hashPass(pass),role:role,enabled:true,mustChange:false,
- perms:perms||{audit:false,close:false,export:false,books:false}}}
+ perms:perms||{voucherAdd:true,voucherDel:true,audit:true,close:true,export:true,books:true,subject:true,invoice:true,tax:true,report:true,assets:true,cashier:true,stock:true,payroll:true,budgetApprove:true,import:true,backup:true,users:false,chat:true,settings:true}}}
 function mkBook(company,taxNo,startYM,standard,industry,assignees,data){
  return{id:uid("b"),company:company,taxNo:taxNo||"",startYM:startYM||"2026-01",
   standard:standard||"小企业会计准则",industry:industry||"",enabled:true,test:false,
@@ -236,8 +236,8 @@ function seedSampleData(d){d.company="夏种商贸有限公司（示例）";d.st
 function seedDB(){DB={users:[],books:[],logs:[],seq:1};
  var admin=mkUser("hecunzhen","管理员","nanbate1","admin",{audit:true,close:true,export:true,books:true});
  admin.mustChange=true;
- var zs=mkUser("zhangsan","张三","123456","staff",{audit:true,close:false,export:true,books:false});
- var ls=mkUser("lisi","李四","123456","staff",{audit:false,close:false,export:false,books:false});
+ var zs=mkUser("zhangsan","张三","123456","staff",{voucherAdd:true,voucherDel:false,audit:true,close:false,export:true,books:false,subject:true,invoice:true,tax:false,report:true,assets:false,cashier:false,stock:false,payroll:false,budgetApprove:false,import:false,backup:false,users:false,chat:true,settings:true});
+ var ls=mkUser("lisi","李四","123456","staff",{voucherAdd:true,voucherDel:false,audit:false,close:false,export:false,books:false,subject:false,invoice:false,tax:false,report:true,assets:false,cashier:false,stock:false,payroll:false,budgetApprove:false,import:false,backup:false,users:false,chat:true,settings:true});
  zs.mustChange=true;ls.mustChange=true;
  DB.users=[admin,zs,ls];
  var b1=mkBook("夏种商贸有限公司（示例）","91310000MA1FL0001X","2026-01","小企业会计准则","商贸",
@@ -276,7 +276,7 @@ function renderHdr(){var b=curBook();
   '<button onclick="go(\'bookset\')">切换账套</button>'+
   '<button onclick="changePass()">修改密码</button>'+
   '<button onclick="logout()">退出登录</button>'):""}
-var NAV=[["home","Home","首页"],["bookset","Account Sets","账套"],["voucher","Voucher","凭证"],["books","Books","账簿"],["report","Reports","报表"],["invoice","Invoice","发票"],["subject","Subjects","科目"],["close","Closing","结账"],["assets","Fixed Assets","固定资产"],["cashier","Cashier","出纳管理"],["aux","Auxiliary","辅助核算"],["ar","Receivables","往来管理"],["stock","Inventory","库存"],["payroll","Payroll","工资"],["tax","Tax","税务"],["budget","Budget","预算"],["expense","Expense","费用报销"],["contract","Contracts","合同管理"],["approve","Approval","审批流"],["import","Data Import","数据接口"],["users","Staff","员工"],["logs","Logs","日志"],["chat","Chat","聊天文件"],["settings","Settings","设置"],["theme","Theme","主题"],["help","Help","帮助"]];
+var NAV=[["home","Home","首页"],["bookset","Account Sets","账套"],["voucher","Voucher","凭证"],["books","Books","账簿"],["report","Reports","报表"],["invoice","Invoice","发票"],["subject","Subjects","科目"],["close","Closing","结账"],["assets","Fixed Assets","固定资产"],["cashier","Cashier","出纳管理"],["aux","Auxiliary","辅助核算"],["ar","Aging","往来账龄"],["stock","Inventory","库存管理"],["payroll","Payroll","工资管理"],["tax","Tax","税务"],["budget","Budget","预算"],["expense","Expense","费用报销"],["contract","Contracts","合同管理"],["approve","Approval","审批流"],["import","Data Import","数据接口"],["users","Staff","员工管理"],["logs","Logs","日志"],["chat","Chat","聊天文件"],["settings","Settings","设置"],["theme","Theme","主题"],["help","Help","帮助"]];
 function renderNav(){var nav=NAV.filter(function(n){
   if(!me)return false;
   if((n[0]==="users"||n[0]==="logs")&&me.role!=="admin")return false;
@@ -471,7 +471,7 @@ var CLOUDS=[
  {id:"aliyun",name:"阿里云盘",url:"https://www.aliyundrive.com/",syncGuide:"打开电脑上的阿里云盘客户端 → 设置 → 同步文件夹/本地备份文件夹，查看本地路径。把缓存文件选/移到这个同步文件夹里，阿里云盘会自动同步上传。"},
  {id:"other",name:"其他网盘",url:"",syncGuide:"打开你所用网盘的电脑客户端，找到「同步文件夹/同步空间」的本地路径（通常在客户端的设置或同步功能里）。把缓存文件选/移到这个同步文件夹里，网盘客户端会自动同步上传。"}];
 function lastCloud(){try{return JSON.parse(localStorage.getItem("xhcw_lastcloud")||"null")}catch(e){return null}}
-function cloudBackup(id,stay){if(!gate("export","导出"))return;
+function cloudBackup(id,stay){if(!gate("backup","备份恢复"))return;
  var c=CLOUDS.find(function(x){return x.id===id});if(!c)return;
  var d=new Date();var stamp=d.getFullYear()+String(d.getMonth()+1).padStart(2,"0")+String(d.getDate()).padStart(2,"0")+"-"+String(d.getHours()).padStart(2,"0")+String(d.getMinutes()).padStart(2,"0");
  var name="夏种财务缓存备份-"+stamp+".json";
@@ -834,11 +834,11 @@ function resetAll(){if(!gate("books","账套管理"))return;
  if(!confirm("确定清空当前账套全部数据重新开始？"))return;
  var d=defState();S.subjects=d.subjects;S.vouchers=[];S.invoices=[];S.locked=[];S.seq=1;
  curMonth=S.startYM;logAct("清空账套数据",S.company);save();go("home")}
-function backup(){if(!gate("export","导出"))return;var b=curBook();
+function backup(){if(!gate("backup","备份恢复"))return;var b=curBook();
  logAct("导出账套备份",b?b.company:"");save();
  download("夏种财务账套备份-"+(b?b.company:"")+".json",
   JSON.stringify({book:b?{company:b.company,taxNo:b.taxNo,startYM:b.startYM,standard:b.standard,industry:b.industry}:null,data:S},null,2),"application/json")}
-function restore(inp){if(!gate("books","账套管理")){inp.value="";return}
+function restore(inp){if(!gate("backup","备份恢复")){inp.value="";return}
  var f=inp.files[0];if(!f)return;var r=new FileReader();
  r.onload=function(){try{var d=parseBackupText(r.result);var whole=wholeDbOf(d);
   if(whole){if(!me||me.role!=="admin"){alert("这是整库/云盘备份文件，仅管理员可恢复");inp.value="";return}
@@ -896,7 +896,7 @@ function readLines(){var lines=[],td=0,tc=0;
 function calcV(){var r=readLines(),el=document.getElementById("vTotal");if(!el)return;
  el.textContent="借方合计 "+money(r.td)+" · 贷方合计 "+money(r.tc)+(r.td===r.tc&&r.td>0?" · 平衡 ✓":" · 差额 "+money(r.td-r.tc));
  el.style.color=(r.td===r.tc&&r.td>0)?"#166534":"#b91c1c"}
-function saveVoucher(){
+function saveVoucher(){if(!gate("voucherAdd","凭证录入"))return;
  var date=document.getElementById("vDate").value,word=document.getElementById("vWord").value,
      summary=document.getElementById("vSummary").value.trim(),r=readLines(),m=monthOf(date);
  var bad=function(t){document.getElementById("vmsg").innerHTML=msg(t,"err")};
@@ -933,8 +933,8 @@ function auditV(id){if(!gate("audit","凭证审核"))return;
  var v=S.vouchers.find(function(x){return x.id===id});
  if(S.locked.indexOf(monthOf(v.date))>=0)return alert("已结账月份不能审核变更");
  v.audited=!v.audited;logAct(v.audited?"审核凭证":"反审核凭证",v.word+"-"+v.no+" "+v.summary);save();renderVList()}
-function editV(id){var v=S.vouchers.find(function(x){return x.id===id});if(v&&S.locked.indexOf(monthOf(v.date))>=0)return alert("已结账月份不能修改凭证");if(v&&v.audited)return alert("已审核凭证不能直接修改，请先反审核");editVoucherId=id;vVoucher()}
-function delV(id){var v=S.vouchers.find(function(x){return x.id===id});
+function editV(id){if(!gate("voucherAdd","凭证录入"))return;var v=S.vouchers.find(function(x){return x.id===id});if(v&&S.locked.indexOf(monthOf(v.date))>=0)return alert("已结账月份不能修改凭证");if(v&&v.audited)return alert("已审核凭证不能直接修改，请先反审核");editVoucherId=id;vVoucher()}
+function delV(id){if(!gate("voucherDel","凭证删除"))return;var v=S.vouchers.find(function(x){return x.id===id});
  if(S.locked.indexOf(monthOf(v.date))>=0)return alert("已结账月份不能删除凭证");
  if(v.audited)return alert("已审核凭证不能直接删除，请先反审核");
  if(!confirm("删除凭证 "+v.word+"-"+v.no+"？"))return;
@@ -1221,14 +1221,14 @@ function vInvoice(){
   '</td><td class="num">'+money(i.amount)+'</td><td class="num">'+money(i.tax)+
   '</td><td class="noprint"><button class="btn2 danger" onclick="delInvoice(\''+i.id+'\')">删除</button></td></tr>'}).join("")+
  '</tbody></table></div></div>'}
-function addInvoice(){var amt=parseFloat(document.getElementById("iAmt").value)||0;
+function addInvoice(){if(!gate("invoice","发票管理"))return;var amt=parseFloat(document.getElementById("iAmt").value)||0;
  if(!amt)return alert("请填写发票金额");
  S.invoices.push({id:"i"+(S.seq++),kind:document.getElementById("iKind").value,
   date:document.getElementById("iDate").value,no:document.getElementById("iNo").value.trim(),
   party:document.getElementById("iParty").value.trim(),amount:r2(amt),
   tax:r2(parseFloat(document.getElementById("iTax").value)||0)});
  curMonth=monthOf(document.getElementById("iDate").value)||curMonth;save();vInvoice()}
-function delInvoice(id){var iv=S.invoices.find(function(i){return i.id===id});if(!confirm("删除发票 "+(iv?iv.no:"")+"？"))return;S.invoices=S.invoices.filter(function(i){return i.id!==id});logAct("删除发票",iv?iv.no+" "+iv.party:"");save();vInvoice()}
+function delInvoice(id){if(!gate("invoice","发票管理"))return;var iv=S.invoices.find(function(i){return i.id===id});if(!confirm("删除发票 "+(iv?iv.no:"")+"？"))return;S.invoices=S.invoices.filter(function(i){return i.id!==id});logAct("删除发票",iv?iv.no+" "+iv.party:"");save();vInvoice()}
 function exportInvoices(){if(!gate("export","导出"))return;logAct("导出发票台账",curMonth);save();var rows=[["类型","日期","号码","对方","金额","税额"]];
  S.invoices.forEach(function(i){rows.push([i.kind==="in"?"进项":"销项",i.date,i.no,i.party,i.amount,i.tax])});
  download("发票台账.csv",csv(rows),"text/csv;charset=utf-8")}
@@ -1249,7 +1249,7 @@ function vSubject(){
   '" onchange="setOpening(\''+s.code+'\',this.value)"></td>'+
   '<td><button class="btn2 danger" onclick="delSubject(\''+s.code+'\')">删除</button></td></tr>'}).join("")+
  '</tbody></table></div></div>'}
-function addSubject(){if(!gate("books","账套管理"))return;var code=document.getElementById("sCode").value.trim(),
+function addSubject(){if(!gate("subject","科目管理"))return;var code=document.getElementById("sCode").value.trim(),
  name=document.getElementById("sName").value.trim();
  if(!code||!name)return alert("请填写科目编码和名称");
  var s=subj(code);
@@ -1257,8 +1257,8 @@ function addSubject(){if(!gate("books","账套管理"))return;var code=document.
  else S.subjects.push({code:code,name:name,type:document.getElementById("sType").value,
   dir:document.getElementById("sDir").value,opening:0});
  S.subjects.sort(function(a,b){return a.code<b.code?-1:1});save();vSubject()}
-function setOpening(code,val){if(!can("books")){alert("权限不足：期初余额需账套管理权限");vSubject();return}var s=subj(code);if(s){s.opening=r2(parseFloat(val)||0);save()}}
-function delSubject(code){if(!gate("books","账套管理"))return;
+function setOpening(code,val){if(!can("subject")){alert("权限不足：期初余额需科目管理权限");vSubject();return}var s=subj(code);if(s){s.opening=r2(parseFloat(val)||0);save()}}
+function delSubject(code){if(!gate("subject","科目管理"))return;
  if(S.vouchers.some(function(v){return v.lines.some(function(l){return l.code===code})}))
   return alert("该科目已有凭证，不能删除");
  S.subjects=S.subjects.filter(function(s){return s.code!==code});save();vSubject()}
@@ -1294,6 +1294,9 @@ function reopenMonth(){if(!gate("close","结账"))return;
  alert(curMonth+" 已反结账解锁（结转凭证保留，如需重结请先删除结转凭证）")}
 /* ---------- 帮助 / 开发者文档 ---------- */
 var HELP=[
+["v0.6.3 更新内容","1. 权限开关扩到 20 项并真生效（凭证录入、凭证删除、凭证审核、结账、导出、账套管理、科目管理、发票管理、税务申报、报表查看、固定资产、出纳管理、库存管理、工资管理、预算/合同/报销/审批、数据导入、备份恢复、员工管理、聊天文件、设置修改），新建员工默认全开按需取消，已有员工可改保存，未勾模块导航禁用且功能拦截，管理员全开，旧员工默认全开不锁人（员工管理除外）。2. 员工上限 200 人。3. 设置页员工二维码+链接不弹窗，可复制链接、保存图片、重新生成。4. 导航补齐往来账龄、库存管理、工资管理、数据接口、员工管理等入口。5. 版本升 v0.6.3。"],
+["权限开关（20项）","管理员在「员工管理」页新建员工时 20 项权限默认全开，按需取消勾选后保存；选中已有员工点「编辑」可改权限再保存。员工登录后，未勾选的模块在左侧导航变灰带锁、点击弹窗提示无权限，页面进不去，对应功能操作也会被拦截提示。管理员全部权限自动全开。旧版本员工没有新权限标记时默认全开、不会被锁住，唯「员工管理」默认关闭防提权，须管理员显式勾选才开通；建议管理员逐个检查旧员工、取消不需要的权限。被开通「员工管理」的员工不能修改管理员账号、不能把自己或他人设为管理员、不能修改自己的权限，查看密码与员工数据包导出/导入仍仅管理员。首页、账套切换（进入已分配账套）、辅助核算、往来账龄、主题、帮助不单独设开关；账套新建/编辑/停用受「账套管理」控制，辅助档案增删受「科目管理」控制。"],
+["员工上限与二维码链接","员工上限 200 人（管理员不计入），「员工管理」页显示当前员工数，达到上限后新建员工会被拦截提示。管理员在「设置」页「员工扫码登录」卡选员工、点「生成登录二维码」，就在设置页内（不弹窗）显示该员工专属登录二维码和链接文本：可复制链接发给员工、可保存图片（PNG）、可重新生成（旧码作废）；令牌随机生成、10 分钟有效、一次性用后失效。说明：HTML 版数据保存在浏览器本地，扫码/链接登录在同一浏览器、或已同步最新数据（数据文件/员工数据包/服务器同步）的设备上有效；员工换新手机需先同步数据，跨设备真扫码登录请用专业版/EXE 版。"],
 ["建账","首页填写公司名称、启用年月、会计准则后保存账套；点「载入示例数据」可立刻看完整效果。"],
 ["录入凭证","凭证页选日期、凭证字、填摘要，逐行选科目填借方或贷方金额；借贷平衡才能保存，凭证号按月自动编号。"],
 ["审核凭证","凭证列表点「审核」标记已审核，再点可反审核；已结账月份不能变更。"],
@@ -1341,7 +1344,8 @@ function openModal(t,html){document.getElementById("modalTitle").textContent=t;
  document.getElementById("modalBody").innerHTML=html;
  document.getElementById("modal").style.display="flex"}
 function closeModal(){document.getElementById("modal").style.display="none"}
-var DEV_DOC="夏种财务 开发者文档\n版本：v0.6.2 本地多账套版（2026-12-22）\n开发进度：\n" +
+var DEV_DOC="夏种财务 开发者文档\n版本：v0.6.3 本地多账套版（2026-12-23）\n开发进度：\n" +
+"v0.6.3 同步专业版更新（Han 2026-12-23）：①权限开关扩到 20 项真生效——原凭证审核/结账/导出/账套管理 + 新增凭证录入、凭证删除、科目管理、发票管理、税务申报、报表查看、固定资产、出纳管理、库存管理、工资管理、预算/合同/报销/审批、数据导入、备份恢复、员工管理、聊天文件、设置修改；新建员工默认全开按需取消，选中已有员工可改保存；员工登录后未勾模块导航禁用、点击弹窗提示，go 与各功能入口同步拦截；管理员全开；旧员工无新标记默认全开不锁人（员工管理除外防提权，非管理员的员工管理员不能动管理员账号、不能改自己权限）。②员工上限 200 人（文案与校验同步，管理员不计入）。③设置页员工二维码+链接不弹窗：选员工生成专属登录二维码+链接文本，可复制链接/保存图片（PNG）/重新生成，沿用一次性令牌机制，跨设备限制诚实标注。④导航核对补齐：往来账龄/库存管理/工资管理/员工管理等入口齐全、顺序合理，每项点开真实页面。⑤更新内容说明写入帮助中心与设置页。\n" +
 "v0.6.2 扫码授权登录（Han 2026-12-22 要求）：10 台电脑各绑一个员工——管理员在设置→设备绑定管理生成设备绑定码，员工电脑登录页首次绑定本机，之后显示一次性登录二维码（2 分钟过期），管理员扫码（摄像头+粘贴令牌兜底）登录管理员账号批准后员工电脑自动登录；解绑/重置绑定码、审计日志齐全。需专业版 v0.4.2 服务器。\n" +
 "v0.6.1 服务器同步（Han 2026-12-22 选定，数据以专业版服务器为中心）：设置新增服务器同步——填服务器地址+账号密码登录专业版服务器，账套列表拉取、一键下载覆盖/另存、一键上传、保存后自动上传（默认开，冲突最后上传为准并提示）、异地登录自动提示拉取；需专业版 v0.4.1 服务器（CORS+账套列表/导出接口）。\n" +
 ""+
@@ -1612,7 +1616,7 @@ function exportBook(id){if(!gate("export","导出"))return;
  download("夏种财务账套备份-"+b.company+".json",JSON.stringify({book:{company:b.company,
   taxNo:b.taxNo,startYM:b.startYM,standard:b.standard,industry:b.industry},data:b.data},null,2),
   "application/json")}
-function importBook(inp){if(!gate("books","账套管理")){inp.value="";return}
+function importBook(inp){if(!can("import")){inp.value="";return alert("权限不足：你没有「数据导入」权限，请联系管理员开通")}if(!gate("books","账套管理")){inp.value="";return}
  var f=inp.files[0];if(!f)return;var r=new FileReader();
  r.onload=function(){try{var d=JSON.parse(r.result);var data=d.data||d,meta=d.book||{};
   if(!data.subjects||!data.vouchers)throw 0;
@@ -1749,13 +1753,13 @@ function renderChat(reset){var box=document.getElementById("chatBox");if(!box)re
    draw(r.msgs.filter(function(m){return chatTo==="all"?m.to==="all":(m.to===chatTo&&m.from===me.username)||(m.from===chatTo&&m.to===me.username)}))}).catch(function(){})}
  else{if(!Array.isArray(DB.chat))DB.chat=[];
   draw(DB.chat.filter(function(m){return m.id>(reset?0:chatSince)&&(chatTo==="all"?m.to==="all":(m.to===chatTo&&m.from===me.username)||(m.from===chatTo&&m.to===me.username))}))}}
-function sendChat(){var t=document.getElementById("chatText");var v=t.value.trim();if(!v)return;
+function sendChat(){if(!gate("chat","聊天文件"))return;var t=document.getElementById("chatText");var v=t.value.trim();if(!v)return;
  if(SRV.on){srvApi("/api/chat",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({to:chatTo,text:v})})
   .then(function(r){if(r.ok){t.value="";renderChat(false)}else alert(r.err||"发送失败")}).catch(function(){alert("发送失败：服务器连接中断")});return}
  if(!Array.isArray(DB.chat))DB.chat=[];
  var id=DB.chat.reduce(function(a,m){return Math.max(a,m.id)},0)+1;
  DB.chat.push({id:id,from:me.username,to:chatTo,text:v,ts:Date.now()});save();t.value="";renderChat(false)}
-function uploadFileLocal(input){var f=input.files&&input.files[0];if(!f)return;
+function uploadFileLocal(input){if(!gate("chat","聊天文件")){input.value="";return}var f=input.files&&input.files[0];if(!f)return;
  if(SRV.on){fetch(SRV.base+"/api/files/upload?name="+encodeURIComponent(f.name),{method:"POST",headers:{"X-Token":SRV.token},body:f})
   .then(function(r){return r.json()}).then(function(r){if(r.ok){alert("文件已传送到管理员服务器");renderFiles()}else alert(r.err||"上传失败")});input.value="";return}
  if(f.size>10*1024*1024)return alert("本机模式单个文件请不超过 10MB（更大的文件请连接管理员服务器传送，上限 50MB）");
@@ -1768,7 +1772,7 @@ function renderFiles(){var el=document.getElementById("fileList");if(!el)return;
   return '<div class="row" style="justify-content:space-between;border-bottom:1px solid var(--line);padding:6px 0"><span>'+esc(f.name)+' <small style="color:#94a3b8">'+Math.round(f.size/1024)+' KB · 来自 '+esc(f.from)+' · '+new Date(f.ts).toLocaleString()+'</small></span><button class="btn2" onclick="dlFileLocal(\''+f.id+'\')">下载</button></div>'}).join(""):'<p style="color:#64748b">暂无文件</p>'};
  if(SRV.on){srvApi("/api/files").then(function(r){if(r.ok)draw(r.files)}).catch(function(){})}
  else draw(DB.files||[])}
-function dlFileLocal(id){if(SRV.on){fetch(SRV.base+"/api/files/download?id="+id,{headers:{"X-Token":SRV.token}})
+function dlFileLocal(id){if(!gate("chat","聊天文件"))return;if(SRV.on){fetch(SRV.base+"/api/files/download?id="+id,{headers:{"X-Token":SRV.token}})
   .then(function(r){return r.blob()}).then(function(b){var a=document.createElement("a");a.href=URL.createObjectURL(b);
    a.download=(id);a.click()});return}
  var f=(DB.files||[]).find(function(x){return x.id===id});if(!f)return;
@@ -1782,14 +1786,14 @@ function vSettings(){document.getElementById("view").innerHTML=
  '<label>新密码<input id="cpNew" type="password" placeholder="至少 6 位"></label>'+
  '<label>确认新密码<input id="cpNew2" type="password" placeholder="再输入一次"></label></div>'+
  '<div id="cpMsg"></div><div class="row" style="margin-top:12px"><button class="btn2" onclick="doChangePass()">修改密码</button></div></div>'+
- srvSyncCardHtml()+qaDeviceCardHtml()+cacheSettingsCardHtml()+empQrCardHtml()+'<div class="card"><h2>其他设置</h2><div class="row"><button class="btn2" onclick="go(\'theme\')">主题颜色与透明度</button>'+
+ srvSyncCardHtml()+qaDeviceCardHtml()+cacheSettingsCardHtml()+empQrCardHtml()+updateCard063Html()+'<div class="card"><h2>其他设置</h2><div class="row"><button class="btn2" onclick="go(\'theme\')">主题颜色与透明度</button>'+
  '<button class="btn2" onclick="go(\'help\')">帮助文档</button></div></div>';cacheSettingsGuide()}
 function vUsers(){if(me.role!=="admin")return alert("仅管理员可管理员工");
  var eu=editUserId?DB.users.find(function(u){return u.id===editUserId}):null;
  var permBox=function(k,label){return '<label><input type="checkbox" id="up_'+k+'"'+
   (eu&&eu.perms&&eu.perms[k]?" checked":"")+">"+label+"</label>"};
  document.getElementById("view").innerHTML=
- '<div class="card"><h2>'+(eu?"编辑员工":"新建员工")+'（当前共 '+DB.users.length+' 人，可建 10 人以上）</h2><div class="row">'+
+ '<div class="card"><h2>'+(eu?"编辑员工":"新建员工")+'（当前共 '+DB.users.length+' 人，员工上限 200 人）</h2><div class="row">'+
  '<label>账号<input id="uName" value="'+esc(eu?eu.username:"")+'" placeholder="登录账号"'+(eu?" disabled":"")+'></label>'+
  '<label>姓名<input id="uReal" value="'+esc(eu?eu.name:"")+'" placeholder="员工姓名"></label>'+
  '<label>初始密码<input id="uPass" type="text" placeholder="'+(eu?"留空不改":"如 123456")+'"></label>'+
@@ -2108,7 +2112,7 @@ function vAssets() {
     p1Note("计提本月折旧生成凭证：借 5602 管理费用 / 贷 1602 累计折旧（同月不重复计提）；处置生成清理凭证：借 1002 银行存款、1602 累计折旧、5711 营业外支出（净损失时）/ 贷 1601 固定资产、5051 其他业务收入（净收益时）。") +
     "</div>";
 }
-function p1AssetSave() {
+function p1AssetSave() {if(!gate("assets","固定资产"))return;
   ensureExt();
   var code = p1Val("p1aCode"), name = p1Val("p1aName"), orig = p1Num("p1aOrig");
   var res = parseFloat(p1Val("p1aRes")) || 0, years = parseFloat(p1Val("p1aYears")) || 0;
@@ -2137,7 +2141,7 @@ function p1AssetEdit(id) {
   p1El("p1aOpenAcc").value = a.openingAccum || 0;
   window.scrollTo(0, 0);
 }
-function p1AssetDel(id) {
+function p1AssetDel(id) {if(!gate("assets","固定资产"))return;
   ensureExt();
   var a = S.assets.find(function (x) { return x.id === id; }); if (!a) return;
   if (a.status === "已处置") return alert("已处置资产保留卡片备查，不能删除");
@@ -2148,7 +2152,7 @@ function p1AssetDel(id) {
   logAct("删除固定资产卡片", a.code + " " + a.name); save(); vAssets();
 }
 /* 计提 curMonth 折旧：逐项算额（提足停提、同月不重复），汇总一张凭证 */
-function p1AssetDeprMonth() {
+function p1AssetDeprMonth() {if(!gate("assets","固定资产"))return;
   ensureExt();
   if (S.locked.indexOf(curMonth) >= 0) return alert(curMonth + " 已结账锁定，不能计提折旧");
   var items = [];
@@ -2176,7 +2180,7 @@ function p1AssetDeprMonth() {
     " 凭证" + v.word + "-" + v.no);
   save(); vAssets(); alert("折旧已计提，凭证 " + v.word + "-" + v.no + "，合计 " + money(total) + " 元");
 }
-function p1AssetDispose(id) {
+function p1AssetDispose(id) {if(!gate("assets","固定资产"))return;
   ensureExt();
   var a = S.assets.find(function (x) { return x.id === id; }); if (!a) return;
   if (a.status === "已处置") return alert("该资产已处置");
@@ -2348,7 +2352,7 @@ function p1StmtTemplate() {
       [curMonth + "-20", "支付房租（示例）", "", 8000, 642000]]),
     "text/csv;charset=utf-8");
 }
-function p1StmtImport(input) {
+function p1StmtImport(input) {if(!gate("cashier","出纳管理"))return;
   ensureExt();
   var f = input.files && input.files[0]; if (!f) return;
   var rd = new FileReader();
@@ -2383,7 +2387,7 @@ function p1StmtImport(input) {
   };
   rd.readAsText(f, "utf-8");
 }
-function p1StmtAdd() {
+function p1StmtAdd() {if(!gate("cashier","出纳管理"))return;
   ensureExt();
   var date = p1Val("p1cDate"), inc = p1Num("p1cIn"), exp = p1Num("p1cOut");
   if (!date) return alert("请选择日期");
@@ -2397,7 +2401,7 @@ function p1StmtAdd() {
   logAct("登记对账单流水", subjName(p1CashCode) + " " + date + " 收" + money(inc) + " 支" + money(exp));
   save(); vCashier();
 }
-function p1StmtDel(id) {
+function p1StmtDel(id) {if(!gate("cashier","出纳管理"))return;
   ensureExt();
   var b = S.bankStmts.find(function (x) { return x.id === id; }); if (!b) return;
   if (!confirm("删除对账单流水 " + b.date + " " + (b.summary || "") + "？")) return;
@@ -2409,7 +2413,7 @@ function p1StmtDel(id) {
   S.bankStmts = S.bankStmts.filter(function (x) { return x.id !== id; });
   logAct("删除对账单流水", b.date + " " + (b.summary || "")); save(); vCashier();
 }
-function p1ReconClear(silent) {
+function p1ReconClear(silent) { if(!silent&&!gate("cashier","出纳管理"))return;
   ensureExt();
   S.bankStmts.forEach(function (b) {
     if (b.code === p1CashCode && ymOf(b.date) === curMonth) { b.checked = false; b.checkedKey = ""; }
@@ -2423,7 +2427,7 @@ function p1ReconClear(silent) {
   if (!silent) { logAct("清除对账勾对", subjName(p1CashCode) + " " + curMonth); save(); vCashier(); }
 }
 /* 自动对账：金额相同为前提，日期相同优先，其次日期最近 */
-function p1AutoRecon() {
+function p1AutoRecon() {if(!gate("cashier","出纳管理"))return;
   ensureExt();
   p1ReconClear(true);
   var entries = p1Journal(p1CashCode, curMonth).rows, used = {}, matched = 0;
@@ -2560,7 +2564,7 @@ function vAux() {
       balRows || '<tr><td colspan="6">暂无带辅助项的分录</td></tr>') + "</div>";
   p1AuxFillLines();
 }
-function p1AuxItemAdd() {
+function p1AuxItemAdd() {if(!gate("subject","科目管理"))return;
   ensureExt();
   var cat = p1Val("p1xCat"), code = p1Val("p1xCode"), name = p1Val("p1xName");
   if (!name) return alert("请填写档案名称");
@@ -2569,7 +2573,7 @@ function p1AuxItemAdd() {
   S.auxItems.push({ id: uid("aux"), cat: cat, code: code, name: name });
   logAct("新增辅助档案", cat + " " + name); save(); vAux();
 }
-function p1AuxItemDel(id) {
+function p1AuxItemDel(id) {if(!gate("subject","科目管理"))return;
   ensureExt();
   var x = S.auxItems.find(function (i) { return i.id === id; }); if (!x) return;
   var used = S.vouchers.some(function (v) {
@@ -2579,14 +2583,14 @@ function p1AuxItemDel(id) {
   S.auxItems = S.auxItems.filter(function (i) { return i.id !== id; });
   logAct("删除辅助档案", x.cat + " " + x.name); save(); vAux();
 }
-function p1AuxHangSave() {
+function p1AuxHangSave() {if(!gate("subject","科目管理"))return;
   var s = p1Subj(p1Val("p1xSubj")); if (!s) return alert("请选择科目");
   var cat = p1Val("p1xHangCat");
   if (cat) s.auxCat = cat; else delete s.auxCat;
   logAct("科目挂辅助类别", s.code + " " + s.name + " -> " + (cat || "无"));
   save(); vAux(); alert("已保存：" + s.code + " " + s.name + (cat ? " 挂「" + cat + "」" : " 取消挂接"));
 }
-function p1AuxHangClear(code) {
+function p1AuxHangClear(code) {if(!gate("subject","科目管理"))return;
   var s = p1Subj(code); if (!s) return;
   delete s.auxCat;
   logAct("取消科目辅助挂接", s.code + " " + s.name); save(); vAux();
@@ -2600,7 +2604,7 @@ function p1AuxFillLines() {
       (l.aux ? "〔" + l.aux.cat + "：" + l.aux.name + "〕" : "")) + "</option>";
   }).join("") : '<option value="">无分录</option>';
 }
-function p1AuxLineSave() {
+function p1AuxLineSave() {if(!gate("voucherAdd","凭证录入"))return;
   ensureExt();
   var v = S.vouchers.find(function (x) { return x.id === p1Val("p1xVoucher"); });
   var item = S.auxItems.find(function (x) { return x.id === p1Val("p1xItem"); });
@@ -2613,7 +2617,7 @@ function p1AuxLineSave() {
     subjName(v.lines[idx].code) + " -> " + item.cat + "：" + item.name);
   save(); vAux(); alert("辅助项已保存到该分录");
 }
-function p1AuxLineClear() {
+function p1AuxLineClear() {if(!gate("voucherAdd","凭证录入"))return;
   var v = S.vouchers.find(function (x) { return x.id === p1Val("p1xVoucher"); });
   var idx = +p1Val("p1xLine");
   if (!v || !v.lines[idx]) return alert("请选择凭证与分录行");
@@ -2736,7 +2740,7 @@ function p1RefreshToolbar() {
   d.innerHTML = p1ExtToolbarHtml();
   old.replaceWith(d.firstChild);
 }
-function p1TplSave() {
+function p1TplSave() {if(!gate("voucherAdd","凭证录入"))return;
   ensureExt();
   var lines = p1ReadFormLines(true);
   if (!lines.length) return alert("当前表单没有分录行，先填写凭证再存模板");
@@ -2756,14 +2760,14 @@ function p1TplApply(id) {
   p1FillForm(t.word, t.summary, JSON.parse(JSON.stringify(t.lines)));
   alert("模板「" + t.name + "」已调入上方表单，核对日期与金额后点「保存凭证」");
 }
-function p1TplDel(id) {
+function p1TplDel(id) {if(!gate("voucherAdd","凭证录入"))return;
   ensureExt();
   var t = S.templates.find(function (x) { return x.id === id; }); if (!t) return;
   if (!confirm("删除模板「" + t.name + "」？")) return;
   S.templates = S.templates.filter(function (x) { return x.id !== id; });
   logAct("删除凭证模板", t.name); save(); p1RefreshToolbar();
 }
-function p1VoucherCopy() {
+function p1VoucherCopy() {if(!gate("voucherAdd","凭证录入"))return;
   ensureExt();
   var src = S.vouchers.find(function (v) { return v.id === p1Val("p1eVoucher"); });
   if (!src) return alert("请选择要复制的凭证");
@@ -2775,7 +2779,7 @@ function p1VoucherCopy() {
   logAct("复制凭证", src.word + "-" + src.no + " -> " + v.word + "-" + v.no + " " + v.summary);
   save(); vVoucher(); alert("已复制为新凭证 " + v.word + "-" + v.no + "（未审核）");
 }
-function p1VoucherReverse() {
+function p1VoucherReverse() {if(!gate("voucherAdd","凭证录入"))return;
   ensureExt();
   var src = S.vouchers.find(function (v) { return v.id === p1Val("p1eVoucher"); });
   if (!src) return alert("请选择要冲销的凭证");
@@ -3267,7 +3271,7 @@ function appendReportExt() {
     "</div></div>";
   view.appendChild(d.firstChild);
 }
-function p1CrSave() {
+function p1CrSave() {if(!gate("report","报表查看"))return;
   ensureExt();
   var name = p1Val("p1CrName") || "我的报表";
   var lines = p1Val("p1CrLines").split(/\n/).map(function (ln) {
@@ -3285,7 +3289,7 @@ function p1CrSave() {
   logAct("保存自定义报表", name + " " + lines.length + "行");
   save(); vReport(); alert("自定义报表「" + name + "」已保存并计算");
 }
-function p1CrDel() {
+function p1CrDel() {if(!gate("report","报表查看"))return;
   ensureExt();
   var rep = p1CrCurrent(); if (!rep) return alert("暂无自定义报表");
   if (!confirm("删除自定义报表「" + rep.name + "」？")) return;
@@ -3384,12 +3388,12 @@ function vTax(){p2init();var t=txCalc(),gen=S.taxType==="general";
   S.invChecks.slice().reverse().map(function(c){return '<tr><td>'+esc(c.month)+'</td><td>'+esc(c.time)+'</td><td>'+c.count+
    '</td><td class="num">'+money(c.tax)+'</td><td>'+esc(c.by)+'</td></tr>'}).join("")+'</tbody></table></div>':"")+
  '</div>')}
-function txSetType(){S.taxType=p2v("txType");if(p2el("txRate"))S.taxRate=p2n("txRate");
+function txSetType(){if(!gate("tax","税务申报")){vTax();return}S.taxType=p2v("txType");if(p2el("txRate"))S.taxRate=p2n("txRate");
  logAct("设置纳税人类型",S.taxType==="general"?"一般纳税人":"小规模纳税人 征收率"+S.taxRate+"%");save();vTax()}
-function txToggle(id,on){var i=S.invoices.find(function(x){return x.id===id});if(!i)return;
+function txToggle(id,on){if(!gate("tax","税务申报")){vTax();return}var i=S.invoices.find(function(x){return x.id===id});if(!i)return;
  i.checked=!!on;save();var t=txCalc();
  if(p2el("txSum"))p2el("txSum").innerHTML="已勾选 "+t.checkedN+" 张，勾选税额合计 <b>"+money(t.checkedTax)+"</b> 元（保存勾选记录后申报表更新抵扣）"}
-function txSaveCheck(){var t=txCalc(),ids=t.ins.filter(function(i){return i.checked}).map(function(i){return i.id});
+function txSaveCheck(){if(!gate("tax","税务申报"))return;var t=txCalc(),ids=t.ins.filter(function(i){return i.checked}).map(function(i){return i.id});
  S.invChecks.push({id:uid("ic"),month:curMonth,time:new Date().toLocaleString("zh-CN"),count:ids.length,
   tax:t.checkedTax,invoiceIds:ids,by:me?me.name:"-"});
  logAct("保存发票勾选记录",curMonth+" "+ids.length+"张 税额"+money(t.checkedTax));save();vTax();
@@ -3544,17 +3548,17 @@ function vStock(){p2init();
    return '<p>'+esc(t.date)+' 盘盈 '+money(t.gain)+' 元 / 盘亏 '+money(t.loss)+' 元 '+
    (t.voucherDone?'<span class="tag">已生成凭证</span>':'<button class="btn2" onclick="stTakeVoucher(\''+t.id+'\')">生成盘盈盘亏凭证</button>')+'</p>'}).join(""):"")+
  '</div>')}
-function stAddItem(){var code=p2v("stCode"),name=p2v("stName");
+function stAddItem(){if(!gate("stock","库存管理"))return;var code=p2v("stCode"),name=p2v("stName");
  if(!code||!name)return alert("请填写商品编码和名称");
  if(stItem(code))return alert("编码已存在："+code);
  S.stockItems.push({code:code,name:name,unit:p2v("stUnit")||"件",costMethod:p2v("stMethod")});
  logAct("新增商品",code+" "+name);save();vStock()}
-function stDelItem(code){if(S.stockMoves.some(function(m){return m.itemCode===code}))
+function stDelItem(code){if(!gate("stock","库存管理"))return;if(S.stockMoves.some(function(m){return m.itemCode===code}))
   return alert("该商品已有出入库单，不能删除（先删出入库单）");
  if(!confirm("删除商品 "+code+"？"))return;
  S.stockItems=S.stockItems.filter(function(i){return i.code!==code});
  logAct("删除商品",code);save();vStock()}
-function stAddMove(){var code=p2v("stItem"),type=p2v("stType"),qty=p2n("stQty"),price=p2n("stPrice"),
+function stAddMove(){if(!gate("stock","库存管理"))return;var code=p2v("stItem"),type=p2v("stType"),qty=p2n("stQty"),price=p2n("stPrice"),
  date=p2v("stDate")||p2today(),party=p2v("stParty"),it=stItem(code);
  if(!it)return alert("请先新增商品");if(qty<=0)return alert("数量须大于 0");
  var amt,cost=null;
@@ -3572,7 +3576,7 @@ function stAddMove(){var code=p2v("stItem"),type=p2v("stType"),qty=p2n("stQty"),
    return alert("凭证生成失败，出入库单已撤销，请处理后重试")}}
  logAct(type==="in"?"库存入库":"库存出库",it.name+" "+qty+" 金额"+money(amt));save();vStock();
  alert((type==="in"?"入库":"出库")+"已登记，金额 "+money(amt)+" 元")}
-function stStocktake(){var date=p2v("stTakeDate")||p2today(),lines=[],gain=0,loss=0;
+function stStocktake(){if(!gate("stock","库存管理"))return;var date=p2v("stTakeDate")||p2today(),lines=[],gain=0,loss=0;
  S.stockItems.forEach(function(i,idx){var c=stCalc(i.code),actual=p2n("stTake"+idx),
   diff=r2(actual-c.qty),amt=r2(diff*c.avg);
   lines.push({code:i.code,name:i.name,book:c.qty,actual:actual,diff:diff,avg:c.avg,amt:amt});
@@ -3584,7 +3588,7 @@ function stStocktake(){var date=p2v("stTakeDate")||p2today(),lines=[],gain=0,los
    '</td><td class="num"'+(l.diff<0?' style="color:#991b1b"':"")+">"+l.diff+'</td><td class="num">'+money(l.amt)+'</td></tr>'}).join("")+
   '</tbody></table></div><p>盘盈合计 <b>'+money(gain)+'</b> 元，盘亏合计 <b>'+money(loss)+'</b> 元 '+
   '<button class="btn2" onclick="stTakeVoucher(\''+rec.id+'\')">生成盘盈盘亏凭证</button></p>'}
-function stTakeVoucher(id){var t=S.stocktakes.find(function(x){return x.id===id});
+function stTakeVoucher(id){if(!gate("stock","库存管理"))return;var t=S.stocktakes.find(function(x){return x.id===id});
  if(!t||t.voucherDone)return;
  if(!t.gain&&!t.loss){t.voucherDone=true;save();vStock();return alert("账实相符，无需生成凭证")}
  var lines=[];
@@ -3637,7 +3641,7 @@ function vPayroll(){p2init();var list=prMonthList();
  '</b></td><td></td><td class="num"><b>'+money(tot.tax)+'</b></td><td class="num"><b>'+money(tot.net)+'</b></td><td></td></tr>'+
  '</tbody></table></div>'+
  '<p>社保个人合计 <b>'+money(tot.social)+'</b> 元，公积金个人合计 <b>'+money(tot.house)+'</b> 元，合计 <b>'+money(tot.social+tot.house)+'</b> 元（单位缴纳部分请另行计提）。</p></div>')}
-function prAdd(){var name=p2v("prName");if(!name)return alert("请填写姓名");
+function prAdd(){if(!gate("payroll","工资管理"))return;var name=p2v("prName");if(!name)return alert("请填写姓名");
  S.payrolls.push({id:uid("pr"),month:curMonth,name:name,base:p2n("prBase"),bonus:p2n("prBonus"),
   deduct:p2n("prDeduct"),social:p2n("prSocial"),house:p2n("prHouse"),bank:p2v("prBank")});
  logAct("录入工资",curMonth+" "+name);save();vPayroll()}
@@ -3654,7 +3658,7 @@ function prExportBank(){if(!gate("export","导出"))return;var list=prMonthList(
  list.forEach(function(p){rows.push([p.name,p.bank||"（请填写账号）",prCalc(p).net,curMonth+"工资"])});
  logAct("导出银行代发文件",curMonth+" "+list.length+"人");save();
  download("银行代发-"+curMonth+".csv",csv(rows),"text/csv;charset=utf-8")}
-function prVoucher(){var list=prMonthList();if(!list.length)return alert("本月暂无工资记录");
+function prVoucher(){if(!gate("payroll","工资管理"))return;var list=prMonthList();if(!list.length)return alert("本月暂无工资记录");
  var gross=0,net=0,tax=0,other=0;
  list.forEach(function(p){var c=prCalc(p);gross=r2(gross+c.gross);net=r2(net+c.net);
   tax=r2(tax+c.tax);other=r2(other+(+p.social||0)+(+p.house||0)+(+p.deduct||0))});
@@ -3691,7 +3695,7 @@ function vBudget(){p2init();var list=S.budgets.filter(function(b){return b.month
   '</td><td class="noprint"><button class="btn2 danger" onclick="p2del(\'budgets\',\''+b.id+'\',\'预算\',\'vBudget\')">删除</button></td></tr>'}).join("")||
   '<tr><td colspan="8">本月暂无预算</td></tr>')+'</tbody></table></div>'+
  '<div class="msg">实际发生取自本月凭证该科目发生额（借方科目取借－贷，贷方科目取贷－借）；执行率≥80% 提醒，超过 100% 红标超支。</div></div>')}
-function bgAdd(){var amt=p2n("bgAmt");if(amt<=0)return alert("预算金额须大于 0");
+function bgAdd(){if(!gate("budgetApprove","预算/合同/报销/审批"))return;var amt=p2n("bgAmt");if(amt<=0)return alert("预算金额须大于 0");
  S.budgets.push({id:uid("bg"),month:curMonth,dept:p2v("bgDept")||"（未分部门）",
   subject:p2v("bgSubject"),amount:amt});
  logAct("编制预算",curMonth+" "+p2v("bgDept")+" "+subjName(p2v("bgSubject"))+" "+money(amt));save();vBudget()}
@@ -3704,7 +3708,7 @@ function bgExport(){if(!gate("export","导出"))return;
  download("预算执行-"+curMonth+".csv",csv(rows),"text/csv;charset=utf-8")}
 
 /* ================= 6. 报销 vExpense ================= */
-function vExpense(){p2init();var canAudit=can("audit");
+function vExpense(){p2init();var canAudit=can("budgetApprove");
  p2view('<div class="card"><h2>费用报销</h2><div class="row noprint">'+
  '<label>日期<input id="exDate" type="date" value="'+p2today()+'"></label>'+
  '<label>报销人<input id="exName" value="'+esc(me?me.name:"")+'"></label>'+
@@ -3725,16 +3729,16 @@ function vExpense(){p2init();var canAudit=can("audit");
   '</td></tr>'}).join("")||'<tr><td colspan="7">暂无报销单</td></tr>')+
  '</tbody></table></div>'+
  (canAudit?"":'<div class="msg">你没有审批权限，批准/驳回按钮仅管理员或有审核权限的员工可见。</div>')+'</div>')}
-function exAdd(){var amt=p2n("exAmt"),name=p2v("exName");
+function exAdd(){if(!gate("budgetApprove","预算/合同/报销/审批"))return;var amt=p2n("exAmt"),name=p2v("exName");
  if(!name||amt<=0)return alert("请填写报销人和大于 0 的金额");
  S.expenses.push({id:uid("ex"),date:p2v("exDate")||p2today(),name:name,dept:p2v("exDept"),
   amount:amt,reason:p2v("exReason"),status:"待审批"});
  logAct("提交报销",name+" "+money(amt)+" "+p2v("exReason"));save();vExpense()}
-function exApprove(id,ok){if(!gate("audit","审核"))return;
+function exApprove(id,ok){if(!gate("budgetApprove","预算/合同/报销/审批"))return;
  var e=S.expenses.find(function(x){return x.id===id});if(!e||e.status!=="待审批")return;
  e.status=ok?"已批准":"已驳回";e.approveBy=me?me.name:"-";e.approveAt=new Date().toLocaleString("zh-CN");
  logAct(ok?"批准报销":"驳回报销",e.name+" "+money(e.amount));save();vExpense()}
-function exVoucher(id){var e=S.expenses.find(function(x){return x.id===id});
+function exVoucher(id){if(!gate("budgetApprove","预算/合同/报销/审批"))return;var e=S.expenses.find(function(x){return x.id===id});
  if(!e||e.status!=="已批准")return;
  var v=mkVoucher(e.date,"付","报销-"+e.name+" "+(e.reason||""),[
   {code:"5602",debit:e.amount,credit:0},{code:"1002",debit:0,credit:e.amount}],false,false);
@@ -3763,7 +3767,7 @@ function vContract(){p2init();
    '<span class="tag">'+d+' 天后到期</span>')+'</td><td>'+esc(c.plan)+
   '</td><td class="noprint"><button class="btn2 danger" onclick="p2del(\'contracts\',\''+c.id+'\',\'合同\',\'vContract\')">删除</button></td></tr>'}).join("")||
   '<tr><td colspan="7">暂无合同</td></tr>')+'</tbody></table></div></div>')}
-function ctAdd(){var party=p2v("ctParty");if(!party)return alert("请填写对方单位");
+function ctAdd(){if(!gate("budgetApprove","预算/合同/报销/审批"))return;var party=p2v("ctParty");if(!party)return alert("请填写对方单位");
  if(p2v("ctEnd")<p2v("ctStart"))return alert("结束日期不能早于开始日期");
  S.contracts.push({id:uid("ct"),no:p2v("ctNo"),party:party,amount:p2n("ctAmt"),
   start:p2v("ctStart"),end:p2v("ctEnd"),plan:p2v("ctPlan")});
@@ -3776,7 +3780,7 @@ function ctExport(){if(!gate("export","导出"))return;
 /* ================= 8. 审批流 vApprove ================= */
 function apLog(type,ref,action,detail){S.approveLog.push({id:uid("ap"),
  time:new Date().toLocaleString("zh-CN"),by:me?me.name:"-",type:type,ref:ref,action:action,detail:detail||""})}
-function vApprove(){p2init();var levels=+S.approveCfg.levels||1,canAudit=can("audit");
+function vApprove(){p2init();var levels=+S.approveCfg.levels||1,canAudit=can("audit")||can("budgetApprove");
  var pendV=S.vouchers.filter(function(v){return !v.audited&&!v.approveRejected});
  var rejV=S.vouchers.filter(function(v){return !v.audited&&v.approveRejected});
  var pendE=S.expenses.filter(function(e){return e.status==="待审批"});
@@ -3811,7 +3815,7 @@ function vApprove(){p2init();var levels=+S.approveCfg.levels||1,canAudit=can("au
   return '<tr><td>'+esc(l.time)+'</td><td>'+esc(l.by)+'</td><td>'+esc(l.type)+'</td><td>'+esc(l.ref)+
   (l.detail?"（"+esc(l.detail)+"）":"")+'</td><td>'+esc(l.action)+'</td></tr>'}).join("")||
   '<tr><td colspan="5">暂无审批记录</td></tr>')+'</tbody></table></div></div>')}
-function apSetLevels(){if(!gate("audit","审核")){vApprove();return}
+function apSetLevels(){if(!gate("budgetApprove","预算/合同/报销/审批")){vApprove();return}
  S.approveCfg.levels=+p2v("apLevels")||1;
  logAct("设置审批级数",S.approveCfg.levels+"级");save();vApprove()}
 /* 返回 true=已达批准级数可生效；二级审批同一人不能批两次 */
@@ -3833,7 +3837,7 @@ function apResubmit(id){var v=S.vouchers.find(function(x){return x.id===id});if(
  delete v.approveRejected;v.approveByList=[];
  apLog("凭证",v.word+"-"+v.no+" "+(v.summary||""),"重新提交","");
  logAct("凭证重新提交审批",v.word+"-"+v.no);save();vApprove()}
-function apExpense(id,ok){if(!gate("audit","审核"))return;
+function apExpense(id,ok){if(!gate("budgetApprove","预算/合同/报销/审批"))return;
  var e=S.expenses.find(function(x){return x.id===id});if(!e||e.status!=="待审批")return;
  var ref=e.name+" 报销 "+money(e.amount)+" "+(e.reason||"");
  if(!ok){var reason=prompt("驳回原因（"+ref+"）","");if(reason==null)return;
@@ -4095,7 +4099,7 @@ function impVoucherFile(inp){
    (errors.length?'<div class="msg err" style="white-space:pre-wrap">'+esc(errors.join("\n"))+"</div>":"")+
    (okN?'<div class="row" style="margin-top:10px"><button class="btn2" id="impVGo" onclick="impVoucherConfirm()">确认导入 '+okN+' 张凭证</button></div>':"")
  }).catch(function(e){impV=null;box.innerHTML=msg("解析失败："+e.message,"err")})}
-function impVoucherConfirm(){
+function impVoucherConfirm(){if(!gate("import","数据导入"))return;
  if(!impV||impV.done)return;
  var audited=document.getElementById("impVAud").value==="1";
  if(audited&&typeof can==="function"&&!can("audit")){
@@ -4188,7 +4192,7 @@ function impInvFile(inp){
     esc(impInvSkip.map(function(s){return s.file+"："+s.why}).join("\n"))+"</div>":"")+
    (impInv.length?'<div class="row" style="margin-top:10px"><button class="btn2" id="impInvGo" onclick="impInvConfirm()">确认导入发票</button></div>':"")
  })}
-function impInvConfirm(){
+function impInvConfirm(){if(!gate("import","数据导入"))return;
  if(!impInv||!impInv.length)return;
  var fallback=document.getElementById("impInvKind").value;
  var seen={},add=0,dup=0;
@@ -4246,7 +4250,7 @@ function impBankFile(inp){
    (list.length?'<div class="row" style="margin-top:10px"><button class="btn2" id="impBankGo" onclick="impBankConfirm()">确认导入流水</button></div>':"")
  }).catch(function(e){impBank=null;box.innerHTML=msg("解析失败："+e.message,"err")})}
 function impBankKey(x){return [x.date,x.summary,x.party,x.income,x.expense,x.balance].join("|")}
-function impBankConfirm(){
+function impBankConfirm(){if(!gate("import","数据导入"))return;
  if(!impBank||!impBank.length)return;
  if(typeof ensureExt==="function")ensureExt();
  if(!Array.isArray(S.bankStmts))S.bankStmts=[];
@@ -4616,7 +4620,7 @@ function srvSyncCardHtml(){var c=ssCfg();
  '<div id="ssBooks" style="margin-top:8px"></div></div>'}
 function ssToggleAuto(el){var c=ssCfg();c.auto=!!el.checked;ssSaveCfg(c);
  ssStatus(c.auto?"自动上传已开启：保存后自动上传服务器。":"自动上传已关闭：需手动点「一键上传到服务器」。")}
-function ssConnect(){var a=document.getElementById("ssAddr").value.trim().replace(/\/$/,"");
+function ssConnect(){if(!gate("settings","设置修改"))return;var a=document.getElementById("ssAddr").value.trim().replace(/\/$/,"");
  var u=document.getElementById("ssUser").value.trim(),p=document.getElementById("ssPass").value;
  if(!a)return alert("请输入服务器地址，如 http://192.168.1.10:8866");
  if(!/^https?:\/\//.test(a))a="http://"+a;
@@ -4645,7 +4649,7 @@ function ssRefreshBooks(manual){var c=ssCfg();
 function ssMarkSync(company,serverUpdated){var c=ssCfg();
  c.lastSync=new Date().toLocaleString("zh-CN");
  if(company&&serverUpdated)c.baseline[company]=serverUpdated;ssSaveCfg(c)}
-function ssDownload(id,mode){ssStatus("正在从服务器下载账套…");
+function ssDownload(id,mode){if(!gate("settings","设置修改"))return;ssStatus("正在从服务器下载账套…");
  ssApi("/api/books/export?id="+encodeURIComponent(id)).then(function(r){
   if(!r.ok)return ssStatus('<span style="color:#dc2626">下载失败：'+esc(r.err||"")+'</span>');
   var meta=r.book||{},data=r.data;
@@ -4672,7 +4676,7 @@ function ssDownload(id,mode){ssStatus("正在从服务器下载账套…");
    ssMarkSync(meta.company,sb?sb.data_updated_at:null);
    ssStatus('<span style="color:#16a34a">已从服务器下载账套「'+esc(meta.company)+'」到本地缓存。</span>')});
  }).catch(ssFail)}
-function ssUpload(bookId,manual){var book=DB.books.find(function(b){return b.id===bookId})||curBook();
+function ssUpload(bookId,manual){if(manual&&!gate("settings","设置修改"))return;var book=DB.books.find(function(b){return b.id===bookId})||curBook();
  if(!book)return;
  var c=ssCfg();
  if(!c.base||!c.token){if(manual)alert("请先在设置里连接登录服务器");return}
@@ -4917,5 +4921,192 @@ function qaDevUnbind(id,name){var c=qaSrv();if(!c)return;
   logAct("解绑设备",name);save();qaDevList();
  }).catch(function(){qaNetErr(document.getElementById("qaDevBox"))})}
 if(typeof HELP!=="undefined")HELP.push(["扫码授权登录","10 台电脑各绑一个员工：管理员在「设置→设备绑定管理」给员工生成设备绑定码（需先在服务器同步用管理员账号连接专业版 v0.4.2 服务器）；员工电脑登录页「扫码授权登录」首次填服务器地址+员工账号+绑定码绑定本机；之后点「显示登录二维码」，管理员用手机/电脑打开本页点「我是管理员，扫码授权」，登录管理员账号后扫码（摄像头需 https，无法扫码可粘贴令牌），确认员工与设备后批准，员工电脑自动登录。二维码一次性、2 分钟过期，批准/拒绝/过期均记服务器审计日志。解绑或重置绑定码在设置里操作，旧码立即失效。"]);
+</script>
+<script>
+/* ===== v0.6.3 权限开关扩到 20 项真生效 + 员工上限 200 + 设置员工二维码/链接补全（同步专业版 2026-12-23 更新） =====
+   规则：管理员全开；新建员工默认 20 项全开、按需取消勾选，保存时写入；
+   旧员工没有新权限标记时默认全开不锁人，唯「员工管理」默认关（防提权），须管理员显式勾选；
+   未勾模块导航按钮禁用样式、点击弹窗提示，go() 与各功能入口再拦截一层。 */
+var PERM_DEFS=[
+ ["voucherAdd","凭证录入"],["voucherDel","凭证删除"],["audit","凭证审核"],["close","结账"],
+ ["export","导出"],["books","账套管理"],["subject","科目管理"],["invoice","发票管理"],
+ ["tax","税务申报"],["report","报表查看"],["assets","固定资产"],["cashier","出纳管理"],
+ ["stock","库存管理"],["payroll","工资管理"],["budgetApprove","预算/合同/报销/审批"],
+ ["import","数据导入"],["backup","备份恢复"],["users","员工管理"],["chat","聊天文件"],["settings","设置修改"]];
+var EMP_LIMIT=200;
+function permLabel(k){for(var i=0;i<PERM_DEFS.length;i++)if(PERM_DEFS[i][0]===k)return PERM_DEFS[i][1];return k}
+function permVal(u,k){if(!u)return false;if(u.role==="admin")return true;
+ if(u.perms&&Object.prototype.hasOwnProperty.call(u.perms,k))return !!u.perms[k];
+ return k!=="users"} /* 旧员工无新标记：默认全开，员工管理除外防提权 */
+function allPerms(on){var p={};PERM_DEFS.forEach(function(d){p[d[0]]=!!on});return p}
+function permCount(u){var n=0;PERM_DEFS.forEach(function(d){if(permVal(u,d[0]))n++});return n}
+function staffCount(){return DB?DB.users.filter(function(u){return u.role!=="admin"}).length:0}
+/* 覆盖 can()：原 gate()/各功能入口自动走新规则 */
+function can(p){return permVal(me,p)}
+/* 导航模块 → 权限映射；未列出的（首页/账套切换/辅助核算/往来账龄/主题/帮助）不单独设开关 */
+var VIEW_PERM={books:"report",report:"report",invoice:"invoice",subject:"subject",close:"close",
+ assets:"assets",cashier:"cashier",stock:"stock",payroll:"payroll",tax:"tax",
+ budget:"budgetApprove",expense:"budgetApprove",contract:"budgetApprove",approve:"budgetApprove",
+ import:"import",users:"users",chat:"chat",settings:"settings"};
+function canView(v){if(!me)return false;
+ if(v==="logs")return me.role==="admin";
+ if(v==="voucher")return can("voucherAdd")||can("audit")||can("voucherDel");
+ var p=VIEW_PERM[v];return p?can(p):true}
+function viewPermLabel(v){if(v==="voucher")return "凭证录入/凭证审核/凭证删除";
+ var p=VIEW_PERM[v];return p?permLabel(p):v}
+function permDenied(v){var n="该模块";NAV.forEach(function(x){if(x[0]===v)n=x[2]});
+ alert("权限不足：你没有「"+viewPermLabel(v)+"」权限，不能进入「"+n+"」，请联系管理员在「员工管理」里开通。")}
+function renderNav(){var nav=NAV.filter(function(n){
+  if(!me)return false;
+  if(n[0]==="logs"&&me.role!=="admin")return false;
+  return true});
+ document.getElementById("nav").innerHTML=nav.map(function(n){
+ var IC={home:"🏠",bookset:"📚",voucher:"🧾",books:"📒",report:"📊",invoice:"🎫",subject:"🗂",close:"🔒",assets:"🏭",cashier:"🧮",aux:"🧩",ar:"🤝",stock:"📦",payroll:"💰",tax:"🧾",budget:"🎯",expense:"🧧",contract:"📜",approve:"✅",import:"🔌",users:"👥",logs:"📝",chat:"💬",settings:"⚙",theme:"🎨",help:"❓"};
+ var ok=canView(n[0]);
+ return '<button class="btn'+(curView===n[0]?" on":"")+'"'+(ok?"":' style="opacity:.42;filter:grayscale(.85)" title="无「'+viewPermLabel(n[0])+'」权限"')+
+  ' onclick="'+(ok?"go('"+n[0]+"')":"permDenied('"+n[0]+"')")+'"><span>'+(IC[n[0]]||"•")+(ok?"":" 🔒")+'</span><span class="bi-en">'+n[1]+'</span><span class="bi-zh">'+n[2]+'</span></button>'}).join("")}
+var _go063=go; /* 赋值式覆盖：function 声明会提升、捕获到新 go 本身导致递归（同 qrauth 先例） */
+go=function(v){if(me&&!canView(v)){permDenied(v);renderNav();return}_go063(v)}
+/* ---------- 员工管理（20 项权限 + 上限 200） ---------- */
+function permCheckAll(on){PERM_DEFS.forEach(function(d){var el=document.getElementById("up_"+d[0]);
+ if(el&&!el.disabled)el.checked=!!on})}
+function vUsers(){if(!can("users"))return alert("权限不足：你没有「员工管理」权限，请联系管理员开通");
+ var eu=editUserId?DB.users.find(function(u){return u.id===editUserId}):null;
+ var lockPerms=!!(eu&&(eu.role==="admin"||eu.id===me.id)); /* 管理员全开不可改；不能改自己权限防自提权 */
+ var permBox=function(d){var on=eu?permVal(eu,d[0]):true; /* 新建默认全开按需取消；旧员工按默认规则回显 */
+  return '<label><input type="checkbox" id="up_'+d[0]+'"'+(on?" checked":"")+(lockPerms?" disabled":"")+">"+d[1]+"</label>"};
+ document.getElementById("view").innerHTML=
+ '<div class="card"><h2>'+(eu?"编辑员工":"新建员工")+'（当前员工 '+staffCount()+' 人，员工上限 '+EMP_LIMIT+' 人；共 '+DB.users.length+' 个账号）</h2><div class="row">'+
+ '<label>账号<input id="uName" value="'+esc(eu?eu.username:"")+'" placeholder="登录账号"'+(eu?" disabled":"")+'></label>'+
+ '<label>姓名<input id="uReal" value="'+esc(eu?eu.name:"")+'" placeholder="员工姓名"></label>'+
+ '<label>初始密码<input id="uPass" type="text" placeholder="'+(eu?"留空不改":"如 123456")+'"></label>'+
+ '<label>角色<select id="uRole"'+(eu&&eu.id===me.id?" disabled":"")+'><option value="staff"'+(eu&&eu.role==="staff"?" selected":"")+'>员工</option>'+
+ '<option value="admin"'+(eu&&eu.role==="admin"?" selected":"")+'>管理员</option></select></label></div>'+
+ '<h3>权限开关（共 20 项，默认全开，按需取消勾选；未勾模块员工登录后导航禁用、进不去，功能操作也会被拦截）</h3>'+
+ (eu&&eu.role==="admin"?'<p style="font-size:13px;color:#64748b">该账号是管理员，全部权限自动全开，开关不可改。</p>':"")+
+ (eu&&eu.id===me.id&&eu.role!=="admin"?'<p style="font-size:13px;color:#b45309">不能修改自己的权限与角色（防自提权），请由管理员调整。</p>':"")+
+ '<div class="chkrow">'+PERM_DEFS.map(permBox).join("")+'</div>'+
+ '<div class="row" style="margin-top:10px"><button class="btn2" onclick="permCheckAll(true)">全选</button>'+
+ '<button class="btn2" onclick="permCheckAll(false)">全不选</button></div>'+
+ '<div class="row" style="margin-top:12px"><button class="btn2" onclick="saveUser()">'+(eu?"保存修改":"创建员工")+'</button>'+
+ (eu?'<button class="btn2" onclick="editUserId=null;vUsers()">取消编辑</button>':"")+'</div>'+
+ '<h3>员工数据导出 / 导入（让员工在其他电脑登录）</h3><div class="row">'+
+  '<button class="btn2" onclick="exportEmployees()">导出员工数据包（全部）</button>'+
+  '<label class="btn2" style="cursor:pointer">导入员工数据包<input type="file" accept=".json" style="display:none" onchange="importEmployees(this)"></label></div>'+
+ '<p style="font-size:12px;color:#64748b">数据包包含账号（密码以加密哈希保存）、权限、账套分配及账套完整数据。发到员工电脑后，在那边以管理员登录「员工管理」页导入，员工即可用原账号密码登录并查看账套。员工列表每行也可单独导出该员工的数据包。导出/导入数据包、查看密码仅管理员可操作。</p></div>'+
+ '<div class="card"><h2>员工列表</h2><div class="tblwrap"><table><thead><tr><th>账号</th><th>姓名</th><th>角色</th><th>权限</th><th>负责账套</th><th>状态</th><th>操作</th></tr></thead><tbody>'+
+ DB.users.map(function(u){var n=permCount(u);
+  var off=PERM_DEFS.filter(function(d){return !permVal(u,d[0])}).map(function(d){return d[1]});
+  var perms=u.role==="admin"?"全部（管理员）":("已开 "+n+"/20"+(off.length?'<br><span style="font-size:12px;color:#94a3b8">未开：'+off.join("、")+"</span>":""));
+  var cnt=DB.books.filter(function(b){return b.assignees.indexOf(u.id)>=0}).length;
+  var canTouch=me.role==="admin"||u.role!=="admin"; /* 非管理员的员工管理员不能动管理员账号 */
+  return "<tr><td>"+esc(u.username)+"</td><td>"+esc(u.name)+"</td><td>"+
+   (u.role==="admin"?"管理员":"员工")+"</td><td>"+perms+"</td><td>"+cnt+"</td><td>"+
+   (u.enabled?'<span class="tag">启用</span>':'<span class="tag red">停用</span>')+'</td><td>'+
+   '<button class="btn2" onclick="editUserId=\''+u.id+'\';vUsers()">编辑</button> '+
+   (canTouch?'<button class="btn2" onclick="toggleUser(\''+u.id+'\')">'+(u.enabled?"停用":"启用")+'</button> '+
+   '<button class="btn2" onclick="resetPass(\''+u.id+'\')">重置密码</button> ':"")+
+   (me.role==="admin"?'<button class="btn2" onclick="exportEmployees(\''+esc(u.username)+'\')">导出数据包</button> ':"")+
+   '<button class="btn2" onclick="assignPanel(\''+u.id+'\')">分配账套</button> '+
+   (me.role==="admin"?'<button class="btn2" onclick="viewPass(\''+u.id+'\')">查看密码</button> ':"")+
+   (canTouch?'<button class="btn2 danger" onclick="delUser(\''+u.id+'\')">删除</button>':"")+"</td></tr>"}).join("")+
+ '</tbody></table></div></div>'}
+function saveUser(){if(!can("users"))return alert("权限不足：你没有「员工管理」权限");
+ var perms={};PERM_DEFS.forEach(function(d){var el=document.getElementById("up_"+d[0]);
+  perms[d[0]]=el?!!el.checked:true});
+ var role=document.getElementById("uRole").value;
+ if(me.role!=="admin"&&role==="admin")return alert("只有管理员可以设置管理员角色");
+ if(editUserId){var u=DB.users.find(function(x){return x.id===editUserId});
+  if(!u)return alert("员工不存在");
+  if(me.role!=="admin"&&u.role==="admin")return alert("不能修改管理员账号");
+  if(u.id===me.id){role=u.role;perms=u.perms} /* 自己权限/角色保持不变 */
+  if(u.role==="admin"&&role!=="admin"&&staffCount()>=EMP_LIMIT)
+   return alert("员工已达上限 "+EMP_LIMIT+" 人，不能再改为员工");
+  u.name=document.getElementById("uReal").value.trim()||u.name;
+  u.role=role;u.perms=perms;
+  var p=document.getElementById("uPass").value;
+  if(p){u.pass=hashPass(p);u.passPlain=encPw(p);u.mustChange=true}
+  logAct("编辑员工",u.username+" 权限已开"+permCount(u)+"/20");editUserId=null;
+  save();vUsers();alert("员工已保存（权限已开 "+permCount(u)+"/20）")}
+ else{var username=document.getElementById("uName").value.trim(),
+  name=document.getElementById("uReal").value.trim(),
+  pass=document.getElementById("uPass").value||"123456";
+  if(!username||!name)return alert("请填写账号和姓名");
+  if(DB.users.some(function(x){return x.username===username}))return alert("账号已存在");
+  if(role!=="admin"&&staffCount()>=EMP_LIMIT)
+   return alert("员工已达上限 "+EMP_LIMIT+" 人（当前员工 "+staffCount()+" 人），不能再新建员工");
+  var nu=mkUser(username,name,pass,role,perms);
+  nu.mustChange=true;DB.users.push(nu);logAct("新建员工",username+" "+name+" 权限已开"+permCount(nu)+"/20");
+  save();vUsers();alert("员工已创建（权限已开 "+permCount(nu)+"/20）。请到「账套」页把账套分配给该员工，否则他登录后看不到账套。")}}
+function _userGuard(id){if(!can("users")){alert("权限不足：你没有「员工管理」权限");return null}
+ var u=DB.users.find(function(x){return x.id===id});if(!u)return null;
+ if(me.role!=="admin"&&u.role==="admin"){alert("不能操作管理员账号");return null}return u}
+function toggleUser(id){var u=_userGuard(id);if(!u)return;
+ if(u.id===me.id)return alert("不能停用自己");
+ u.enabled=!u.enabled;logAct(u.enabled?"启用员工":"停用员工",u.username);save();vUsers()}
+function resetPass(id){var u=_userGuard(id);if(!u)return;
+ var p=prompt("为 "+u.name+"（"+u.username+"）设置新密码：","123456");
+ if(!p)return;u.pass=hashPass(p);u.passPlain=encPw(p);u.mustChange=true;
+ logAct("重置密码",u.username);save();alert("已重置，下次登录须改密")}
+function delUser(id){var u=_userGuard(id);if(!u)return;
+ if(u.id===me.id)return alert("不能删除自己");
+ if(!confirm("删除员工 "+u.name+"（"+u.username+"）？其负责账套将解除分配"))return;
+ DB.users=DB.users.filter(function(x){return x.id!==id});
+ DB.books.forEach(function(b){b.assignees=b.assignees.filter(function(a){return a!==id})});
+ logAct("删除员工",u.username);save();vUsers()}
+function assignPanel(uid2){if(!can("users"))return alert("权限不足：你没有「员工管理」权限");
+ var u=DB.users.find(function(x){return x.id===uid2});if(!u)return;
+ var html='<div class="card"><h2>为 '+esc(u.name)+'（'+esc(u.username)+'）分配账套</h2><div class="chkrow">'+
+ DB.books.map(function(b){return '<label><input type="checkbox" '+(b.assignees.indexOf(uid2)>=0?"checked":"")+' onchange="assignBookTo(\''+b.id+'\',\''+uid2+'\',this.checked)">'+esc(b.company)+'</label>'}).join("")+
+ '</div><div id="assignMsg2"></div><div class="row" style="margin-top:10px"><button class="btn2" onclick="vUsers()">完成</button></div></div>';
+ document.getElementById("view").innerHTML=html}
+function assignBookTo(bid,uid2,on){if(!can("users"))return alert("权限不足：你没有「员工管理」权限");
+ var b=DB.books.find(function(x){return x.id===bid});var u=DB.users.find(function(x){return x.id===uid2});if(!b||!u)return;
+ if(on){if(b.assignees.indexOf(uid2)<0)b.assignees.push(uid2)}else b.assignees=b.assignees.filter(function(a){return a!==uid2});
+ logAct(on?"分配账套":"取消分配",b.company+" → "+u.name);save();
+ var m=document.getElementById("assignMsg2");if(m)m.innerHTML=msg((on?"已分配":"已取消分配")+"："+b.company+" → "+u.name+"（已保存，员工重新登录后可见）","ok")}
+/* ---------- 设置页员工二维码 + 链接（不弹窗，补保存图片；沿用 v0.6.2 一次性令牌机制） ---------- */
+function genEmpQr(){if(!me||me.role!=="admin")return alert("仅管理员可生成员工登录二维码");
+ var sel=document.getElementById("empQrUser");if(!sel||!sel.value)return alert("请先选择员工");
+ var u=DB.users.find(function(x){return x.id===sel.value});if(!u)return alert("员工不存在");
+ var r=genEmpQrToken(u.id);var url=empQrUrl(r.token);var box=document.getElementById("empQrBox");
+ if(box)box.innerHTML='<div id="empQrSvg" style="text-align:center">'+makeQrSvg(url)+'</div>'+
+  '<p style="text-align:center;font-size:13px">员工：<b>'+esc(u.name)+"（"+esc(u.username)+'）</b> · 有效期至 '+
+  new Date(r.exp).toLocaleTimeString()+"（10 分钟，一次性，用后失效，重新生成作废旧码）</p>"+
+  '<label style="display:block">专属登录链接<input id="empQrUrlText" readonly value="'+esc(url)+'" onclick="this.select()"></label>'+
+  '<div class="row" style="margin-top:10px"><button class="btn2" onclick="copyText(document.getElementById(\'empQrUrlText\').value)">复制链接</button>'+
+  '<button class="btn2" onclick="saveEmpQrImg()">保存图片</button>'+
+  '<button class="btn2" onclick="genEmpQr()">重新生成（作废旧码）</button></div>';
+ logAct("生成员工登录二维码",u.name+"("+u.username+")，10分钟有效");save()}
+function saveEmpQrImg(){var box=document.getElementById("empQrSvg");
+ var svg=box?box.querySelector("svg"):null;
+ if(!svg)return alert("请先生成二维码再保存图片");
+ var sel=document.getElementById("empQrUser");
+ var u=sel?DB.users.find(function(x){return x.id===sel.value}):null;
+ var name="夏种财务员工登录二维码-"+(u?u.username:"员工")+".png";
+ var xml=new XMLSerializer().serializeToString(svg);
+ if(xml.indexOf("xmlns")<0)xml=xml.replace("<svg",'<svg xmlns="http://www.w3.org/2000/svg"');
+ var url=URL.createObjectURL(new Blob([xml],{type:"image/svg+xml;charset=utf-8"}));
+ var img=new Image();
+ img.onload=function(){try{var c=document.createElement("canvas");c.width=720;c.height=720;
+   var g=c.getContext("2d");g.fillStyle="#fff";g.fillRect(0,0,720,720);
+   g.drawImage(img,20,20,680,680);URL.revokeObjectURL(url);
+   if(c.toBlob)c.toBlob(function(b){_dlBlob063(b,name)},"image/png");
+   else{var a=document.createElement("a");a.href=c.toDataURL("image/png");a.download=name;a.click()}
+  }catch(e){_dlBlob063(new Blob([xml],{type:"image/svg+xml"}),name.replace(/\.png$/,".svg"))}};
+ img.onerror=function(){URL.revokeObjectURL(url);
+  _dlBlob063(new Blob([xml],{type:"image/svg+xml"}),name.replace(/\.png$/,".svg"))};
+ img.src=url}
+function _dlBlob063(b,name){var a=document.createElement("a");
+ a.href=URL.createObjectURL(b);a.download=name;a.click();
+ setTimeout(function(){URL.revokeObjectURL(a.href)},500)}
+/* ---------- v0.6.3 更新内容说明（设置页卡片，帮助中心另有条目） ---------- */
+function updateCard063Html(){return '<div class="card"><h2>本版更新内容 · v0.6.3</h2>'+
+ '<p style="font-size:14px;line-height:1.9;margin:0">'+
+ '1. 权限开关扩到 20 项并真生效：凭证录入、凭证删除、凭证审核、结账、导出、账套管理、科目管理、发票管理、税务申报、报表查看、固定资产、出纳管理、库存管理、工资管理、预算/合同/报销/审批、数据导入、备份恢复、员工管理、聊天文件、设置修改。新建员工默认全开、按需取消；选中已有员工可改后保存；员工登录后未勾模块导航禁用、点开弹窗提示，功能操作同步拦截；管理员全开；旧员工无新标记默认全开不锁人（员工管理除外，防提权）。<br>'+
+ '2. 员工上限提高到 200 人，文案与新建校验同步（管理员不计入员工数）。<br>'+
+ '3. 设置页员工二维码+链接（不弹窗）：选员工生成专属登录二维码与链接文本，可复制链接、保存图片、重新生成（10 分钟一次性，沿用原扫码授权机制）。<br>'+
+ '4. 导航核对补齐：往来账龄、库存管理、工资管理、数据接口、员工管理等入口齐全、顺序合理，每项点开真实页面。<br>'+
+ '5. 版本升 v0.6.3，更新内容说明写入帮助中心与本卡片。</p></div>'}
 </script>
 </body></html>

@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>夏种财务 v0.6.4 本地多账套版</title></head><body><style>
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>夏种财务 v0.6.5 本地多账套版</title></head><body><style>
 *{box-sizing:border-box}body{margin:0;font-family:"Microsoft YaHei",system-ui,sans-serif;background:linear-gradient(160deg,var(--bg1,#eef2ff),var(--bg2,#f8fafc));color:#1e293b}
 .appwrap{max-width:1080px;margin:0 auto;padding:14px}
 .hdr{background:linear-gradient(120deg,#1d4ed8,#7c3aed);color:#fff;border-radius:18px;padding:18px 20px;box-shadow:0 8px 24px rgba(37,99,235,.25)}
@@ -38,7 +38,16 @@ pre{white-space:pre-wrap;font-family:inherit;line-height:1.7}
 .chkrow{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
 .chkrow label{flex-direction:row;align-items:center;gap:5px;font-size:14px;color:#1e293b}
 @media print{body{background:#fff}.nav,.noprint{display:none!important}.appwrap{max-width:none}}
-.sidebar{position:fixed;left:0;top:0;bottom:0;width:196px;background:linear-gradient(180deg,var(--side2,#0b4d33),var(--side1,#06281c));color:#e7f5ee;z-index:40;overflow-y:auto}
+.sidebar{position:fixed;left:0;top:0;bottom:0;width:196px;background:linear-gradient(180deg,var(--side2,#0b4d33),var(--side1,#06281c));color:#e7f5ee;z-index:40;display:flex;flex-direction:column;overflow:hidden}
+.sidebar .logo{flex:0 0 auto}
+.sidebar .nav{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
+.navpage{flex:0 0 auto;width:100%;min-height:38px;border:0;background:rgba(255,255,255,.10);color:#e7f5ee;font-size:14px;font-weight:700;cursor:pointer;padding:6px 4px;letter-spacing:1px}
+.navpage:hover:not(:disabled){background:rgba(255,255,255,.22)}
+.navpage:disabled{opacity:.32;cursor:default}
+.navpage.up{border-bottom:1px solid rgba(255,255,255,.18)}
+.navpage.down{border-top:1px solid rgba(255,255,255,.18)}
+body.mobile .navpage{min-height:44px;font-size:13px;padding:6px 2px}
+@media(max-width:860px){.navpage{font-size:12px;padding:6px 2px}}
 .logo{font-size:24px;font-weight:800;padding:18px 18px 12px;letter-spacing:2px}.logo .ver{font-size:11px;background:var(--accent,#16a34a);color:#fff;border-radius:6px;padding:2px 6px;margin-left:8px;letter-spacing:0;vertical-align:middle}
 .sidebar .nav{display:flex;flex-direction:column;gap:2px;margin:6px 0}
 .sidebar .btn{background:transparent;box-shadow:none;border-radius:0;min-height:46px;flex-direction:row;justify-content:flex-start;padding:10px 18px;gap:10px;color:#d7ece1}
@@ -118,7 +127,7 @@ body.mobile #mobileBar{display:flex;position:fixed;left:0;right:0;bottom:0;z-ind
 @media print{#mobileBar{display:none!important}}
 
 </style>
-<div class="sidebar"><div class="logo">夏种财务<span class="ver">HTML版 v0.6.4</span></div><div class="nav" id="nav"></div></div>
+<div class="sidebar"><div class="logo">夏种财务<span class="ver">HTML版 v0.6.5</span></div><button type="button" class="navpage up" id="navPageUp" onclick="navPage065(-1)" title="导航向上翻一页" aria-label="导航向上翻一页">▲ 上一页</button><div class="nav" id="nav"></div><button type="button" class="navpage down" id="navPageDown" onclick="navPage065(1)" title="导航向下翻一页" aria-label="导航向下翻一页">▼ 下一页</button></div>
 <div class="mainwrap">
 <div class="topbar2"><select id="bookSel" onchange="switchBook(this.value)"></select>
 <label class="mlab"><input type="month" id="topMonth" onchange="curMonth=this.value;go(curView)"></label>
@@ -1294,6 +1303,8 @@ function reopenMonth(){if(!gate("close","结账"))return;
  alert(curMonth+" 已反结账解锁（结转凭证保留，如需重结请先删除结转凭证）")}
 /* ---------- 帮助 / 开发者文档 ---------- */
 var HELP=[
+["v0.6.5 更新内容","1. 左侧导航栏新增翻页：导航项多、放不下时，导航区顶部/底部出现「▲ 上一页」「▼ 下一页」按钮，点一下翻一屏；也可以在导航区直接滚动/滑动。2. 当前所在模块会自动定位到可见位置；翻到顶/底时对应按钮自动变灰；导航项全部放得下时翻页按钮自动隐藏。3. 翻页不影响导航点击。4. 版本升 v0.6.5。"],
+["导航栏翻页","左侧导航共有 26 个模块，屏幕矮或手机上放不下时：点导航区顶部的「▲ 上一页」向上翻一屏、点底部的「▼ 下一页」向下翻一屏；也可以把鼠标放在导航区滚滚轮，或在手机上单指上下滑动导航区。切换模块后，当前模块会自动滚动到可见位置，不用自己找。翻到最顶时「上一页」变灰、翻到最底时「下一页」变灰；窗口够高、导航全部放得下时两个翻页按钮自动隐藏。"],
 ["v0.6.4 更新内容","1. 手机端新增双指手势：双指点按回顶部；双指上滑/下滑整屏滚动一屏（与底部「↑ 上滑/↓ 下滑」按钮一致）。2. 设置页新增「双指手势」开关，可随时关闭/开启（默认开启，本机保存）。3. 单指滚动、点击、输入不受影响。4. 版本升 v0.6.4。"],
 ["双指手势（手机端）","在手机/平板触屏上：①双指点按——两根手指同时轻点屏幕一下，页面平滑滚回顶部。②双指上滑——两根手指同时向上滑动，页面向下整屏滚动一屏（看下面内容）；双指下滑——两根手指同时向下滑，页面向上整屏滚动一屏（看上面内容），滚动量与底部「↑ 上滑/↓ 下滑」按钮一致。手势只在双指时触发，单指正常滚动、点击按钮、输入文字都不受影响；在输入框、文本框、下拉框上起手的手势不触发，避免误触。不想用可在「设置 → 双指手势」关闭，关闭后双指操作恢复浏览器默认（如双指缩放）。"],
 ["v0.6.3 更新内容","1. 权限开关扩到 20 项并真生效（凭证录入、凭证删除、凭证审核、结账、导出、账套管理、科目管理、发票管理、税务申报、报表查看、固定资产、出纳管理、库存管理、工资管理、预算/合同/报销/审批、数据导入、备份恢复、员工管理、聊天文件、设置修改），新建员工默认全开按需取消，已有员工可改保存，未勾模块导航禁用且功能拦截，管理员全开，旧员工默认全开不锁人（员工管理除外）。2. 员工上限 200 人。3. 设置页员工二维码+链接不弹窗，可复制链接、保存图片、重新生成。4. 导航补齐往来账龄、库存管理、工资管理、数据接口、员工管理等入口。5. 版本升 v0.6.3。"],
@@ -1346,7 +1357,8 @@ function openModal(t,html){document.getElementById("modalTitle").textContent=t;
  document.getElementById("modalBody").innerHTML=html;
  document.getElementById("modal").style.display="flex"}
 function closeModal(){document.getElementById("modal").style.display="none"}
-var DEV_DOC="夏种财务 开发者文档\n版本：v0.6.4 本地多账套版（2026-12-23）\n开发进度：\n" +
+var DEV_DOC="夏种财务 开发者文档\n版本：v0.6.5 本地多账套版（2026-12-23）\n开发进度：\n" +
+"v0.6.5 导航栏翻页（Han 2026-12-23）：左侧导航改 Logo 固定+导航区独立滚动，顶部/底部「▲上一页/▼下一页」按钮按 0.85 屏翻页；当前项自动定位可见；到顶/到底按钮禁用、无溢出自动隐藏；滚轮/单指滑动照常，不干扰导航点击。更新内容说明写入帮助中心与设置页。\n" +
 "v0.6.4 双指手势（Han 2026-12-23）：手机端新增双指点按回顶部、双指上滑/下滑整屏滚动一屏（与底部滑动按钮同量 0.8 屏）；仅双指触发，单指滚动/点击/输入不受影响，输入框起手不触发；设置页「双指手势」开关默认开、本机保存。更新内容说明写入帮助中心与设置页。\n" +
 "v0.6.3 同步专业版更新（Han 2026-12-23）：①权限开关扩到 20 项真生效——原凭证审核/结账/导出/账套管理 + 新增凭证录入、凭证删除、科目管理、发票管理、税务申报、报表查看、固定资产、出纳管理、库存管理、工资管理、预算/合同/报销/审批、数据导入、备份恢复、员工管理、聊天文件、设置修改；新建员工默认全开按需取消，选中已有员工可改保存；员工登录后未勾模块导航禁用、点击弹窗提示，go 与各功能入口同步拦截；管理员全开；旧员工无新标记默认全开不锁人（员工管理除外防提权，非管理员的员工管理员不能动管理员账号、不能改自己权限）。②员工上限 200 人（文案与校验同步，管理员不计入）。③设置页员工二维码+链接不弹窗：选员工生成专属登录二维码+链接文本，可复制链接/保存图片（PNG）/重新生成，沿用一次性令牌机制，跨设备限制诚实标注。④导航核对补齐：往来账龄/库存管理/工资管理/员工管理等入口齐全、顺序合理，每项点开真实页面。⑤更新内容说明写入帮助中心与设置页。\n" +
 "v0.6.2 扫码授权登录（Han 2026-12-22 要求）：10 台电脑各绑一个员工——管理员在设置→设备绑定管理生成设备绑定码，员工电脑登录页首次绑定本机，之后显示一次性登录二维码（2 分钟过期），管理员扫码（摄像头+粘贴令牌兜底）登录管理员账号批准后员工电脑自动登录；解绑/重置绑定码、审计日志齐全。需专业版 v0.4.2 服务器。\n" +
@@ -1789,7 +1801,7 @@ function vSettings(){document.getElementById("view").innerHTML=
  '<label>新密码<input id="cpNew" type="password" placeholder="至少 6 位"></label>'+
  '<label>确认新密码<input id="cpNew2" type="password" placeholder="再输入一次"></label></div>'+
  '<div id="cpMsg"></div><div class="row" style="margin-top:12px"><button class="btn2" onclick="doChangePass()">修改密码</button></div></div>'+
- srvSyncCardHtml()+qaDeviceCardHtml()+cacheSettingsCardHtml()+empQrCardHtml()+gestureCard064Html()+updateCard064Html()+'<div class="card"><h2>其他设置</h2><div class="row"><button class="btn2" onclick="go(\'theme\')">主题颜色与透明度</button>'+
+ srvSyncCardHtml()+qaDeviceCardHtml()+cacheSettingsCardHtml()+empQrCardHtml()+gestureCard064Html()+updateCard065Html()+'<div class="card"><h2>其他设置</h2><div class="row"><button class="btn2" onclick="go(\'theme\')">主题颜色与透明度</button>'+
  '<button class="btn2" onclick="go(\'help\')">帮助文档</button></div></div>';cacheSettingsGuide()}
 function vUsers(){if(me.role!=="admin")return alert("仅管理员可管理员工");
  var eu=editUserId?DB.users.find(function(u){return u.id===editUserId}):null;
@@ -5158,6 +5170,44 @@ function updateCard064Html(){return '<div class="card"><h2>本版更新内容 ·
  '2. 设置页新增「双指手势」开关，可随时关闭/开启（默认开启，本机保存）；关闭后双指恢复浏览器默认操作。<br>'+
  '3. 单指滚动、点击、输入不受影响，输入框上起手不触发手势。<br>'+
  '4. 版本升 v0.6.4，更新内容说明写入帮助中心与本卡片。</p></div>'}
+
+
+/* ===== v0.6.5 导航栏翻页（Han 2026-12-23）：上/下翻页按钮 + 当前项自动定位 ===== */
+function navPage065(dir){var nav=document.getElementById("nav");if(!nav)return;
+ var step=Math.max(120,Math.round(nav.clientHeight*0.85));
+ try{nav.scrollBy({top:dir*step,behavior:"smooth"})}catch(e){nav.scrollTop+=dir*step}
+ setTimeout(navPageSync065,380)}
+function navPageSync065(){var nav=document.getElementById("nav"),
+ up=document.getElementById("navPageUp"),dn=document.getElementById("navPageDown");
+ if(!nav||!up||!dn)return;
+ var over=nav.scrollHeight>nav.clientHeight+4;
+ up.style.display=over?"":"none";dn.style.display=over?"":"none";
+ if(!over)return;
+ up.disabled=nav.scrollTop<=2;
+ dn.disabled=nav.scrollTop+nav.clientHeight>=nav.scrollHeight-2}
+function navLocate065(){var nav=document.getElementById("nav");if(!nav)return;
+ var on=nav.querySelector(".btn.on");if(!on)return;
+ var top=on.offsetTop-nav.offsetTop,bottom=top+on.offsetHeight;
+ if(top<nav.scrollTop||bottom>nav.scrollTop+nav.clientHeight){
+  nav.scrollTop=Math.max(0,top-Math.round(nav.clientHeight/3))}}
+var _renderNav065=renderNav; /* 赋值式覆盖，同 go 先例 */
+renderNav=function(){var nav=document.getElementById("nav");
+ var keep=nav?nav.scrollTop:0;
+ _renderNav065();
+ if(nav)nav.scrollTop=keep; /* 重渲染不跳回顶部 */
+ navLocate065();navPageSync065()};
+function initNavPage065(){var nav=document.getElementById("nav");if(!nav||window._np065Bound)return;
+ window._np065Bound=true;
+ nav.addEventListener("scroll",navPageSync065,{passive:true});
+ window.addEventListener("resize",function(){navLocate065();navPageSync065()});
+ navPageSync065()}
+initNavPage065();
+/* ---------- v0.6.5 更新内容说明（设置页卡片，帮助中心另有条目） ---------- */
+function updateCard065Html(){return '<div class="card"><h2>本版更新内容 · v0.6.5</h2>'+
+ '<p style="font-size:14px;line-height:1.9;margin:0">'+
+ '1. 左侧导航栏新增翻页：导航放不下时顶部/底部出现「▲ 上一页」「▼ 下一页」按钮，点一下翻一屏，也可在导航区滚轮/滑动。<br>'+
+ '2. 当前模块自动定位到可见位置；翻到顶/底对应按钮变灰；导航全部放得下时翻页按钮自动隐藏。<br>'+
+ '3. 版本升 v0.6.5，更新内容说明写入帮助中心与本卡片。</p></div>'}
 
 </script>
 </body></html>

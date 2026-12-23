@@ -9,10 +9,13 @@ jobs:
         with: {python-version: '3.12'}
       - run: pip install pyinstaller
       - name: Build admin
+        working-directory: exe
         run: pyinstaller --onefile --icon app.ico --name XiazhangCaiwu-Admin --add-data "ui.html;." admin_app.py
       - name: Build employee
+        working-directory: exe
         run: pyinstaller --onefile --icon app.ico --name XiazhangCaiwu-Employee --add-data "ui.html;." employee_app.py
       - name: Make installers
+        working-directory: exe
         shell: pwsh
         run: |
           $issAdmin = @"
@@ -55,15 +58,15 @@ jobs:
         with:
           name: xiazhang-exe
           path: |
-            Output/*.exe
-            dist/*.exe
+            exe/Output/*.exe
+            exe/dist/*.exe
       - name: Publish release
         uses: softprops/action-gh-release@v2
         with:
           tag_name: v0.6.2
           name: 夏种财务 v0.6.2 EXE版
           files: |
-            Output/XiazhangCaiwu-Admin-Setup.exe
-            Output/XiazhangCaiwu-Employee-Setup.exe
-            dist/XiazhangCaiwu-Admin.exe
-            dist/XiazhangCaiwu-Employee.exe
+            exe/Output/XiazhangCaiwu-Admin-Setup.exe
+            exe/Output/XiazhangCaiwu-Employee-Setup.exe
+            exe/dist/XiazhangCaiwu-Admin.exe
+            exe/dist/XiazhangCaiwu-Employee.exe

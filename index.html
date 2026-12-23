@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>夏种财务 v0.6.3 本地多账套版</title></head><body><style>
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>夏种财务 v0.6.4 本地多账套版</title></head><body><style>
 *{box-sizing:border-box}body{margin:0;font-family:"Microsoft YaHei",system-ui,sans-serif;background:linear-gradient(160deg,var(--bg1,#eef2ff),var(--bg2,#f8fafc));color:#1e293b}
 .appwrap{max-width:1080px;margin:0 auto;padding:14px}
 .hdr{background:linear-gradient(120deg,#1d4ed8,#7c3aed);color:#fff;border-radius:18px;padding:18px 20px;box-shadow:0 8px 24px rgba(37,99,235,.25)}
@@ -118,7 +118,7 @@ body.mobile #mobileBar{display:flex;position:fixed;left:0;right:0;bottom:0;z-ind
 @media print{#mobileBar{display:none!important}}
 
 </style>
-<div class="sidebar"><div class="logo">夏种财务<span class="ver">HTML版 v0.6.3</span></div><div class="nav" id="nav"></div></div>
+<div class="sidebar"><div class="logo">夏种财务<span class="ver">HTML版 v0.6.4</span></div><div class="nav" id="nav"></div></div>
 <div class="mainwrap">
 <div class="topbar2"><select id="bookSel" onchange="switchBook(this.value)"></select>
 <label class="mlab"><input type="month" id="topMonth" onchange="curMonth=this.value;go(curView)"></label>
@@ -1294,6 +1294,8 @@ function reopenMonth(){if(!gate("close","结账"))return;
  alert(curMonth+" 已反结账解锁（结转凭证保留，如需重结请先删除结转凭证）")}
 /* ---------- 帮助 / 开发者文档 ---------- */
 var HELP=[
+["v0.6.4 更新内容","1. 手机端新增双指手势：双指点按回顶部；双指上滑/下滑整屏滚动一屏（与底部「↑ 上滑/↓ 下滑」按钮一致）。2. 设置页新增「双指手势」开关，可随时关闭/开启（默认开启，本机保存）。3. 单指滚动、点击、输入不受影响。4. 版本升 v0.6.4。"],
+["双指手势（手机端）","在手机/平板触屏上：①双指点按——两根手指同时轻点屏幕一下，页面平滑滚回顶部。②双指上滑——两根手指同时向上滑动，页面向下整屏滚动一屏（看下面内容）；双指下滑——两根手指同时向下滑，页面向上整屏滚动一屏（看上面内容），滚动量与底部「↑ 上滑/↓ 下滑」按钮一致。手势只在双指时触发，单指正常滚动、点击按钮、输入文字都不受影响；在输入框、文本框、下拉框上起手的手势不触发，避免误触。不想用可在「设置 → 双指手势」关闭，关闭后双指操作恢复浏览器默认（如双指缩放）。"],
 ["v0.6.3 更新内容","1. 权限开关扩到 20 项并真生效（凭证录入、凭证删除、凭证审核、结账、导出、账套管理、科目管理、发票管理、税务申报、报表查看、固定资产、出纳管理、库存管理、工资管理、预算/合同/报销/审批、数据导入、备份恢复、员工管理、聊天文件、设置修改），新建员工默认全开按需取消，已有员工可改保存，未勾模块导航禁用且功能拦截，管理员全开，旧员工默认全开不锁人（员工管理除外）。2. 员工上限 200 人。3. 设置页员工二维码+链接不弹窗，可复制链接、保存图片、重新生成。4. 导航补齐往来账龄、库存管理、工资管理、数据接口、员工管理等入口。5. 版本升 v0.6.3。"],
 ["权限开关（20项）","管理员在「员工管理」页新建员工时 20 项权限默认全开，按需取消勾选后保存；选中已有员工点「编辑」可改权限再保存。员工登录后，未勾选的模块在左侧导航变灰带锁、点击弹窗提示无权限，页面进不去，对应功能操作也会被拦截提示。管理员全部权限自动全开。旧版本员工没有新权限标记时默认全开、不会被锁住，唯「员工管理」默认关闭防提权，须管理员显式勾选才开通；建议管理员逐个检查旧员工、取消不需要的权限。被开通「员工管理」的员工不能修改管理员账号、不能把自己或他人设为管理员、不能修改自己的权限，查看密码与员工数据包导出/导入仍仅管理员。首页、账套切换（进入已分配账套）、辅助核算、往来账龄、主题、帮助不单独设开关；账套新建/编辑/停用受「账套管理」控制，辅助档案增删受「科目管理」控制。"],
 ["员工上限与二维码链接","员工上限 200 人（管理员不计入），「员工管理」页显示当前员工数，达到上限后新建员工会被拦截提示。管理员在「设置」页「员工扫码登录」卡选员工、点「生成登录二维码」，就在设置页内（不弹窗）显示该员工专属登录二维码和链接文本：可复制链接发给员工、可保存图片（PNG）、可重新生成（旧码作废）；令牌随机生成、10 分钟有效、一次性用后失效。说明：HTML 版数据保存在浏览器本地，扫码/链接登录在同一浏览器、或已同步最新数据（数据文件/员工数据包/服务器同步）的设备上有效；员工换新手机需先同步数据，跨设备真扫码登录请用专业版/EXE 版。"],
@@ -1316,7 +1318,7 @@ var HELP=[
 ["缓存地址设置","「设置」页有「缓存地址设置」卡：可查看当前缓存文件、存放备注、最近写入/下载时间与网盘同步状态（已开启/未开启）；可「更换缓存文件」、「下载最新缓存文件」、更换网盘与同步文件夹备注、「重看同步文件夹指引」、「立即手动备份到所选网盘」，也可「打开缓存设置向导」重做两步。手机端未完成设置时状态显示「未完成（手机端免强制设置…）」，打开向导为自愿设置，可点「取消」关闭；建议手机端定期用首页「云盘备份」或导出功能备份数据。开启网盘同步时须把缓存文件放到网盘同步文件夹并勾选确认；选「暂不用网盘同步」时状态显示未开启。缓存文件内容是全部账套数据快照，与数据文件/云盘备份同一格式，恢复方法相同；文件含全部账号数据，请妥善保管、不要发给无关人员。"],
 ["网盘同步文件夹","网页不能直接写入网盘，但把缓存文件放在网盘客户端的同步文件夹里即可自动同步：百度网盘看「同步空间」的本地文件夹，微云看同步文件夹设置，夸克/阿里云盘在客户端同步/备份设置里看本地路径。软件每次保存自动写入缓存文件，网盘客户端检测到变化就自动上传；换电脑时先在新电脑登录网盘等文件同步下来，再在本软件「打开已有数据文件」选同步文件夹里的缓存文件即可恢复。手机端没有同步文件夹时用「下载最新缓存」手动传网盘。"],
 ["员工扫码登录","管理员在「设置」页「员工扫码登录」卡选员工、点「生成登录二维码」，页面显示一次性登录二维码（随机令牌、10 分钟有效、用后失效，重新生成作废旧码；令牌带签名防伪造）。员工用手机扫码（本页底部「扫码」或手机相机）打开链接即可免输密码登录；过期/已用/无效会明确提示。生成与扫码登录都记入操作日志。注意：HTML 版数据在浏览器本地，扫码登录在同一浏览器、或已同步最新数据（数据文件/员工数据包）的设备上有效；员工换新手机需先同步数据。跨设备真扫码登录请用 EXE 版（已有扫码登录）。员工账号看不到生成卡片，只有管理员能生成。"],
-["手机端：适配与扫码","手机浏览器打开时自动适配手机比例：字号放大、按钮触控区≥44px、表格可横向滑动、卡片单列、弹窗全宽，登录页与系统页都适配。页面底部有固定工具条：「↑ 上滑」「↓ 下滑」点按平滑滚动一屏，长按可连续滚动；中间「扫码」调用手机后置摄像头扫描二维码——扫到链接（如局域网入口）会先显示链接、确认后打开；扫到扫码登录确认码（带 qrconfirm）会进入确认流程（请先用管理员账号登录，再打开确认页确认电脑端登录）；扫到普通文本可一键复制。注意：摄像头需要 https 安全环境，请用 GitHub Pages 的 https 地址打开；http 局域网地址浏览器会拦截摄像头，此时点「扫码」后在下方手动粘贴链接或确认码处理。摄像头没反应时检查浏览器是否允许了摄像头权限，或换系统浏览器打开。"],
+["手机端：适配与扫码","手机浏览器打开时自动适配手机比例：字号放大、按钮触控区≥44px、表格可横向滑动、卡片单列、弹窗全宽，登录页与系统页都适配。页面底部有固定工具条：「↑ 上滑」「↓ 下滑」点按平滑滚动一屏，长按可连续滚动；中间「扫码」调用手机后置摄像头扫描二维码；也可用双指手势：双指点按回顶部、双指上滑/下滑整屏滚动（设置里可关闭）——扫到链接（如局域网入口）会先显示链接、确认后打开；扫到扫码登录确认码（带 qrconfirm）会进入确认流程（请先用管理员账号登录，再打开确认页确认电脑端登录）；扫到普通文本可一键复制。注意：摄像头需要 https 安全环境，请用 GitHub Pages 的 https 地址打开；http 局域网地址浏览器会拦截摄像头，此时点「扫码」后在下方手动粘贴链接或确认码处理。摄像头没反应时检查浏览器是否允许了摄像头权限，或换系统浏览器打开。"],
 ["首页财务指标","首页指标面板按当前账套与月份计算：货币资金、应收账款、存货、固定资产账面价值、应付账款、应交税费、营业收入、净利润；综合税负率=销项税额/营业收入。"],
 ["联系作者","点页面底部联系作者可复制 QQ；开发者文档隐藏入口见说明。"],
 ["登录与账号","初始管理员 hecunzhen / nan•••（完整初始密码请向管理员索取）；修改密码在「设置」页（登录不再强制改密，但建议尽快修改初始密码）；员工账号由管理员在「员工」页建立。账号不区分大小写，密码可点「显示」核对。忘记管理员密码：登录页点「忘记管理员密码？重置为初始密码」，按提示输入「重置」确认（记入日志，重置后须改密）。如打开时长时间停在「正在加载账套数据」，点页面上的重新加载，或换系统浏览器打开。"],
@@ -1344,7 +1346,8 @@ function openModal(t,html){document.getElementById("modalTitle").textContent=t;
  document.getElementById("modalBody").innerHTML=html;
  document.getElementById("modal").style.display="flex"}
 function closeModal(){document.getElementById("modal").style.display="none"}
-var DEV_DOC="夏种财务 开发者文档\n版本：v0.6.3 本地多账套版（2026-12-23）\n开发进度：\n" +
+var DEV_DOC="夏种财务 开发者文档\n版本：v0.6.4 本地多账套版（2026-12-23）\n开发进度：\n" +
+"v0.6.4 双指手势（Han 2026-12-23）：手机端新增双指点按回顶部、双指上滑/下滑整屏滚动一屏（与底部滑动按钮同量 0.8 屏）；仅双指触发，单指滚动/点击/输入不受影响，输入框起手不触发；设置页「双指手势」开关默认开、本机保存。更新内容说明写入帮助中心与设置页。\n" +
 "v0.6.3 同步专业版更新（Han 2026-12-23）：①权限开关扩到 20 项真生效——原凭证审核/结账/导出/账套管理 + 新增凭证录入、凭证删除、科目管理、发票管理、税务申报、报表查看、固定资产、出纳管理、库存管理、工资管理、预算/合同/报销/审批、数据导入、备份恢复、员工管理、聊天文件、设置修改；新建员工默认全开按需取消，选中已有员工可改保存；员工登录后未勾模块导航禁用、点击弹窗提示，go 与各功能入口同步拦截；管理员全开；旧员工无新标记默认全开不锁人（员工管理除外防提权，非管理员的员工管理员不能动管理员账号、不能改自己权限）。②员工上限 200 人（文案与校验同步，管理员不计入）。③设置页员工二维码+链接不弹窗：选员工生成专属登录二维码+链接文本，可复制链接/保存图片（PNG）/重新生成，沿用一次性令牌机制，跨设备限制诚实标注。④导航核对补齐：往来账龄/库存管理/工资管理/员工管理等入口齐全、顺序合理，每项点开真实页面。⑤更新内容说明写入帮助中心与设置页。\n" +
 "v0.6.2 扫码授权登录（Han 2026-12-22 要求）：10 台电脑各绑一个员工——管理员在设置→设备绑定管理生成设备绑定码，员工电脑登录页首次绑定本机，之后显示一次性登录二维码（2 分钟过期），管理员扫码（摄像头+粘贴令牌兜底）登录管理员账号批准后员工电脑自动登录；解绑/重置绑定码、审计日志齐全。需专业版 v0.4.2 服务器。\n" +
 "v0.6.1 服务器同步（Han 2026-12-22 选定，数据以专业版服务器为中心）：设置新增服务器同步——填服务器地址+账号密码登录专业版服务器，账套列表拉取、一键下载覆盖/另存、一键上传、保存后自动上传（默认开，冲突最后上传为准并提示）、异地登录自动提示拉取；需专业版 v0.4.1 服务器（CORS+账套列表/导出接口）。\n" +
@@ -1786,7 +1789,7 @@ function vSettings(){document.getElementById("view").innerHTML=
  '<label>新密码<input id="cpNew" type="password" placeholder="至少 6 位"></label>'+
  '<label>确认新密码<input id="cpNew2" type="password" placeholder="再输入一次"></label></div>'+
  '<div id="cpMsg"></div><div class="row" style="margin-top:12px"><button class="btn2" onclick="doChangePass()">修改密码</button></div></div>'+
- srvSyncCardHtml()+qaDeviceCardHtml()+cacheSettingsCardHtml()+empQrCardHtml()+updateCard063Html()+'<div class="card"><h2>其他设置</h2><div class="row"><button class="btn2" onclick="go(\'theme\')">主题颜色与透明度</button>'+
+ srvSyncCardHtml()+qaDeviceCardHtml()+cacheSettingsCardHtml()+empQrCardHtml()+gestureCard064Html()+updateCard064Html()+'<div class="card"><h2>其他设置</h2><div class="row"><button class="btn2" onclick="go(\'theme\')">主题颜色与透明度</button>'+
  '<button class="btn2" onclick="go(\'help\')">帮助文档</button></div></div>';cacheSettingsGuide()}
 function vUsers(){if(me.role!=="admin")return alert("仅管理员可管理员工");
  var eu=editUserId?DB.users.find(function(u){return u.id===editUserId}):null;
@@ -5108,5 +5111,53 @@ function updateCard063Html(){return '<div class="card"><h2>本版更新内容 ·
  '3. 设置页员工二维码+链接（不弹窗）：选员工生成专属登录二维码与链接文本，可复制链接、保存图片、重新生成（10 分钟一次性，沿用原扫码授权机制）。<br>'+
  '4. 导航核对补齐：往来账龄、库存管理、工资管理、数据接口、员工管理等入口齐全、顺序合理，每项点开真实页面。<br>'+
  '5. 版本升 v0.6.3，更新内容说明写入帮助中心与本卡片。</p></div>'}
+/* ===== v0.6.4 双指手势（Han 2026-12-23）：双指点按回顶部 / 双指上下滑整屏滚动 ===== */
+function gesture064On(){try{return localStorage.getItem("xhcw_gesture064")!=="0"}catch(e){return true}}
+function setGesture064(on){try{localStorage.setItem("xhcw_gesture064",on?"1":"0")}catch(e){}
+ var el=document.getElementById("gesture064State");if(el)el.textContent=on?"已开启":"已关闭"}
+function gestureCard064Html(){var on=gesture064On();
+ return '<div class="card"><h2>双指手势（手机端）</h2>'+
+ '<p style="font-size:14px;line-height:1.9;margin:0 0 10px">双指点按：两根手指同时轻点屏幕，页面回顶部。双指上滑：页面向下整屏滚动一屏；双指下滑：页面向上整屏滚动一屏（与底部「↑ 上滑/↓ 下滑」按钮一致）。单指滚动、点击、输入不受影响。当前状态：<b id="gesture064State">'+(on?"已开启":"已关闭")+'</b></p>'+
+ '<div class="row"><button class="btn2" onclick="setGesture064(true)">开启双指手势</button>'+
+ '<button class="btn2" onclick="setGesture064(false)">关闭双指手势</button></div></div>'}
+function gesture064SkipTarget(t){try{while(t&&t!==document.body){var tag=(t.tagName||"").toUpperCase();
+ if(tag==="INPUT"||tag==="TEXTAREA"||tag==="SELECT"||tag==="VIDEO"||tag==="CANVAS"||t.isContentEditable)return true;
+ t=t.parentNode}}catch(e){}return false}
+var _g064=null;
+function _g064Center(ts){var x=0,y=0;for(var i=0;i<ts.length;i++){x+=ts[i].clientX;y+=ts[i].clientY}
+ return{x:x/ts.length,y:y/ts.length}}
+function _g064Start(e){if(!gesture064On()){_g064=null;return}
+ if(e.touches.length!==2){_g064=null;return}
+ if(gesture064SkipTarget(e.target)){_g064=null;return}
+ var c=_g064Center(e.touches);
+ _g064={x0:c.x,y0:c.y,t0:Date.now(),moved:0,fired:false}}
+function _g064Move(e){if(!_g064||e.touches.length!==2)return;
+ var c=_g064Center(e.touches),dx=c.x-_g064.x0,dy=c.y-_g064.y0;
+ _g064.moved=Math.max(_g064.moved,Math.abs(dx),Math.abs(dy));
+ if(_g064.fired)return;
+ if(Math.abs(dy)>=60&&Math.abs(dy)>Math.abs(dx)*1.4){
+  _g064.fired=true;
+  try{e.preventDefault()}catch(err){}
+  mobileScroll(dy<0?1:-1)}}
+function _g064End(e){if(!_g064)return;
+ if(e.touches.length>0)return;
+ var g=_g064;_g064=null;
+ if(g.fired)return;
+ if(Date.now()-g.t0<=400&&g.moved<24){
+  try{window.scrollTo({top:0,behavior:"smooth"})}catch(err){try{window.scrollTo(0,0)}catch(e2){}}}}
+function initGesture064(){if(window._g064Bound)return;window._g064Bound=true;
+ document.addEventListener("touchstart",_g064Start,{passive:true});
+ document.addEventListener("touchmove",_g064Move,{passive:false});
+ document.addEventListener("touchend",_g064End,{passive:true});
+ document.addEventListener("touchcancel",function(){_g064=null},{passive:true})}
+initGesture064();
+/* ---------- v0.6.4 更新内容说明（设置页卡片，帮助中心另有条目） ---------- */
+function updateCard064Html(){return '<div class="card"><h2>本版更新内容 · v0.6.4</h2>'+
+ '<p style="font-size:14px;line-height:1.9;margin:0">'+
+ '1. 手机端新增双指手势：双指点按回顶部；双指上滑/下滑整屏滚动一屏（与底部「↑ 上滑/↓ 下滑」按钮一致）。<br>'+
+ '2. 设置页新增「双指手势」开关，可随时关闭/开启（默认开启，本机保存）；关闭后双指恢复浏览器默认操作。<br>'+
+ '3. 单指滚动、点击、输入不受影响，输入框上起手不触发手势。<br>'+
+ '4. 版本升 v0.6.4，更新内容说明写入帮助中心与本卡片。</p></div>'}
+
 </script>
 </body></html>

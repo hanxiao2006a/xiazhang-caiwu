@@ -5,18 +5,15 @@ jobs:
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Unzip v0.9.2 src
-        shell: pwsh
-        run: Expand-Archive -Path xiazhang-exe-v092-src.zip -DestinationPath src-unzip -Force; $r='src-unzip'; if(-not (Test-Path "$r/exe")){$s=Get-ChildItem $r -Directory | Where-Object {Test-Path "$($_.FullName)/exe"} | Select-Object -First 1; if($s){$r=$s.FullName}}; Copy-Item "$r/*" '.' -Recurse -Force; Get-ChildItem exe
       - uses: actions/setup-python@v5
         with: {python-version: '3.12'}
       - run: pip install pyinstaller
       - name: Build admin
         working-directory: exe
-        run: pyinstaller --onefile --icon app.ico --name XiazhangCaiwu-Admin --add-data "ui.html;." admin_app.py
+        run: pyinstaller --onefile --icon app.ico --name XiazhangCaiwu-Admin --add-data "index.html;." --add-data "ui.html;." admin_app.py
       - name: Build employee
         working-directory: exe
-        run: pyinstaller --onefile --icon app.ico --name XiazhangCaiwu-Employee --add-data "ui.html;." employee_app.py
+        run: pyinstaller --onefile --icon app.ico --name XiazhangCaiwu-Employee --add-data "index.html;." --add-data "ui.html;." employee_app.py
       - name: Make installers
         working-directory: exe
         shell: pwsh
@@ -66,8 +63,8 @@ jobs:
       - name: Publish release
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v0.9.2-exe
-          name: 夏种财务 v0.9.2 EXE版
+          tag_name: v0.9.2
+          name: 夏种财务 v0.9.2 EXE版（服务器版）
           files: |
             exe/Output/XiazhangCaiwu-Admin-Setup.exe
             exe/Output/XiazhangCaiwu-Employee-Setup.exe

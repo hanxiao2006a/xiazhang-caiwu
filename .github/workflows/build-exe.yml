@@ -5,7 +5,7 @@ jobs:
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4
-      - run: Expand-Archive -Path xiazhang-exe-v092-src.zip -DestinationPath . -Force
+      - run: Expand-Archive -Path xiazhang-exe-v093-src.zip -DestinationPath . -Force
         shell: pwsh
       - uses: actions/setup-python@v5
         with: {python-version: '3.12'}
@@ -23,9 +23,9 @@ jobs:
           $issAdmin = @"
           [Setup]
           AppName=夏种财务管理员版
-          AppVersion=0.9.2
+          AppVersion=0.9.3
           SetupIconFile=app.ico
-          PrivilegesRequired=lowest
+          PrivilegesRequired=admin
           DefaultDirName={localappdata}\Programs\XiazhangCaiwuAdmin
           OutputBaseFilename=XiazhangCaiwu-Admin-Setup
           Compression=lzma
@@ -35,11 +35,15 @@ jobs:
           [Icons]
           Name: "{autodesktop}\夏种财务管理员版"; Filename: "{app}\XiazhangCaiwu-Admin.exe"
           Name: "{autoprograms}\夏种财务管理员版"; Filename: "{app}\XiazhangCaiwu-Admin.exe"
+          [Run]
+          Filename: "{sys}\netsh.exe"; Parameters: "advfirewall firewall add rule name=""XiazhangCaiwu-8765"" dir=in action=allow protocol=TCP localport=8765 profile=any"; Flags: runhidden waituntilterminated
+          [UninstallRun]
+          Filename: "{sys}\netsh.exe"; Parameters: "advfirewall firewall delete rule name=""XiazhangCaiwu-8765"""; Flags: runhidden waituntilterminated; RunOnceId: "DelFw8765"
           "@
           $issEmp = @"
           [Setup]
           AppName=夏种财务员工版
-          AppVersion=0.9.2
+          AppVersion=0.9.3
           SetupIconFile=app.ico
           PrivilegesRequired=lowest
           DefaultDirName={localappdata}\Programs\XiazhangCaiwuEmployee
@@ -65,8 +69,8 @@ jobs:
       - name: Publish release
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v0.9.2
-          name: 夏种财务 v0.9.2 EXE版（服务器版）
+          tag_name: v0.9.3
+          name: 夏种财务 v0.9.3 EXE版（服务器版）
           files: |
             exe/Output/XiazhangCaiwu-Admin-Setup.exe
             exe/Output/XiazhangCaiwu-Employee-Setup.exe

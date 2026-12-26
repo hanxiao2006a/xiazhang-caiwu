@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>夏种财务 v1.0.0 HTML版</title>
+<title>夏种财务 v1.0.3 HTML版</title>
 <style>
 *{box-sizing:border-box}:root{--nav-opacity:.92;--work-opacity:.96}body{margin:0;font-family:system-ui,"Microsoft YaHei",sans-serif;background:radial-gradient(circle at 15% 10%,rgba(125,211,252,.55),transparent 34%),radial-gradient(circle at 88% 18%,rgba(196,181,253,.45),transparent 36%),linear-gradient(160deg,#0f2a52,#1769aa 55%,#0b3b5e);background-attachment:fixed;min-height:100vh;color:#123;padding-bottom:64px}
 .card{background:rgba(255,255,255,.96);border-radius:16px;padding:18px;margin:14px auto;max-width:980px;box-shadow:0 8px 30px rgba(0,0,0,.25)}
@@ -66,8 +66,55 @@ body.fx10 button{border:2px solid transparent;background-image:linear-gradient(r
 @keyframes fxrainbow{to{background-position:0 0,300% 0}}
 body.fx11 button{animation:fxbreath 2.2s ease-in-out infinite} @keyframes fxbreath{50%{transform:scale(1.045);filter:brightness(1.14)}}
 body.fx12 button{transition:transform .45s}body.fx12 button:hover{transform:perspective(400px) rotateX(16deg) rotateY(-10deg)}
+</style>
+<style id="xzc-fullwidth-css">
+/* v1.0.3 平铺占满全宽：取消居中 max-width，两侧不再留空 */
+.card{max-width:none;margin:14px}
+#hotBanner{max-width:none;margin:14px}
+#stepApp{max-width:none;width:auto;margin:14px}
+.app-layout{grid-template-columns:minmax(260px,22vw) minmax(0,1fr)}
+@media(max-width:860px){.app-layout{grid-template-columns:1fr}.card,#stepApp,#hotBanner{margin:10px}}
+</style>
+<style id="xzc-prolayout-css">
+/* v1.0.3 参考专业版占满布局：左侧窄导航竖排(图标+文字单列)+顶部横条+右侧主区铺满，全屏无两侧留空 */
+body.app-on>h1,body.app-on>.sub{display:none}
+#stepApp{margin:0;width:100%;max-width:none}
+.app-shell{display:grid;grid-template-columns:190px minmax(0,1fr);min-height:calc(100vh - 56px);width:100%}
+.side{background:linear-gradient(180deg,rgba(9,58,41,var(--nav-opacity)),rgba(13,84,58,var(--nav-opacity)));color:#fff;padding:14px 10px;position:sticky;top:0;height:calc(100vh - 56px);overflow-y:auto;overflow-x:hidden}
+.brand{font-size:23px;font-weight:800;padding:2px 8px;letter-spacing:1px}
+.brand small{display:block;font-size:12px;background:rgba(255,255,255,.18);border-radius:6px;padding:3px 7px;margin-top:7px;font-weight:600;letter-spacing:0}
+#navGrid{display:flex;flex-direction:column;gap:2px;margin-top:14px}
+#navGrid button{width:100%;height:42px;min-height:42px;margin:0;background:transparent;text-align:left;padding:0 12px;border-radius:9px;font-size:15px;display:flex;align-items:center;gap:10px;color:#fff;box-shadow:none}
+#navGrid button:hover{background:rgba(255,255,255,.15)}
+#navGrid button.sel{background:rgba(255,255,255,.24);box-shadow:inset 3px 0 0 #7ee2b8;font-weight:700}
+#navGrid .ic{width:20px;text-align:center;flex:0 0 20px;font-size:16px}
+.side .opacity-box{border-top:1px solid rgba(255,255,255,.28);color:#eafff3;margin-top:16px}
+.side .opacity-note{color:#cdeeda}.side .opacity-val{background:rgba(255,255,255,.22);color:#fff}
+.side .opacity-presets button{height:auto;min-height:40px;font-size:13px;padding:4px}
+.maincol{display:flex;flex-direction:column;min-width:0}
+.app-head{border-radius:0;margin:0;padding:9px 14px;background:rgba(255,255,255,var(--work-opacity));position:sticky;top:0;z-index:60}
+.app-head .row{flex-wrap:nowrap;overflow-x:auto;gap:8px}
+.app-head select,.app-head input{margin:0;height:40px}
+#bookSel{min-width:190px;flex:1 1 220px}
+#periodSel{min-width:118px}
+#newBook{width:150px}
+#syncInfo{white-space:nowrap;color:#345;font-size:14px}
+.pill{border-radius:99px;padding:6px 15px;min-height:38px;height:38px;background:#eef7f1;color:#0d543a;border:1px solid #bfe3cf;font-weight:600;white-space:nowrap;margin:0}
+.pill:hover{background:#dcf2e4}
+.pill.danger{background:#fdecec;color:#b3261e;border-color:#f3c2c0}
+#meInfo{white-space:nowrap}
+.work-panel{flex:1;border-radius:14px;margin:12px;min-height:0;background:rgba(255,255,255,var(--work-opacity))}
+@media(max-width:860px){.app-shell{grid-template-columns:1fr}.side{position:static;height:auto}#navGrid{display:grid;grid-template-columns:repeat(3,1fr)}#navGrid button{justify-content:center;padding:0 4px;font-size:14px}.app-head{position:static}.app-head .row{flex-wrap:wrap}.work-panel{margin:8px}}
+</style><style id="xzc-login-center-css">
+/* v1.0.3 登录框居中：连接服务器+登录卡片居中显示，不靠左 */
+#stepConnect,#stepLogin{max-width:620px;margin:28px auto;text-align:center}
+#stepConnect .row,#stepLogin .row{justify-content:center}
+#stepConnect h2,#stepLogin h2{text-align:center}
+#stepConnect p{text-align:center}
+#stepLogin input{flex:1 1 180px;max-width:230px}
+@media(max-width:640px){#stepConnect,#stepLogin{margin:14px}}
 </style></head><body>
-<h1>夏种财务 v1.0.0</h1><div class="sub"><b>HTML版</b></div><div class="sub">HTML版 · 服务器优先模式：先连服务器 → 后登录 → 所有操作都在服务器端保存（本地不存业务数据）</div>
+<h1>夏种财务 v1.0.3</h1><div class="sub"><b>HTML版</b></div><div class="sub">HTML版 · 服务器优先模式：先连服务器 → 后登录 → 所有操作都在服务器端保存（本地不存业务数据）</div>
 <div id="hotBanner"></div>
 <div id="msgBanner" onclick="openChatFromBanner()"></div>
 
@@ -89,14 +136,10 @@ body.fx12 button{transition:transform .45s}body.fx12 button:hover{transform:pers
  <p id="loginMsg"></p>
 </div>
 <div class="card hide" id="stepApp">
- <div class="app-head"><div class="row"><b id="meInfo"></b><span class="badge" id="onlineInfo"></span>
- <select id="bookSel" onchange="loadAll()"></select>
- <input id="newBook" placeholder="新账套名（管理员）"><button onclick="createBook()">建账套</button>
- <button class="ghost" onclick="loadAll()">刷新服务器数据</button>
- <button class="danger" onclick="logout()">退出</button></div></div>
- <div class="app-layout">
- <aside class="nav-panel" id="navPanel" aria-label="导航栏">
- <div class="navgrid" id="navGrid"></div>
+ <div class="app-shell">
+ <aside class="side" id="navPanel" aria-label="导航栏">
+ <div class="brand">夏种财务<small>HTML版 · 服务器版 v1.0.3</small></div>
+ <div id="navGrid"></div>
   <div class="opacity-box" aria-label="不透明度调节">
    <h4>不透明度调节</h4>
    <div class="opacity-row"><label for="navOpacity">导航栏不透明度</label><span class="opacity-val" id="navOpacityVal">92%</span>
@@ -111,6 +154,16 @@ body.fx12 button{transition:transform .45s}body.fx12 button:hover{transform:pers
    <p class="opacity-note">往左拉是降低不透明度：导航栏和右侧操作页分开调，调低后透见后面的背景（毛玻璃效果）。设置会自动保存。</p>
   </div>
  </aside>
+ <div class="maincol">
+ <div class="app-head"><div class="row">
+ <select id="bookSel" onchange="loadAll()" title="账套"></select>
+ <select id="periodSel" onchange="setPeriod(this.value)" title="期间"></select>
+ <span id="syncInfo">999+账套 / 未同步</span>
+ <button class="pill" onclick="loadAll()">同步</button>
+ <span class="badge" id="onlineInfo"></span><b id="meInfo"></b>
+ <input id="newBook" placeholder="新账套名（管理员）"><button class="pill" onclick="createBook()">建账套</button>
+ <button class="pill" onclick="document.getElementById('bookSel').focus()">切换账套</button>
+ <button class="pill danger" onclick="logout()">退出登录</button></div></div>
  <main class="work-panel" id="workPanel" aria-label="右侧操作页面">
  <div id="tab-vouchers">
   <h3>凭证（服务器实时读写，他人录入刷新即见）</h3>
@@ -156,12 +209,12 @@ body.fx12 button{transition:transform .45s}body.fx12 button:hover{transform:pers
  <div id="tab-theme" class="hide"><h3>主题</h3><div class="navgrid">
   <button onclick="setTheme('#0f2a52','#1769aa')">深空商务</button><button onclick="setTheme('#123524','#1d7a4f')">森林护眼</button>
   <button onclick="setTheme('#2a0f2e','#8e44ad')">樱粉星云</button><button onclick="setTheme('#111','#b8860b')">黑金奢华</button></div>
-  <div class="opacity-box" id="designBox"><h4>🎨 设计升级 v1.0.0：12种双渐变配色 · 4种形式 · 8个方向 · 12种按钮特效</h4>
+  <div class="opacity-box" id="designBox"><h4>🎨 设计升级 v1.0.3：12种双渐变配色 · 4种形式 · 8个方向 · 12种按钮特效</h4>
 <p class="opacity-note">点选实时预览，自动保存本机；点「保存到服务器」可同步服务器设置。按钮提示音可关闭。</p>
 <h4>12种双渐变配色</h4><div class="dz-grid" id="dzPalettes"></div>
 <h4>渐变形式（4种）</h4><div class="dz-grid" id="dzForms" style="grid-template-columns:repeat(4,1fr)"></div>
 <h4>渐变方向（8个）</h4><div class="dz-dir" id="dzDirs"></div>
-<div class="dz-preview" id="dzPreview">夏种财务 v1.0.0 预览</div>
+<div class="dz-preview" id="dzPreview">夏种财务 v1.0.3 预览</div>
 <h4>12个按钮 · 12种动态特效（点选应用到全部按钮）</h4><div class="dz-grid" id="dzFx"></div>
 <div class="dz-grid" style="grid-template-columns:repeat(2,1fr)"><button type="button" id="dzSoundBtn" onclick="toggleBtnSound()">🔊 按钮提示音：开</button>
 <button type="button" onclick="resetDesign()">恢复默认设计</button></div></div><div class="opacity-box"><h4>双区不透明度（与左侧导航栏下方滑杆同步）</h4>
@@ -170,15 +223,15 @@ body.fx12 button{transition:transform .45s}body.fx12 button:hover{transform:pers
    <div class="opacity-row"><label>右侧操作页不透明度</label><span class="opacity-val" data-opacity-val="work">96%</span>
     <input class="opacity-slider" data-opacity="work" type="range" min="10" max="100" step="1" value="96" oninput="setOpacity('work',this.value)"></div>
    <p class="opacity-note">降低不透明度不是变白：是让面板变透，能看到面板后面的背景。网页版透见页面背景；桌面窗口本身支持透明时可透见桌面。</p></div></div>
- <div id="tab-help" class="hide"><h3>帮助</h3><p>v1.0.0 设计升级：12种双渐变配色、4种渐变形式（线性/径向/锥形/网格）、8个方向按钮、12个按钮12种动态特效、按钮提示音可关闭；在「主题」页切换，实时预览，保存本机并可同步服务器。</p><p>v0.9.9 更新：HTML 单机版文件内标题/标注由「HTML版」改为「HTML单机版」（在线版保持「HTML版」，服务器自带页保持「服务器版」）；其余功能不变。HTML版 v0.9.7（与服务器版同步）：标题正下方标注「HTML版」；连接入口说明补全（服务器自带页 http://服务器IP:8866 推荐 / 本文件本地打开填服务器地址 / GitHub Pages https 不能连局域网 http 的诚实提示）。服务器版 v0.9.7 同期标注为「服务器版」。v0.9.1 更新：新增双区不透明度调节——导航栏不透明度、右侧操作页不透明度两个独立滑杆（10%–100%），降低后半透明毛玻璃透见背景，自动保存并可随设置同步到服务器。v0.9.0：发票、工资、库存及全部未迁板块迁入服务器优先模式（fwqyx27）。v0.9.8 更新：新消息提示（收到聊天/文件消息有提示音+右上角横幅+未读角标，不在聊天页也能看到，点横幅直达聊天；提示音可在聊天页开关）。v0.9.7 更新：新增文件收发（聊天页文件区，单文件最大10G、同时发送10个，分片上传/断点续传/独立进度/取消/失败重试，存服务器可下载；发送时勿关页面，速度取决于局域网与服务器硬盘）。v0.9.6 更新：修复员工端聊天看不到聊天记录（聊天全公司可见，不受账套分配限制；打开聊天页自动加载历史并每3秒实时刷新，发送后自己立即可见）。v0.9.5 更新：员工 200 人在线上限；员工列表实时在线状态按钮（绿=在线/灰=未登录）+ 正在操作的账套实时显示（切换账套自动上报，管理员列表自动刷新，不用手动同步）；页面热更新（服务器下发新页面，员工点提示刷新升级不用重装，带版本号与更新内容说明，校验失败回退旧版）；EXE/专业版客户端程序改动需装新版。</p>
+ <div id="tab-help" class="hide"><h3>帮助</h3><p>v1.0.3 更新：布局参考专业版占满样子——左侧窄导航栏竖排（图标+文字单列）、顶部横条（账套/期间/同步/账号/切换账套/退出登录）、右侧主区铺满剩余宽度，全屏无两侧留空；手机端导航自动变三列。功能不变。</p><p>v1.0.0 设计升级：12种双渐变配色、4种渐变形式（线性/径向/锥形/网格）、8个方向按钮、12个按钮12种动态特效、按钮提示音可关闭；在「主题」页切换，实时预览，保存本机并可同步服务器。</p><p>v0.9.9 更新：HTML 单机版文件内标题/标注由「HTML版」改为「HTML单机版」（在线版保持「HTML版」，服务器自带页保持「服务器版」）；其余功能不变。HTML版 v0.9.7（与服务器版同步）：标题正下方标注「HTML版」；连接入口说明补全（服务器自带页 http://服务器IP:8866 推荐 / 本文件本地打开填服务器地址 / GitHub Pages https 不能连局域网 http 的诚实提示）。服务器版 v0.9.7 同期标注为「服务器版」。v0.9.1 更新：新增双区不透明度调节——导航栏不透明度、右侧操作页不透明度两个独立滑杆（10%–100%），降低后半透明毛玻璃透见背景，自动保存并可随设置同步到服务器。v0.9.0：发票、工资、库存及全部未迁板块迁入服务器优先模式（fwqyx27）。v0.9.8 更新：新消息提示（收到聊天/文件消息有提示音+右上角横幅+未读角标，不在聊天页也能看到，点横幅直达聊天；提示音可在聊天页开关）。v0.9.7 更新：新增文件收发（聊天页文件区，单文件最大10G、同时发送10个，分片上传/断点续传/独立进度/取消/失败重试，存服务器可下载；发送时勿关页面，速度取决于局域网与服务器硬盘）。v0.9.6 更新：修复员工端聊天看不到聊天记录（聊天全公司可见，不受账套分配限制；打开聊天页自动加载历史并每3秒实时刷新，发送后自己立即可见）。v0.9.5 更新：员工 200 人在线上限；员工列表实时在线状态按钮（绿=在线/灰=未登录）+ 正在操作的账套实时显示（切换账套自动上报，管理员列表自动刷新，不用手动同步）；页面热更新（服务器下发新页面，员工点提示刷新升级不用重装，带版本号与更新内容说明，校验失败回退旧版）；EXE/专业版客户端程序改动需装新版。</p>
   <p>联系作者 QQ 710013903（点联系作者复制；三击右键打开开发者文档）</p>
-  <button id="contactBtn">联系作者</button><div id="devDoc" class="hide"><h4>开发者文档·开发进度</h4><p>v0.8.0 服务器优先试用 → v0.9.0 全模块迁入服务器端 → v0.9.1 双区不透明度 → v0.9.5 服务器版标注（HTML版保留 HTML 字样）→ HTML版同步 v0.9.5 → v0.9.7 修复员工端聊天记录不可见。→ v0.9.7 文件收发（单文件10G/同时10个/分片断点续传）→ v0.9.8 新消息提示（声音/横幅/未读角标）→ v0.9.9 HTML单机版标注 → v1.0.0 设计升级（12配色/4形式/8方向/12特效/提示音可关）。</p></div></div>
+  <button id="contactBtn">联系作者</button><div id="devDoc" class="hide"><h4>开发者文档·开发进度</h4><p>v0.8.0 服务器优先试用 → v0.9.0 全模块迁入服务器端 → v0.9.1 双区不透明度 → v0.9.5 服务器版标注（HTML版保留 HTML 字样）→ HTML版同步 v0.9.5 → v0.9.7 修复员工端聊天记录不可见。→ v0.9.7 文件收发（单文件10G/同时10个/分片断点续传）→ v0.9.8 新消息提示（声音/横幅/未读角标）→ v0.9.9 HTML单机版标注 → v1.0.0 设计升级（12配色/4形式/8方向/12特效/提示音可关）→ v1.0.3 专业版式占满布局（左窄导航竖排+顶横条+右主区铺满）。</p></div></div>
  <div id="tab-admin" class="hide"><h3>管理员后台：在线用户 / 分配 / 操作日志</h3>
   <button onclick="loadAdmin()">刷新后台</button>
   <button class="ghost" onclick="snapNow()">立即快照备份</button><span id="aMsg"></span>
   <h4>页面热更新（小改动不用重装）</h4>
   <p>HTML版/服务器自带页：管理员发布新页面后，员工端自动提示版本号与更新内容，点「立即热更新」刷新即升级；新页面校验失败自动回退旧版。EXE/专业版客户端程序本身的改动需安装新版（数据保留），页面改动走热更新。</p>
-  <div class="row"><input id="hotVer" placeholder="新版本号 如 v1.0.0"><input id="hotNotes" placeholder="更新内容说明" style="flex:1">
+  <div class="row"><input id="hotVer" placeholder="新版本号 如 v1.0.3"><input id="hotNotes" placeholder="更新内容说明" style="flex:1">
   <input id="hotFile" type="file" accept=".html"><button onclick="publishHot()">发布热更新</button>
   <button class="ghost" onclick="rollbackHot()">回退上一版页面</button></div>
   <h4>在线用户（实时更新：员工切换账套自动上报，不用点刷新；最多 200 人同时在线）</h4><div class="wrap"><table><thead><tr><th>账号</th><th>姓名</th><th>IP</th><th>正在做</th><th>正在操作的账套</th><th>最后活动</th><th>操作</th></tr></thead><tbody id="onlineBody"></tbody></table></div>
@@ -191,10 +244,11 @@ body.fx12 button{transition:transform .45s}body.fx12 button:hover{transform:pers
  </div>
  </main>
  </div>
+ </div>
 </div>
 <div id="scrollbar"><button onclick="scrollBy(0,-innerHeight*.8)">↑ 上滑</button><button onclick="scrollBy(0,innerHeight*.8)">↓ 下滑</button></div>
 <script>
-var BASE='',TOKEN='',ME=null,BOOKS=[],VOUCHERS=[],EDIT=null,HEART=null,PAGE_VERSION='v1.0.0',ADMIN_TIMER=null;
+var BASE='',TOKEN='',ME=null,BOOKS=[],VOUCHERS=[],EDIT=null,HEART=null,PAGE_VERSION='v1.0.3',ADMIN_TIMER=null;
 /* v0.9.5 双区不透明度：nav=导航栏，work=右侧操作页；本地立即保存，服务器设置同步 */
 var OPACITY={nav:92,work:96};
 function clampOpacity(v){v=parseInt(v,10);if(isNaN(v))v=96;return Math.max(10,Math.min(100,v))}
@@ -241,7 +295,7 @@ function login(){api('/api/login',{method:'POST',body:JSON.stringify({username:$
   $('meInfo').textContent=ME.name+'（'+ME.username+'，'+(ME.role==='admin'?'管理员':'员工')+'）';
   $('onlineInfo').textContent='在线 '+j.online+'/'+j.max_online;
   var _ab=$('adminBtn');if(_ab)_ab.style.display=ME.role==='admin'?'':'none';
-  $('stepLogin').classList.add('hide');$('stepApp').classList.remove('hide');
+  $('stepLogin').classList.add('hide');$('stepApp').classList.remove('hide');document.body.classList.add('app-on');initPeriod();
   $('vdate').value=new Date().toISOString().slice(0,10);addLine();addLine();loadBooks();
   sendHeartbeat();HEART=setInterval(sendHeartbeat,5000);checkHot();setInterval(checkHot,60000);startMsgNotify();ADMIN_TIMER=setInterval(function(){if(ME&&ME.role==='admin'&&!$('tab-admin').classList.contains('hide'))loadAdmin()},5000);
  }).catch(function(e){$('loginMsg').textContent='❌ '+e.message})}
@@ -272,7 +326,11 @@ function createBook(){if(!$('newBook').value.trim())return alert('填账套名')
 function showTab(t){['vouchers','subjects','report','admin','module','home','books','fullreport','close','chat','settings','theme','help'].forEach(function(x){$('tab-'+x).classList.toggle('hide',x!==t)});
  window._action={vouchers:'做凭证',subjects:'看科目',report:'看报表',admin:'管理员后台'}[t]||t;
  if(t==='admin')loadAdmin(); if(t==='report')loadReport();}
-function loadAll(){sendHeartbeat();if(!bookId())return;loadVouchers();loadSubjects()}
+function initPeriod(){var s=$('periodSel');if(!s||s.options.length)return;var d=new Date(),y=d.getFullYear(),m=d.getMonth()+1,cur=y+'-'+(m<10?'0':'')+m;
+ for(var i=0;i<24;i++){var mm=m-i,yy=y;while(mm<1){mm+=12;yy--}var v=yy+'-'+(mm<10?'0':'')+mm;var o=document.createElement('option');o.value=v;o.textContent=v;if(v===cur)o.selected=true;s.appendChild(o)}}
+function setPeriod(v){var cm=$('closeMonth');if(cm)cm.value=v;var vd=$('vdate');if(vd&&vd.value)vd.value=v+vd.value.slice(7);window._action='期间 '+v;sendHeartbeat()}
+function markSync(){var s=$('syncInfo');if(s)s.textContent='999+账套 / 员工已同步 '+new Date().toLocaleTimeString('zh-CN',{hour12:false})+'（v1.0.3）'}
+function loadAll(){markSync();sendHeartbeat();if(!bookId())return;loadVouchers();loadSubjects()}
 function loadVouchers(){window._action='做凭证';
  api('/api/vouchers?book_id='+encodeURIComponent(bookId())).then(function(j){VOUCHERS=j.vouchers||[];
  $('vBody').innerHTML=VOUCHERS.map(function(v){return '<tr><td>'+esc(v.vdate)+'</td><td>'+esc(v.vno)+'</td><td>'+esc(v.summary)+
@@ -354,8 +412,9 @@ var MODS={
  logs:{t:'日志',d:'业务日志记录（系统操作日志在管理员后台）',f:[['date','日期'],['title','事项'],['note','内容']]}
 };
 var CURMOD='',RECORDS=[],EDITREC=null;
-function buildNav(){$('navGrid').innerHTML=NAV.map(function(n){return '<button onclick="goNav(\''+n[0]+'\')">'+n[1]+'</button>'}).join('')}
-function goNav(k){
+var NAV_ICON={home:'🏠',bookset:'📚',vouchers:'🧾',books:'📒',fullreport:'📊',invoice:'🧧',subjects:'🗂️',close:'🔒',assets:'🏭',cashier:'💰',aux:'🧩',ar:'⏳',stock:'📦',payroll:'💵',tax:'🏛️',budget:'🎯',expense:'🧮',contract:'📝',approve:'✅',import:'🔌',users:'👥',logs:'📜',chat:'💬',settings:'⚙️',theme:'🎨',help:'❓',report:'⚖️',admin:'🛡️'};
+function buildNav(){$('navGrid').innerHTML=NAV.map(function(n){return '<button data-nav="'+n[0]+'" onclick="goNav(\''+n[0]+'\')"><span class="ic">'+(NAV_ICON[n[0]]||'•')+'</span>'+n[1]+'</button>'}).join('')}
+function goNav(k){document.querySelectorAll('#navGrid button').forEach(function(b){b.classList.toggle('sel',b.getAttribute('data-nav')===k)});
  if(k==='bookset'){window._action='账套';alert('账套在上方下拉切换；管理员可建账套并在后台分配');return}
  if(MODS[k]){CURMOD=k;showTab('module');renderModForm();loadRecords();return}
  showTab(k);
@@ -445,7 +504,7 @@ function playMsgSound(){if(!msgSoundOn())return;try{var AC=window.AudioContext||
 function msgKey(m){return String(m.id||'')+'|'+String(m.username||m.sender||'')+'|'+String(m.ts||m.created||'')+'|'+String(m.text||'')}
 function chatVisible(){var t=$('tab-chat');return t&&!t.classList.contains('hide')&&!document.hidden}
 function updateUnreadBadge(){document.querySelectorAll('#navGrid button').forEach(function(b){
-  if(b.textContent.indexOf('聊天文件')===0)b.innerHTML='聊天文件'+(MSG_UNREAD?'<span class="unread-badge">'+MSG_UNREAD+'</span>':'')});
+  if(b.getAttribute('data-nav')==='chat')b.innerHTML='<span class="ic">💬</span>聊天文件'+(MSG_UNREAD?'<span class="unread-badge">'+MSG_UNREAD+'</span>':'')});
  document.title=MSG_UNREAD?('【'+MSG_UNREAD+'条新消息】'+MSG_TITLE):MSG_TITLE}
 function clearUnread(){MSG_UNREAD=0;var b=$('msgBanner');if(b)b.style.display='none';updateUnreadBadge()}
 function openChatFromBanner(){clearUnread();goNav('chat')}

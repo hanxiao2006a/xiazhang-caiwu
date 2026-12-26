@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>夏种财务 v0.9.2 HTML版</title>
+<title>夏种财务 v0.9.3 HTML版</title>
 <style>
 *{box-sizing:border-box}:root{--nav-opacity:.92;--work-opacity:.96}body{margin:0;font-family:system-ui,"Microsoft YaHei",sans-serif;background:radial-gradient(circle at 15% 10%,rgba(125,211,252,.55),transparent 34%),radial-gradient(circle at 88% 18%,rgba(196,181,253,.45),transparent 36%),linear-gradient(160deg,#0f2a52,#1769aa 55%,#0b3b5e);background-attachment:fixed;min-height:100vh;color:#123;padding-bottom:64px}
 .card{background:rgba(255,255,255,.96);border-radius:16px;padding:18px;margin:14px auto;max-width:980px;box-shadow:0 8px 30px rgba(0,0,0,.25)}
@@ -14,7 +14,7 @@ button.danger{background:#c0392b}table{width:100%;border-collapse:collapse}td,th
 #scrollbar{position:fixed;bottom:0;left:0;right:0;display:flex;gap:8px;padding:8px;background:rgba(15,42,82,.92)}
 #scrollbar button{flex:1}.navgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.navgrid button{width:100%;height:48px;margin:0}@media(max-width:640px){.navgrid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:640px){input,select,button{width:100%}.row>*{flex:1 1 100%}}
-/* v0.9.2 双区不透明度：导航栏与右侧操作页各自独立，半透明毛玻璃透见页面背景/桌面背景层 */
+/* v0.9.3 双区不透明度：导航栏与右侧操作页各自独立，半透明毛玻璃透见页面背景/桌面背景层 */
 #stepApp{max-width:1280px;background:transparent;box-shadow:none;padding:0}
 .app-head,.nav-panel,.work-panel{border:1px solid rgba(255,255,255,.55);border-radius:16px;box-shadow:0 8px 30px rgba(0,0,0,.25);backdrop-filter:blur(14px) saturate(1.25);-webkit-backdrop-filter:blur(14px) saturate(1.25)}
 .app-head{background:rgba(255,255,255,.96);padding:14px 18px;margin-bottom:14px}
@@ -32,7 +32,7 @@ button.danger{background:#c0392b}table{width:100%;border-collapse:collapse}td,th
 @media(max-width:640px){#navGrid{grid-template-columns:repeat(2,1fr)}#navGrid button{background:rgba(23,105,170,calc(.45 + .55*var(--nav-opacity)))}.work-panel input,.work-panel select{background:rgba(255,255,255,.78)}.work-panel{padding:14px}}
 
 </style></head><body>
-<h1>夏种财务 v0.9.2</h1><div class="sub"><b>HTML版</b></div><div class="sub">HTML版 · 服务器优先模式：先连服务器 → 后登录 → 所有操作都在服务器端保存（本地不存业务数据）</div>
+<h1>夏种财务 v0.9.3</h1><div class="sub"><b>HTML版</b></div><div class="sub">HTML版 · 服务器优先模式：先连服务器 → 后登录 → 所有操作都在服务器端保存（本地不存业务数据）</div>
 <div class="card" id="stepConnect">
  <h2>① 连接服务器</h2>
  <p><b>HTML版连接说明（先连服务器，后登录）：</b></p>
@@ -120,9 +120,9 @@ button.danger{background:#c0392b}table{width:100%;border-collapse:collapse}td,th
    <div class="opacity-row"><label>右侧操作页不透明度</label><span class="opacity-val" data-opacity-val="work">96%</span>
     <input class="opacity-slider" data-opacity="work" type="range" min="10" max="100" step="1" value="96" oninput="setOpacity('work',this.value)"></div>
    <p class="opacity-note">降低不透明度不是变白：是让面板变透，能看到面板后面的背景。网页版透见页面背景；桌面窗口本身支持透明时可透见桌面。</p></div></div>
- <div id="tab-help" class="hide"><h3>帮助</h3><p>HTML版 v0.9.2（与服务器版同步）：标题正下方标注「HTML版」；连接入口说明补全（服务器自带页 http://服务器IP:8866 推荐 / 本文件本地打开填服务器地址 / GitHub Pages https 不能连局域网 http 的诚实提示）。服务器版 v0.9.2 同期标注为「服务器版」。v0.9.1 更新：新增双区不透明度调节——导航栏不透明度、右侧操作页不透明度两个独立滑杆（10%–100%），降低后半透明毛玻璃透见背景，自动保存并可随设置同步到服务器。v0.9.0：发票、工资、库存及全部未迁板块迁入服务器优先模式（fwqyx27）。</p>
+ <div id="tab-help" class="hide"><h3>帮助</h3><p>HTML版 v0.9.3（与服务器版同步）：标题正下方标注「HTML版」；连接入口说明补全（服务器自带页 http://服务器IP:8866 推荐 / 本文件本地打开填服务器地址 / GitHub Pages https 不能连局域网 http 的诚实提示）。服务器版 v0.9.3 同期标注为「服务器版」。v0.9.1 更新：新增双区不透明度调节——导航栏不透明度、右侧操作页不透明度两个独立滑杆（10%–100%），降低后半透明毛玻璃透见背景，自动保存并可随设置同步到服务器。v0.9.0：发票、工资、库存及全部未迁板块迁入服务器优先模式（fwqyx27）。</p>
   <p>联系作者 QQ 710013903（点联系作者复制；三击右键打开开发者文档）</p>
-  <button id="contactBtn">联系作者</button><div id="devDoc" class="hide"><h4>开发者文档·开发进度</h4><p>v0.8.0 服务器优先试用 → v0.9.0 全模块迁入服务器端 → v0.9.1 双区不透明度 → v0.9.2 服务器版标注（HTML版保留 HTML 字样）→ HTML版同步 v0.9.2（旧单机逻辑改为服务器优先客户端）。</p></div></div>
+  <button id="contactBtn">联系作者</button><div id="devDoc" class="hide"><h4>开发者文档·开发进度</h4><p>v0.8.0 服务器优先试用 → v0.9.0 全模块迁入服务器端 → v0.9.1 双区不透明度 → v0.9.3 服务器版标注（HTML版保留 HTML 字样）→ HTML版同步 v0.9.3（旧单机逻辑改为服务器优先客户端）。</p></div></div>
  <div id="tab-admin" class="hide"><h3>管理员后台：在线用户 / 分配 / 操作日志</h3>
   <button onclick="loadAdmin()">刷新后台</button>
   <button class="ghost" onclick="snapNow()">立即快照备份</button><span id="aMsg"></span>
@@ -140,7 +140,7 @@ button.danger{background:#c0392b}table{width:100%;border-collapse:collapse}td,th
 <div id="scrollbar"><button onclick="scrollBy(0,-innerHeight*.8)">↑ 上滑</button><button onclick="scrollBy(0,innerHeight*.8)">↓ 下滑</button></div>
 <script>
 var BASE='',TOKEN='',ME=null,BOOKS=[],VOUCHERS=[],EDIT=null,HEART=null;
-/* v0.9.2 双区不透明度：nav=导航栏，work=右侧操作页；本地立即保存，服务器设置同步 */
+/* v0.9.3 双区不透明度：nav=导航栏，work=右侧操作页；本地立即保存，服务器设置同步 */
 var OPACITY={nav:92,work:96};
 function clampOpacity(v){v=parseInt(v,10);if(isNaN(v))v=96;return Math.max(10,Math.min(100,v))}
 function applyOpacity(){
@@ -177,7 +177,7 @@ function connect(){BASE=$('srv').value.trim().replace(/\/$/,'');
   localStorage.setItem('xzc_server',BASE);
   $('connMsg').textContent='✅ 已连接 '+j.app+' '+j.version+'，在线 '+j.online+'/'+j.max_online+' 人，服务器时间 '+j.server_time;
   $('stepConnect').classList.add('hide');$('stepLogin').classList.remove('hide');
- }).catch(function(e){$('connMsg').textContent='❌ 连接失败：'+e.message+'。检查服务器是否开机、地址端口（专业版8866/EXE版8765）、同一局域网。'})}
+ }).catch(function(e){$('connMsg').textContent='❌ 连接失败：'+e.message+'。请按顺序检查：①服务器电脑已启动且窗口没关；②地址端口填对（专业版8866/EXE版8765，IP是服务器电脑的局域网IP）；③两台同一WiFi/局域网；④服务器电脑防火墙放行：右键管理员版「以管理员身份运行」一次自动放行，或防火墙入站规则放行TCP 8765/8866；⑤服务器网络改专用：设置→网络→WLAN→网络配置文件类型→专用。'})}
 function backConnect(){$('stepLogin').classList.add('hide');$('stepConnect').classList.remove('hide')}
 function login(){api('/api/login',{method:'POST',body:JSON.stringify({username:$('user').value.trim(),password:$('pass').value})})
  .then(function(j){if(!j.ok){$('loginMsg').textContent='❌ '+j.err;return}

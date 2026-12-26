@@ -5,7 +5,9 @@ jobs:
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4
-      - run: Expand-Archive -Path xiazhang-exe-v100-src.zip -DestinationPath . -Force
+      - run: Expand-Archive -Path xiazhang-exe-v103-src.zip -DestinationPath exe -Force
+        shell: pwsh
+      - run: Get-ChildItem exe; if(-not (Test-Path exe/index.html)){throw 'exe/index.html missing'}
         shell: pwsh
       - uses: actions/setup-python@v5
         with: {python-version: '3.12'}
@@ -23,7 +25,7 @@ jobs:
           $issAdmin = @"
           [Setup]
           AppName=夏种财务管理员版
-          AppVersion=1.0.0
+          AppVersion=1.0.3
           SetupIconFile=app.ico
           PrivilegesRequired=admin
           DefaultDirName={localappdata}\Programs\XiazhangCaiwuAdmin
@@ -43,7 +45,7 @@ jobs:
           $issEmp = @"
           [Setup]
           AppName=夏种财务员工版
-          AppVersion=1.0.0
+          AppVersion=1.0.3
           SetupIconFile=app.ico
           PrivilegesRequired=lowest
           DefaultDirName={localappdata}\Programs\XiazhangCaiwuEmployee
@@ -69,8 +71,8 @@ jobs:
       - name: Publish release
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.0.0
-          name: 夏种财务 v1.0.0 EXE版（服务器版）
+          tag_name: v1.0.3
+          name: 夏种财务 v1.0.3 EXE版（服务器版）
           files: |
             exe/Output/XiazhangCaiwu-Admin-Setup.exe
             exe/Output/XiazhangCaiwu-Employee-Setup.exe

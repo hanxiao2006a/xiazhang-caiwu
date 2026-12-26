@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>夏种财务 v0.9.5 HTML版</title>
+<title>夏种财务 v0.9.7 HTML版</title>
 <style>
 *{box-sizing:border-box}:root{--nav-opacity:.92;--work-opacity:.96}body{margin:0;font-family:system-ui,"Microsoft YaHei",sans-serif;background:radial-gradient(circle at 15% 10%,rgba(125,211,252,.55),transparent 34%),radial-gradient(circle at 88% 18%,rgba(196,181,253,.45),transparent 36%),linear-gradient(160deg,#0f2a52,#1769aa 55%,#0b3b5e);background-attachment:fixed;min-height:100vh;color:#123;padding-bottom:64px}
 .card{background:rgba(255,255,255,.96);border-radius:16px;padding:18px;margin:14px auto;max-width:980px;box-shadow:0 8px 30px rgba(0,0,0,.25)}
@@ -34,7 +34,7 @@ button.danger{background:#c0392b}table{width:100%;border-collapse:collapse}td,th
 @media(max-width:640px){#navGrid{grid-template-columns:repeat(2,1fr)}#navGrid button{background:rgba(23,105,170,calc(.45 + .55*var(--nav-opacity)))}.work-panel input,.work-panel select{background:rgba(255,255,255,.78)}.work-panel{padding:14px}}
 
 </style></head><body>
-<h1>夏种财务 v0.9.5</h1><div class="sub"><b>HTML版</b></div><div class="sub">HTML版 · 服务器优先模式：先连服务器 → 后登录 → 所有操作都在服务器端保存（本地不存业务数据）</div>
+<h1>夏种财务 v0.9.7</h1><div class="sub"><b>HTML版</b></div><div class="sub">HTML版 · 服务器优先模式：先连服务器 → 后登录 → 所有操作都在服务器端保存（本地不存业务数据）</div>
 <div id="hotBanner"></div>
 <div class="card" id="stepConnect">
  <h2>① 连接服务器</h2>
@@ -109,8 +109,12 @@ button.danger{background:#c0392b}table{width:100%;border-collapse:collapse}td,th
   <div class="row"><button onclick="loadFull()">刷新报表</button><button class="ghost" onclick="window.print()">打印</button></div></div>
  <div id="tab-close" class="hide"><h3>结账</h3><div class="row"><input id="closeMonth" type="month">
   <button onclick="doClose(false)">结账锁定</button><button class="ghost" onclick="doClose(true)">反结账</button></div><div id="closedBox"></div></div>
- <div id="tab-chat" class="hide"><h3>聊天文件（服务器聊天，文件走凭证/记录附件说明）</h3><div id="chatBox" style="max-height:300px;overflow:auto"></div>
-  <div class="row"><input id="chatText" placeholder="输入消息" style="flex:1"><button onclick="sendChat()">发送</button><button class="ghost" onclick="loadChat()">刷新</button></div></div>
+ <div id="tab-chat" class="hide"><h3>聊天文件（服务器聊天 + 文件收发：单文件最大10G，同时发送10个）</h3><div id="chatBox" style="max-height:300px;overflow:auto"></div>
+  <div class="row"><input id="chatText" placeholder="输入消息" style="flex:1"><button onclick="sendChat()">发送</button><button class="ghost" onclick="loadChat()">刷新</button></div>
+  <h4>文件收发（存服务器，员工/管理员都可下载）</h4>
+  <div class="row"><input id="filePick" type="file" multiple style="flex:1"><button onclick="sendFiles()">发送文件</button><button class="ghost" onclick="loadFiles()">刷新文件区</button></div>
+  <p style="color:#64748b">单个文件最大 10G，可同时发送 10 个（多选超过10个的排队等候）；分片上传、断点续传（中断后重选同一文件继续）、每文件独立进度可取消/失败重试。诚实提醒：发送时浏览器页不要关；速度取决于局域网和服务器硬盘，10G 文件需要较长时间；服务器硬盘空间不足会失败。</p>
+  <div id="upBox"></div><div id="fileBox"></div></div>
  <div id="tab-settings" class="hide"><h3>设置（存服务器）</h3>
   <div class="row"><label>税率%<input id="setTax" type="number" step="0.1"></label><label>公司名<input id="setCompany"></label>
   <button onclick="saveSettings()">保存到服务器</button></div><p>服务器地址、200人上限、快照在服务器端配置；管理员后台可立即快照。</p></div>
@@ -123,15 +127,15 @@ button.danger{background:#c0392b}table{width:100%;border-collapse:collapse}td,th
    <div class="opacity-row"><label>右侧操作页不透明度</label><span class="opacity-val" data-opacity-val="work">96%</span>
     <input class="opacity-slider" data-opacity="work" type="range" min="10" max="100" step="1" value="96" oninput="setOpacity('work',this.value)"></div>
    <p class="opacity-note">降低不透明度不是变白：是让面板变透，能看到面板后面的背景。网页版透见页面背景；桌面窗口本身支持透明时可透见桌面。</p></div></div>
- <div id="tab-help" class="hide"><h3>帮助</h3><p>HTML版 v0.9.5（与服务器版同步）：标题正下方标注「HTML版」；连接入口说明补全（服务器自带页 http://服务器IP:8866 推荐 / 本文件本地打开填服务器地址 / GitHub Pages https 不能连局域网 http 的诚实提示）。服务器版 v0.9.5 同期标注为「服务器版」。v0.9.1 更新：新增双区不透明度调节——导航栏不透明度、右侧操作页不透明度两个独立滑杆（10%–100%），降低后半透明毛玻璃透见背景，自动保存并可随设置同步到服务器。v0.9.0：发票、工资、库存及全部未迁板块迁入服务器优先模式（fwqyx27）。v0.9.5 更新：员工 200 人在线上限；员工列表实时在线状态按钮（绿=在线/灰=未登录）+ 正在操作的账套实时显示（切换账套自动上报，管理员列表自动刷新，不用手动同步）；页面热更新（服务器下发新页面，员工点提示刷新升级不用重装，带版本号与更新内容说明，校验失败回退旧版）；EXE/专业版客户端程序改动需装新版。</p>
+ <div id="tab-help" class="hide"><h3>帮助</h3><p>HTML版 v0.9.7（与服务器版同步）：标题正下方标注「HTML版」；连接入口说明补全（服务器自带页 http://服务器IP:8866 推荐 / 本文件本地打开填服务器地址 / GitHub Pages https 不能连局域网 http 的诚实提示）。服务器版 v0.9.7 同期标注为「服务器版」。v0.9.1 更新：新增双区不透明度调节——导航栏不透明度、右侧操作页不透明度两个独立滑杆（10%–100%），降低后半透明毛玻璃透见背景，自动保存并可随设置同步到服务器。v0.9.0：发票、工资、库存及全部未迁板块迁入服务器优先模式（fwqyx27）。v0.9.7 更新：新增文件收发（聊天页文件区，单文件最大10G、同时发送10个，分片上传/断点续传/独立进度/取消/失败重试，存服务器可下载；发送时勿关页面，速度取决于局域网与服务器硬盘）。v0.9.6 更新：修复员工端聊天看不到聊天记录（聊天全公司可见，不受账套分配限制；打开聊天页自动加载历史并每3秒实时刷新，发送后自己立即可见）。v0.9.5 更新：员工 200 人在线上限；员工列表实时在线状态按钮（绿=在线/灰=未登录）+ 正在操作的账套实时显示（切换账套自动上报，管理员列表自动刷新，不用手动同步）；页面热更新（服务器下发新页面，员工点提示刷新升级不用重装，带版本号与更新内容说明，校验失败回退旧版）；EXE/专业版客户端程序改动需装新版。</p>
   <p>联系作者 QQ 710013903（点联系作者复制；三击右键打开开发者文档）</p>
-  <button id="contactBtn">联系作者</button><div id="devDoc" class="hide"><h4>开发者文档·开发进度</h4><p>v0.8.0 服务器优先试用 → v0.9.0 全模块迁入服务器端 → v0.9.1 双区不透明度 → v0.9.5 服务器版标注（HTML版保留 HTML 字样）→ HTML版同步 v0.9.5（旧单机逻辑改为服务器优先客户端）。</p></div></div>
+  <button id="contactBtn">联系作者</button><div id="devDoc" class="hide"><h4>开发者文档·开发进度</h4><p>v0.8.0 服务器优先试用 → v0.9.0 全模块迁入服务器端 → v0.9.1 双区不透明度 → v0.9.5 服务器版标注（HTML版保留 HTML 字样）→ HTML版同步 v0.9.5 → v0.9.7 修复员工端聊天记录不可见。→ v0.9.7 文件收发（单文件10G/同时10个/分片断点续传）。</p></div></div>
  <div id="tab-admin" class="hide"><h3>管理员后台：在线用户 / 分配 / 操作日志</h3>
   <button onclick="loadAdmin()">刷新后台</button>
   <button class="ghost" onclick="snapNow()">立即快照备份</button><span id="aMsg"></span>
   <h4>页面热更新（小改动不用重装）</h4>
   <p>HTML版/服务器自带页：管理员发布新页面后，员工端自动提示版本号与更新内容，点「立即热更新」刷新即升级；新页面校验失败自动回退旧版。EXE/专业版客户端程序本身的改动需安装新版（数据保留），页面改动走热更新。</p>
-  <div class="row"><input id="hotVer" placeholder="新版本号 如 v0.9.6"><input id="hotNotes" placeholder="更新内容说明" style="flex:1">
+  <div class="row"><input id="hotVer" placeholder="新版本号 如 v0.9.7"><input id="hotNotes" placeholder="更新内容说明" style="flex:1">
   <input id="hotFile" type="file" accept=".html"><button onclick="publishHot()">发布热更新</button>
   <button class="ghost" onclick="rollbackHot()">回退上一版页面</button></div>
   <h4>在线用户（实时更新：员工切换账套自动上报，不用点刷新；最多 200 人同时在线）</h4><div class="wrap"><table><thead><tr><th>账号</th><th>姓名</th><th>IP</th><th>正在做</th><th>正在操作的账套</th><th>最后活动</th><th>操作</th></tr></thead><tbody id="onlineBody"></tbody></table></div>
@@ -147,7 +151,7 @@ button.danger{background:#c0392b}table{width:100%;border-collapse:collapse}td,th
 </div>
 <div id="scrollbar"><button onclick="scrollBy(0,-innerHeight*.8)">↑ 上滑</button><button onclick="scrollBy(0,innerHeight*.8)">↓ 下滑</button></div>
 <script>
-var BASE='',TOKEN='',ME=null,BOOKS=[],VOUCHERS=[],EDIT=null,HEART=null,PAGE_VERSION='v0.9.5',ADMIN_TIMER=null;
+var BASE='',TOKEN='',ME=null,BOOKS=[],VOUCHERS=[],EDIT=null,HEART=null,PAGE_VERSION='v0.9.7',ADMIN_TIMER=null;
 /* v0.9.5 双区不透明度：nav=导航栏，work=右侧操作页；本地立即保存，服务器设置同步 */
 var OPACITY={nav:92,work:96};
 function clampOpacity(v){v=parseInt(v,10);if(isNaN(v))v=96;return Math.max(10,Math.min(100,v))}
@@ -313,7 +317,7 @@ function goNav(k){
  if(MODS[k]){CURMOD=k;showTab('module');renderModForm();loadRecords();return}
  showTab(k);
  if(k==='home')loadHome(); if(k==='books')loadBooksTab(); if(k==='fullreport')loadFull();
- if(k==='close')loadClosed(); if(k==='chat')loadChat(); if(k==='settings')loadSettings();
+ if(k==='close')loadClosed(); if(k==='chat')startChatAuto(); if(k==='settings')loadSettings();
 }
 function renderModForm(){var m=MODS[CURMOD];$('modTitle').textContent=m.t+'（服务器端）';$('modDesc').textContent=m.d;
  $('modForm').innerHTML=m.f.map(function(f){return '<label>'+f[1]+'<input id="mf-'+f[0]+'" '+(f[2]?'type="'+f[2]+'"':'')+'></label>'}).join('');
@@ -355,10 +359,25 @@ function loadClosed(){api('/api/closed?book_id='+encodeURIComponent(bookId())).t
  $('closedBox').innerHTML='已结账月份：'+((j.closed||[]).map(function(x){return x.month+'（'+x.closed_by+'）'}).join('、')||'无')})}
 function doClose(reopen){var m=$('closeMonth').value;if(!m)return alert('选月份');
  api(reopen?'/api/reopen':'/api/close',{method:'POST',body:JSON.stringify({book_id:bookId(),month:m})}).then(function(j){if(!j.ok)alert(j.err);loadClosed()})}
-function loadChat(){api('/api/chat?book_id='+encodeURIComponent(bookId())).then(function(j){
- $('chatBox').innerHTML=(j.messages||[]).map(function(m){return '<p><b>'+esc(m.username)+'</b> '+esc(m.ts)+'<br>'+esc(m.text)+'</p>'}).join('')})}
-function sendChat(){api('/api/chat/send',{method:'POST',body:JSON.stringify({book_id:bookId(),text:$('chatText').value})}).then(function(j){if(!j.ok)alert(j.err);$('chatText').value='';loadChat()})}
-function loadSettings(){api('/api/settings?book_id='+encodeURIComponent(bookId())).then(function(j){$('setTax').value=j.settings.taxRate||'';$('setCompany').value=j.settings.company||'';if(j.settings.navOpacity!==undefined||j.settings.workOpacity!==undefined){if(j.settings.navOpacity!==undefined)OPACITY.nav=clampOpacity(j.settings.navOpacity);if(j.settings.workOpacity!==undefined)OPACITY.work=clampOpacity(j.settings.workOpacity);applyOpacity();try{localStorage.setItem('xzc_nav_opacity',OPACITY.nav);localStorage.setItem('xzc_work_opacity',OPACITY.work)}catch(e){}}})}
+var CHAT_TIMER=null;
+function renderChat(msgs){var box=$('chatBox');var nearBottom=box.scrollHeight-box.scrollTop-box.clientHeight<80;
+ box.innerHTML=msgs.length?msgs.map(function(m){var who=m.name||m.sender_name||m.username||m.sender||'';var when=String(m.ts||m.created||'').replace('T',' ').slice(0,19);
+  return '<p><b>'+esc(who)+'</b> <span style="color:#64748b">'+esc(when)+'</span><br>'+esc(m.text)+'</p>'}).join('')
+  :'<p style="color:#64748b">暂无聊天记录，在下方输入消息发送。</p>';
+ if(nearBottom)box.scrollTop=box.scrollHeight}
+function loadChat(){/* v0.9.7 员工端聊天修复：兼容专业版(/api/chat/list,sender_name/created)与服务器版(/api/chat,username/ts)两种接口字段 */
+ api('/api/chat').then(function(j){
+  if(j&&j.ok&&j.messages)return renderChat(j.messages);
+  return api('/api/chat/list').then(function(j2){
+   if(j2&&j2.ok&&j2.messages)return renderChat(j2.messages);
+   $('chatBox').innerHTML='<p style="color:#b91c1c">聊天记录加载失败：'+esc((j2&&j2.err)||(j&&j.err)||'服务器无响应')+'，点「刷新」重试。</p>'})})
+ .catch(function(e){$('chatBox').innerHTML='<p style="color:#b91c1c">聊天记录加载失败：'+esc(e.message)+'，请确认已连接服务器后点「刷新」。</p>'})}
+function startChatAuto(){loadChat();loadFiles();if(CHAT_TIMER)clearInterval(CHAT_TIMER);
+ CHAT_TIMER=setInterval(function(){if(!$('tab-chat').classList.contains('hide')){loadChat();loadFiles()}},3000)}
+function sendChat(){var txt=$('chatText').value.trim();if(!txt)return;
+ api('/api/chat/send',{method:'POST',body:JSON.stringify({book_id:bookId(),text:txt})})
+ .then(function(j){if(!j.ok)return alert(j.err||'发送失败');$('chatText').value='';loadChat()})
+ .catch(function(e){alert('发送失败：'+e.message)})}
 function saveSettings(){api('/api/settings/save',{method:'POST',body:JSON.stringify({book_id:bookId(),settings:{taxRate:$('setTax').value,company:$('setCompany').value,navOpacity:OPACITY.nav,workOpacity:OPACITY.work}})})
  .then(function(j){alert(j.ok?'已保存到服务器':j.err)})}
 function setTheme(a,b){document.body.style.background='linear-gradient(160deg,'+a+','+b+')';localStorage.setItem('xzc_theme',a+'|'+b)}
@@ -367,4 +386,51 @@ function setTheme(a,b){document.body.style.background='linear-gradient(160deg,'+
  buildNav();
  var cb=$('contactBtn');if(cb){cb.onclick=function(){navigator.clipboard&&navigator.clipboard.writeText('710013903');alert('QQ 710013903 已复制')};
   var n=0;cb.oncontextmenu=function(e){e.preventDefault();if(++n>=3){$('devDoc').classList.remove('hide');n=0}}}})();
+
+/* v0.9.7 文件收发：单文件最大10G、同时10个、分片/断点续传/独立进度/取消/重试 */
+var MAX_FILE=10*1024*1024*1024,MAX_PAR=10,UPQ=[],UPRUN=0,UPSEQ=0;
+function fmtSize(n){n=+n||0;var u=['B','KB','MB','GB'];for(var i=0;i<4;i++){if(n<1024||i===3)return (Math.round(n*10)/10)+u[i];n/=1024}}
+function sendFiles(){var inp=$('filePick'),fs=[].slice.call(inp.files||[]);if(!fs.length)return alert('请先选择文件（可多选）');
+ fs.forEach(function(f){if(f.size>MAX_FILE){alert('「'+f.name+'」'+fmtSize(f.size)+' 超过单个最大 10G 上限，不能发送');return}
+  var t={seq:++UPSEQ,file:f,status:'排队中',pct:0,id:'',cancel:false};UPQ.push(t);renderUp()});
+ inp.value='';pumpUp()}
+function pumpUp(){while(UPRUN<MAX_PAR){var t=UPQ.filter(function(x){return x.status==='排队中'})[0];if(!t)break;
+  t.status='发送中';UPRUN++;renderUp();uploadOne(t).then(function(){UPRUN--;pumpUp()})}}
+function renderUp(){$('upBox').innerHTML=UPQ.map(function(t){return '<div style="border:1px solid #cbd5e1;border-radius:8px;padding:6px;margin:4px 0">'
+ +esc(t.file.name)+'（'+fmtSize(t.file.size)+'） '+esc(t.status)+' '+t.pct+'%'
+ +'<div style="height:8px;background:#e2e8f0;border-radius:4px"><div style="height:8px;border-radius:4px;background:#1769aa;width:'+t.pct+'%"></div></div>'
+ +(t.status==='发送中'||t.status==='排队中'?'<button class="ghost" onclick="cancelUp('+t.seq+')">取消</button>':'')
+ +(t.status.indexOf('失败')===0?'<button onclick="retryUp('+t.seq+')">重试（断点续传）</button>':'')+'</div>'}).join('')}
+function cancelUp(seq){var t=UPQ.filter(function(x){return x.seq===seq})[0];if(!t)return;t.cancel=true;
+ if(t.id)api('/api/files/cancel',{method:'POST',body:JSON.stringify({id:t.id})}).catch(function(){});
+ t.status='已取消';renderUp()}
+function retryUp(seq){var t=UPQ.filter(function(x){return x.seq===seq})[0];if(!t)return;t.cancel=false;t.status='排队中';renderUp();pumpUp()}
+function uploadOne(t){var f=t.file,fp=f.name+'|'+f.size+'|'+f.lastModified;
+ return api('/api/files/init',{method:'POST',body:JSON.stringify({name:f.name,size:f.size,fingerprint:fp})}).then(function(j){
+  if(!j.ok)throw new Error(j.err||'服务器拒绝');
+  t.id=j.id;var cs=j.chunk_size||4*1024*1024,total=f.size?Math.ceil(f.size/cs):0,done={};
+  (j.received||[]).forEach(function(i){done[i]=1});
+  var sent=Object.keys(done).length;
+  t.pct=total?Math.round(sent/total*100):100;renderUp();
+  var chain=Promise.resolve();
+  for(var i=0;i<total;i++){(function(idx){if(done[idx])return;
+   chain=chain.then(function(){if(t.cancel)throw new Error('已取消');
+    var blob=f.slice(idx*cs,Math.min(f.size,(idx+1)*cs)),tryN=0;
+    function attempt(){return fetch(BASE+'/api/files/chunk?id='+encodeURIComponent(t.id)+'&index='+idx,
+      {method:'POST',headers:{'X-Token':TOKEN,'Content-Type':'application/octet-stream'},body:blob})
+      .then(function(r){return r.json()}).then(function(cj){if(!cj.ok)throw new Error(cj.err||'分片失败')})
+      .catch(function(e){if(t.cancel)throw e;if(++tryN<3)return attempt();throw e})}
+    return attempt().then(function(){sent++;t.pct=Math.round(sent/total*100);renderUp()})})})(i)}
+  return chain.then(function(){if(t.cancel)throw new Error('已取消');
+   return api('/api/files/complete',{method:'POST',body:JSON.stringify({id:t.id})})})
+   .then(function(cj){if(!cj.ok)throw new Error(cj.err||'完成失败');
+    t.status='✅ 已发送';t.pct=100;renderUp();loadFiles();loadChat()});
+ }).catch(function(e){if(t.status!=='已取消'){t.status='失败：'+e.message;renderUp()}})}
+function loadFiles(){api('/api/files').then(function(j){if(!j.ok){$('fileBox').innerHTML='<p style="color:#b91c1c">文件区加载失败：'+esc(j.err||'')+'</p>';return}
+ $('fileBox').innerHTML=(j.files&&j.files.length)?j.files.map(function(f){return '<div style="border:1px solid #cbd5e1;border-radius:8px;padding:6px;margin:4px 0">📎 '
+  +esc(f.name)+'（'+fmtSize(f.size)+'） 发送者 '+esc(f.sender_name||f.sender)+' '+esc(f.created)+' 下载'+(f.downloads||0)+'次 '
+  +'<a href="'+BASE+'/api/files/download?id='+encodeURIComponent(f.id)+'&token='+encodeURIComponent(TOKEN)+'">下载</a></div>'}).join('')
+  :'<p style="color:#64748b">暂无文件，在上方选择文件发送。</p>'})
+ .catch(function(e){$('fileBox').innerHTML='<p style="color:#b91c1c">文件区加载失败：'+esc(e.message)+'</p>'})}
+
 </script></body></html>

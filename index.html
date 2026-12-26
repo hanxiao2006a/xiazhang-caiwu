@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>夏种财务 v0.9.7 HTML版</title>
+<title>夏种财务 v1.0.0 HTML版</title>
 <style>
 *{box-sizing:border-box}:root{--nav-opacity:.92;--work-opacity:.96}body{margin:0;font-family:system-ui,"Microsoft YaHei",sans-serif;background:radial-gradient(circle at 15% 10%,rgba(125,211,252,.55),transparent 34%),radial-gradient(circle at 88% 18%,rgba(196,181,253,.45),transparent 36%),linear-gradient(160deg,#0f2a52,#1769aa 55%,#0b3b5e);background-attachment:fixed;min-height:100vh;color:#123;padding-bottom:64px}
 .card{background:rgba(255,255,255,.96);border-radius:16px;padding:18px;margin:14px auto;max-width:980px;box-shadow:0 8px 30px rgba(0,0,0,.25)}
@@ -36,8 +36,38 @@ button.danger{background:#c0392b}table{width:100%;border-collapse:collapse}td,th
 
 #msgBanner{display:none;position:fixed;top:14px;right:14px;z-index:9999;max-width:min(380px,92vw);background:#fff;border:3px solid #e6a817;border-radius:14px;box-shadow:0 12px 36px rgba(0,0,0,.35);padding:14px 16px;cursor:pointer;color:#123}
 #msgBanner b{color:#b45309}.unread-badge{display:inline-block;background:#dc2626;color:#fff;border-radius:99px;min-width:22px;padding:1px 7px;margin-left:6px;font-size:13px;font-weight:800;vertical-align:middle}
+</style><style id="xzc-design-css">
+/* v1.0.0 设计升级：12双渐变配色/4形式/8方向/12按钮特效 */
+:root{--g1:#0f2a52;--g2:#1769aa;--gdeg:160deg}
+body{transition:background .6s}
+.dz-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:8px 0}
+.dz-grid button{height:52px;margin:0;padding:6px;color:#fff;font-weight:700;border:2px solid transparent;border-radius:14px;text-shadow:0 1px 3px rgba(0,0,0,.45)}
+.dz-grid button.sel{border-color:#fff;box-shadow:0 0 0 3px rgba(23,105,170,.65),0 6px 16px rgba(0,0,0,.3)}
+.dz-dir{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:8px 0}
+.dz-dir button{height:56px;margin:0;font-size:22px;color:#fff;border:2px solid rgba(255,255,255,.5);border-radius:16px;background:linear-gradient(var(--gdeg),var(--g1),var(--g2));box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 4px 12px rgba(0,0,0,.25)}
+.dz-dir button small{display:block;font-size:11px;font-weight:600}
+.dz-dir button.sel{border-color:#fff;box-shadow:0 0 0 3px rgba(255,255,255,.85),0 8px 20px rgba(0,0,0,.35);transform:scale(1.04)}
+.dz-preview{height:74px;border-radius:16px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:18px;text-shadow:0 1px 4px rgba(0,0,0,.5);margin:8px 0;border:2px solid rgba(255,255,255,.6)}
+@media(max-width:640px){.dz-grid{grid-template-columns:repeat(3,1fr)}.dz-dir{grid-template-columns:repeat(4,1fr)}}
+/* 12种按钮动态特效 */
+body.fx1 button{position:relative;overflow:hidden}body.fx1 button:after{content:'';position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.55) 50%,transparent 70%);transform:translateX(-120%);animation:fxshine 2.6s infinite}
+@keyframes fxshine{60%,100%{transform:translateX(120%)}}
+body.fx2 button:active{animation:fxripple .45s} @keyframes fxripple{0%{box-shadow:0 0 0 0 rgba(23,105,170,.55)}100%{box-shadow:0 0 0 16px rgba(23,105,170,0)}}
+body.fx3 button:hover{animation:fxbounce .55s} @keyframes fxbounce{30%{transform:translateY(-6px)}55%{transform:translateY(2px)}75%{transform:translateY(-3px)}}
+body.fx4 button{transition:transform .18s}body.fx4 button:hover{transform:scale(1.07)}body.fx4 button:active{transform:scale(.95)}
+body.fx5 button{animation:fxglow 1.8s infinite alternate} @keyframes fxglow{from{box-shadow:0 0 4px rgba(56,189,248,.4)}to{box-shadow:0 0 16px rgba(56,189,248,.95)}}
+body.fx6 button{position:relative;overflow:hidden}body.fx6 button:hover:after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.6),transparent);animation:fxsweep .7s}
+@keyframes fxsweep{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
+body.fx7 button{border:2px solid transparent;background-image:linear-gradient(rgba(23,105,170,.92),rgba(23,105,170,.92)),conic-gradient(from var(--fxa,0deg),#38bdf8,#a78bfa,#f472b6,#38bdf8);background-origin:border-box;background-clip:padding-box,border-box;animation:fxspin 3s linear infinite}
+@property --fxa{syntax:'<angle>';initial-value:0deg;inherits:false}@keyframes fxspin{to{--fxa:360deg}}
+body.fx8 button{transition:transform .2s,box-shadow .2s}body.fx8 button:hover{transform:translateY(-4px);box-shadow:0 10px 20px rgba(0,0,0,.3)}
+body.fx9 button{box-shadow:0 5px 0 rgba(0,0,0,.35)}body.fx9 button:active{transform:translateY(4px);box-shadow:0 1px 0 rgba(0,0,0,.35)}
+body.fx10 button{border:2px solid transparent;background-image:linear-gradient(rgba(23,105,170,.92),rgba(23,105,170,.92)),linear-gradient(90deg,#f00,#ff0,#0f0,#0ff,#00f,#f0f,#f00);background-size:100% 100%,300% 100%;background-origin:border-box;background-clip:padding-box,border-box;animation:fxrainbow 3s linear infinite}
+@keyframes fxrainbow{to{background-position:0 0,300% 0}}
+body.fx11 button{animation:fxbreath 2.2s ease-in-out infinite} @keyframes fxbreath{50%{transform:scale(1.045);filter:brightness(1.14)}}
+body.fx12 button{transition:transform .45s}body.fx12 button:hover{transform:perspective(400px) rotateX(16deg) rotateY(-10deg)}
 </style></head><body>
-<h1>夏种财务 v0.9.8</h1><div class="sub"><b>HTML版</b></div><div class="sub">HTML版 · 服务器优先模式：先连服务器 → 后登录 → 所有操作都在服务器端保存（本地不存业务数据）</div>
+<h1>夏种财务 v1.0.0</h1><div class="sub"><b>HTML版</b></div><div class="sub">HTML版 · 服务器优先模式：先连服务器 → 后登录 → 所有操作都在服务器端保存（本地不存业务数据）</div>
 <div id="hotBanner"></div>
 <div id="msgBanner" onclick="openChatFromBanner()"></div>
 
@@ -126,21 +156,29 @@ button.danger{background:#c0392b}table{width:100%;border-collapse:collapse}td,th
  <div id="tab-theme" class="hide"><h3>主题</h3><div class="navgrid">
   <button onclick="setTheme('#0f2a52','#1769aa')">深空商务</button><button onclick="setTheme('#123524','#1d7a4f')">森林护眼</button>
   <button onclick="setTheme('#2a0f2e','#8e44ad')">樱粉星云</button><button onclick="setTheme('#111','#b8860b')">黑金奢华</button></div>
-  <div class="opacity-box"><h4>双区不透明度（与左侧导航栏下方滑杆同步）</h4>
+  <div class="opacity-box" id="designBox"><h4>🎨 设计升级 v1.0.0：12种双渐变配色 · 4种形式 · 8个方向 · 12种按钮特效</h4>
+<p class="opacity-note">点选实时预览，自动保存本机；点「保存到服务器」可同步服务器设置。按钮提示音可关闭。</p>
+<h4>12种双渐变配色</h4><div class="dz-grid" id="dzPalettes"></div>
+<h4>渐变形式（4种）</h4><div class="dz-grid" id="dzForms" style="grid-template-columns:repeat(4,1fr)"></div>
+<h4>渐变方向（8个）</h4><div class="dz-dir" id="dzDirs"></div>
+<div class="dz-preview" id="dzPreview">夏种财务 v1.0.0 预览</div>
+<h4>12个按钮 · 12种动态特效（点选应用到全部按钮）</h4><div class="dz-grid" id="dzFx"></div>
+<div class="dz-grid" style="grid-template-columns:repeat(2,1fr)"><button type="button" id="dzSoundBtn" onclick="toggleBtnSound()">🔊 按钮提示音：开</button>
+<button type="button" onclick="resetDesign()">恢复默认设计</button></div></div><div class="opacity-box"><h4>双区不透明度（与左侧导航栏下方滑杆同步）</h4>
    <div class="opacity-row"><label>导航栏不透明度</label><span class="opacity-val" data-opacity-val="nav">92%</span>
     <input class="opacity-slider" data-opacity="nav" type="range" min="10" max="100" step="1" value="92" oninput="setOpacity('nav',this.value)"></div>
    <div class="opacity-row"><label>右侧操作页不透明度</label><span class="opacity-val" data-opacity-val="work">96%</span>
     <input class="opacity-slider" data-opacity="work" type="range" min="10" max="100" step="1" value="96" oninput="setOpacity('work',this.value)"></div>
    <p class="opacity-note">降低不透明度不是变白：是让面板变透，能看到面板后面的背景。网页版透见页面背景；桌面窗口本身支持透明时可透见桌面。</p></div></div>
- <div id="tab-help" class="hide"><h3>帮助</h3><p>HTML版 v0.9.7（与服务器版同步）：标题正下方标注「HTML版」；连接入口说明补全（服务器自带页 http://服务器IP:8866 推荐 / 本文件本地打开填服务器地址 / GitHub Pages https 不能连局域网 http 的诚实提示）。服务器版 v0.9.7 同期标注为「服务器版」。v0.9.1 更新：新增双区不透明度调节——导航栏不透明度、右侧操作页不透明度两个独立滑杆（10%–100%），降低后半透明毛玻璃透见背景，自动保存并可随设置同步到服务器。v0.9.0：发票、工资、库存及全部未迁板块迁入服务器优先模式（fwqyx27）。v0.9.8 更新：新消息提示（收到聊天/文件消息有提示音+右上角横幅+未读角标，不在聊天页也能看到，点横幅直达聊天；提示音可在聊天页开关）。v0.9.7 更新：新增文件收发（聊天页文件区，单文件最大10G、同时发送10个，分片上传/断点续传/独立进度/取消/失败重试，存服务器可下载；发送时勿关页面，速度取决于局域网与服务器硬盘）。v0.9.6 更新：修复员工端聊天看不到聊天记录（聊天全公司可见，不受账套分配限制；打开聊天页自动加载历史并每3秒实时刷新，发送后自己立即可见）。v0.9.5 更新：员工 200 人在线上限；员工列表实时在线状态按钮（绿=在线/灰=未登录）+ 正在操作的账套实时显示（切换账套自动上报，管理员列表自动刷新，不用手动同步）；页面热更新（服务器下发新页面，员工点提示刷新升级不用重装，带版本号与更新内容说明，校验失败回退旧版）；EXE/专业版客户端程序改动需装新版。</p>
+ <div id="tab-help" class="hide"><h3>帮助</h3><p>v1.0.0 设计升级：12种双渐变配色、4种渐变形式（线性/径向/锥形/网格）、8个方向按钮、12个按钮12种动态特效、按钮提示音可关闭；在「主题」页切换，实时预览，保存本机并可同步服务器。</p><p>v0.9.9 更新：HTML 单机版文件内标题/标注由「HTML版」改为「HTML单机版」（在线版保持「HTML版」，服务器自带页保持「服务器版」）；其余功能不变。HTML版 v0.9.7（与服务器版同步）：标题正下方标注「HTML版」；连接入口说明补全（服务器自带页 http://服务器IP:8866 推荐 / 本文件本地打开填服务器地址 / GitHub Pages https 不能连局域网 http 的诚实提示）。服务器版 v0.9.7 同期标注为「服务器版」。v0.9.1 更新：新增双区不透明度调节——导航栏不透明度、右侧操作页不透明度两个独立滑杆（10%–100%），降低后半透明毛玻璃透见背景，自动保存并可随设置同步到服务器。v0.9.0：发票、工资、库存及全部未迁板块迁入服务器优先模式（fwqyx27）。v0.9.8 更新：新消息提示（收到聊天/文件消息有提示音+右上角横幅+未读角标，不在聊天页也能看到，点横幅直达聊天；提示音可在聊天页开关）。v0.9.7 更新：新增文件收发（聊天页文件区，单文件最大10G、同时发送10个，分片上传/断点续传/独立进度/取消/失败重试，存服务器可下载；发送时勿关页面，速度取决于局域网与服务器硬盘）。v0.9.6 更新：修复员工端聊天看不到聊天记录（聊天全公司可见，不受账套分配限制；打开聊天页自动加载历史并每3秒实时刷新，发送后自己立即可见）。v0.9.5 更新：员工 200 人在线上限；员工列表实时在线状态按钮（绿=在线/灰=未登录）+ 正在操作的账套实时显示（切换账套自动上报，管理员列表自动刷新，不用手动同步）；页面热更新（服务器下发新页面，员工点提示刷新升级不用重装，带版本号与更新内容说明，校验失败回退旧版）；EXE/专业版客户端程序改动需装新版。</p>
   <p>联系作者 QQ 710013903（点联系作者复制；三击右键打开开发者文档）</p>
-  <button id="contactBtn">联系作者</button><div id="devDoc" class="hide"><h4>开发者文档·开发进度</h4><p>v0.8.0 服务器优先试用 → v0.9.0 全模块迁入服务器端 → v0.9.1 双区不透明度 → v0.9.5 服务器版标注（HTML版保留 HTML 字样）→ HTML版同步 v0.9.5 → v0.9.7 修复员工端聊天记录不可见。→ v0.9.7 文件收发（单文件10G/同时10个/分片断点续传）→ v0.9.8 新消息提示（声音/横幅/未读角标）。</p></div></div>
+  <button id="contactBtn">联系作者</button><div id="devDoc" class="hide"><h4>开发者文档·开发进度</h4><p>v0.8.0 服务器优先试用 → v0.9.0 全模块迁入服务器端 → v0.9.1 双区不透明度 → v0.9.5 服务器版标注（HTML版保留 HTML 字样）→ HTML版同步 v0.9.5 → v0.9.7 修复员工端聊天记录不可见。→ v0.9.7 文件收发（单文件10G/同时10个/分片断点续传）→ v0.9.8 新消息提示（声音/横幅/未读角标）→ v0.9.9 HTML单机版标注 → v1.0.0 设计升级（12配色/4形式/8方向/12特效/提示音可关）。</p></div></div>
  <div id="tab-admin" class="hide"><h3>管理员后台：在线用户 / 分配 / 操作日志</h3>
   <button onclick="loadAdmin()">刷新后台</button>
   <button class="ghost" onclick="snapNow()">立即快照备份</button><span id="aMsg"></span>
   <h4>页面热更新（小改动不用重装）</h4>
   <p>HTML版/服务器自带页：管理员发布新页面后，员工端自动提示版本号与更新内容，点「立即热更新」刷新即升级；新页面校验失败自动回退旧版。EXE/专业版客户端程序本身的改动需安装新版（数据保留），页面改动走热更新。</p>
-  <div class="row"><input id="hotVer" placeholder="新版本号 如 v0.9.8"><input id="hotNotes" placeholder="更新内容说明" style="flex:1">
+  <div class="row"><input id="hotVer" placeholder="新版本号 如 v1.0.0"><input id="hotNotes" placeholder="更新内容说明" style="flex:1">
   <input id="hotFile" type="file" accept=".html"><button onclick="publishHot()">发布热更新</button>
   <button class="ghost" onclick="rollbackHot()">回退上一版页面</button></div>
   <h4>在线用户（实时更新：员工切换账套自动上报，不用点刷新；最多 200 人同时在线）</h4><div class="wrap"><table><thead><tr><th>账号</th><th>姓名</th><th>IP</th><th>正在做</th><th>正在操作的账套</th><th>最后活动</th><th>操作</th></tr></thead><tbody id="onlineBody"></tbody></table></div>
@@ -156,7 +194,7 @@ button.danger{background:#c0392b}table{width:100%;border-collapse:collapse}td,th
 </div>
 <div id="scrollbar"><button onclick="scrollBy(0,-innerHeight*.8)">↑ 上滑</button><button onclick="scrollBy(0,innerHeight*.8)">↓ 下滑</button></div>
 <script>
-var BASE='',TOKEN='',ME=null,BOOKS=[],VOUCHERS=[],EDIT=null,HEART=null,PAGE_VERSION='v0.9.8',ADMIN_TIMER=null;
+var BASE='',TOKEN='',ME=null,BOOKS=[],VOUCHERS=[],EDIT=null,HEART=null,PAGE_VERSION='v1.0.0',ADMIN_TIMER=null;
 /* v0.9.5 双区不透明度：nav=导航栏，work=右侧操作页；本地立即保存，服务器设置同步 */
 var OPACITY={nav:92,work:96};
 function clampOpacity(v){v=parseInt(v,10);if(isNaN(v))v=96;return Math.max(10,Math.min(100,v))}
@@ -383,7 +421,7 @@ function sendChat(){var txt=$('chatText').value.trim();if(!txt)return;
  api('/api/chat/send',{method:'POST',body:JSON.stringify({book_id:bookId(),text:txt})})
  .then(function(j){if(!j.ok)return alert(j.err||'发送失败');$('chatText').value='';loadChat()})
  .catch(function(e){alert('发送失败：'+e.message)})}
-function saveSettings(){api('/api/settings/save',{method:'POST',body:JSON.stringify({book_id:bookId(),settings:{taxRate:$('setTax').value,company:$('setCompany').value,navOpacity:OPACITY.nav,workOpacity:OPACITY.work}})})
+function saveSettings(){api('/api/settings/save',{method:'POST',body:JSON.stringify({book_id:bookId(),settings:{taxRate:$('setTax').value,company:$('setCompany').value,navOpacity:OPACITY.nav,workOpacity:OPACITY.work,design:JSON.stringify(DESIGN)}})})
  .then(function(j){alert(j.ok?'已保存到服务器':j.err)})}
 function setTheme(a,b){document.body.style.background='linear-gradient(160deg,'+a+','+b+')';localStorage.setItem('xzc_theme',a+'|'+b)}
 (function(){var t=localStorage.getItem('xzc_theme');if(t){var x=t.split('|');setTheme(x[0],x[1])}
@@ -478,4 +516,43 @@ function loadFiles(){api('/api/files').then(function(j){if(!j.ok){$('fileBox').i
   :'<p style="color:#64748b">暂无文件，在上方选择文件发送。</p>'})
  .catch(function(e){$('fileBox').innerHTML='<p style="color:#b91c1c">文件区加载失败：'+esc(e.message)+'</p>'})}
 
+</script><script id="xzc-design-js">
+/* v1.0.0 设计升级 */
+var PALETTES=[['深空商务','#0f2a52','#1769aa'],['极光冰蓝','#0ea5e9','#22d3ee'],['熔火橙红','#7c2d12','#f97316'],['樱粉星云','#2a0f2e','#ec4899'],['森林护眼','#123524','#1d7a4f'],['黑金奢华','#111111','#b8860b'],['糖果多巴胺','#f472b6','#facc15'],['水晶玻璃','#38bdf8','#a5f3fc'],['霓虹电竞','#1e1b4b','#22ff88'],['宣纸国风','#78350f','#d6c7a8'],['海洋珊瑚','#0c4a6e','#fb7185'],['紫罗兰梦','#4c1d95','#c084fc']];
+var FORMS=[['线性','linear'],['径向','radial'],['锥形','conic'],['网格','mesh']];
+var DIRS=[['↑','上',0],['↗','右上',45],['→','右',90],['↘','右下',135],['↓','下',180],['↙','左下',225],['←','左',270],['↖','左上',315]];
+var FXS=['流光','波纹','弹跳','缩放','发光','扫光','旋转边框','浮起','按压凹陷','彩虹边','呼吸','翻转'];
+var DESIGN={palette:0,form:'linear',deg:160,fx:1,sound:true};
+try{var _d=JSON.parse(localStorage.getItem('xzc_design')||'null');if(_d)DESIGN=Object.assign(DESIGN,_d)}catch(e){}
+function gradientCSS(){var p=PALETTES[DESIGN.palette]||PALETTES[0],d=DESIGN.deg;
+ if(DESIGN.form==='radial')return 'radial-gradient(circle at 50% 40%,'+p[2]+','+p[1]+' 75%)';
+ if(DESIGN.form==='conic')return 'conic-gradient(from '+d+'deg at 50% 50%,'+p[1]+','+p[2]+','+p[1]+')';
+ if(DESIGN.form==='mesh')return 'radial-gradient(circle at 15% 15%,'+p[2]+'cc,transparent 55%),radial-gradient(circle at 85% 20%,'+p[1]+'cc,transparent 55%),radial-gradient(circle at 50% 90%,'+p[2]+'99,transparent 60%),linear-gradient('+d+'deg,'+p[1]+','+p[2]+')';
+ return 'linear-gradient('+d+'deg,'+p[1]+','+p[2]+')'}
+function applyDesign(){var p=PALETTES[DESIGN.palette]||PALETTES[0];
+ document.documentElement.style.setProperty('--g1',p[1]);document.documentElement.style.setProperty('--g2',p[2]);
+ document.documentElement.style.setProperty('--gdeg',DESIGN.deg+'deg');
+ document.body.style.background=gradientCSS();document.body.style.backgroundAttachment='fixed';
+ document.body.className=document.body.className.replace(/\bfx\d+\b/g,'').trim()+' fx'+DESIGN.fx;
+ var pv=document.getElementById('dzPreview');if(pv)pv.style.background=gradientCSS();
+ document.querySelectorAll('#dzPalettes button').forEach(function(b,i){b.classList.toggle('sel',i===DESIGN.palette)});
+ document.querySelectorAll('#dzForms button').forEach(function(b){b.classList.toggle('sel',b.dataset.form===DESIGN.form)});
+ document.querySelectorAll('#dzDirs button').forEach(function(b){b.classList.toggle('sel',+b.dataset.deg===DESIGN.deg)});
+ document.querySelectorAll('#dzFx button').forEach(function(b,i){b.classList.toggle('sel',i+1===DESIGN.fx)});
+ var sb=document.getElementById('dzSoundBtn');if(sb)sb.textContent=DESIGN.sound?'🔊 按钮提示音：开':'🔇 按钮提示音：关';
+ try{localStorage.setItem('xzc_design',JSON.stringify(DESIGN))}catch(e){}}
+function buildDesign(){var pp=document.getElementById('dzPalettes');if(!pp)return;
+ pp.innerHTML=PALETTES.map(function(p,i){return '<button type="button" style="background:linear-gradient(135deg,'+p[1]+','+p[2]+')" onclick="DESIGN.palette='+i+';applyDesign()">'+p[0]+'</button>'}).join('');
+ document.getElementById('dzForms').innerHTML=FORMS.map(function(f){return '<button type="button" data-form="'+f[1]+'" style="background:linear-gradient(135deg,var(--g1),var(--g2))" onclick="DESIGN.form=\''+f[1]+'\';applyDesign()">'+f[0]+'</button>'}).join('');
+ document.getElementById('dzDirs').innerHTML=DIRS.map(function(d){return '<button type="button" data-deg="'+d[2]+'" onclick="DESIGN.deg='+d[2]+';applyDesign()">'+d[0]+'<small>'+d[1]+' '+d[2]+'°</small></button>'}).join('');
+ document.getElementById('dzFx').innerHTML=FXS.map(function(f,i){return '<button type="button" style="background:linear-gradient(135deg,var(--g1),var(--g2))" onclick="DESIGN.fx='+(i+1)+';applyDesign()">'+(i+1)+'.'+f+'</button>'}).join('');
+ applyDesign()}
+function toggleBtnSound(){DESIGN.sound=!DESIGN.sound;applyDesign()}
+function resetDesign(){DESIGN={palette:0,form:'linear',deg:160,fx:1,sound:true};applyDesign()}
+var _ac=null;function btnBeep(){if(!DESIGN.sound)return;try{_ac=_ac||new (window.AudioContext||window.webkitAudioContext)();
+ var o=_ac.createOscillator(),g=_ac.createGain();o.frequency.value=520+DESIGN.fx*40;o.type='sine';
+ g.gain.setValueAtTime(.12,_ac.currentTime);g.gain.exponentialRampToValueAtTime(.001,_ac.currentTime+.16);
+ o.connect(g);g.connect(_ac.destination);o.start();o.stop(_ac.currentTime+.17)}catch(e){}}
+document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('button'))btnBeep()},true);
+buildDesign();
 </script></body></html>

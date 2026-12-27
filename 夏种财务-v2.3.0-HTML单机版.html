@@ -1,0 +1,1580 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>夏种财务 v2.3.0 HTML单机版</title>
+<link rel="icon" type="image/png" href="data:image/png;base64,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">
+<style>
+*{box-sizing:border-box}:root{--nav-opacity:.92;--work-opacity:.96}body{margin:0;font-family:system-ui,"Microsoft YaHei",sans-serif;background:radial-gradient(circle at 15% 10%,rgba(125,211,252,.55),transparent 34%),radial-gradient(circle at 88% 18%,rgba(196,181,253,.45),transparent 36%),linear-gradient(160deg,#0f2a52,#1769aa 55%,#0b3b5e);background-attachment:fixed;min-height:100vh;color:#123;padding-bottom:14px}
+.card{background:rgba(255,255,255,.96);border-radius:16px;padding:18px;margin:14px auto;max-width:980px;box-shadow:0 8px 30px rgba(0,0,0,.25)}
+h1{color:#fff;text-align:center;margin:18px 0 4px;font-size:26px}.sub{color:#cfe6ff;text-align:center;margin-bottom:8px}
+input,select,button{font-size:16px;padding:10px 12px;border-radius:10px;border:1px solid #b9c9d8;margin:4px 2px}
+button{background:#1769aa;color:#fff;border:0;cursor:pointer;min-height:44px}button.ghost{background:#e8f1f8;color:#1769aa}
+button.danger{background:#c0392b}table{width:100%;border-collapse:collapse}td,th{border-bottom:1px solid #dde7f0;padding:8px;text-align:left}
+.wrap{overflow-x:auto}.row{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.hide{display:none}
+.onbtn{min-height:36px;padding:6px 14px;border-radius:99px;font-weight:700}.onbtn.on{background:#1d9e57;color:#fff}.onbtn.off{background:#c9d2dc;color:#5a6b7a}
+#hotBanner{display:none;background:#fff3cd;border:2px solid #e6a817;border-radius:12px;padding:12px 16px;margin:14px auto;max-width:980px}
+.badge{background:#e8f1f8;border-radius:99px;padding:2px 10px;font-size:13px}.lock{color:#c0392b;font-weight:700}
+.navgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.navgrid button{width:100%;height:48px;margin:0}@media(max-width:640px){.navgrid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:640px){input,select,button{width:100%}.row>*{flex:1 1 100%}}
+/* v0.9.5 双区不透明度：导航栏与右侧操作页各自独立，半透明毛玻璃透见页面背景/桌面背景层 */
+#stepApp{max-width:1280px;background:transparent;box-shadow:none;padding:0}
+.app-head,.nav-panel,.work-panel{border:1px solid rgba(255,255,255,.55);border-radius:16px;box-shadow:0 8px 30px rgba(0,0,0,.25);backdrop-filter:blur(14px) saturate(1.25);-webkit-backdrop-filter:blur(14px) saturate(1.25)}
+.app-head{background:rgba(255,255,255,.96);padding:14px 18px;margin-bottom:14px}
+.app-layout{display:grid;grid-template-columns:300px minmax(0,1fr);gap:14px;align-items:start}
+.nav-panel{background:rgba(255,255,255,var(--nav-opacity));padding:14px;position:sticky;top:14px}
+.work-panel{background:rgba(255,255,255,var(--work-opacity));padding:18px;min-height:520px}
+#navGrid{grid-template-columns:repeat(2,1fr)}#navGrid button{background:rgba(23,105,170,calc(.45 + .55*var(--nav-opacity)))}.work-panel input,.work-panel select{background:rgba(255,255,255,.78)}
+.opacity-box{margin-top:14px;padding-top:12px;border-top:1px solid rgba(23,105,170,.25)}
+.opacity-box h4{margin:0 0 8px}.opacity-row{display:grid;grid-template-columns:1fr auto;gap:4px 10px;align-items:center;margin:10px 0}
+.opacity-row label{font-weight:700}.opacity-val{font-variant-numeric:tabular-nums;background:rgba(232,241,248,.9);border-radius:99px;padding:2px 9px}
+.opacity-row input[type=range]{grid-column:1/-1;width:100%;margin:0;padding:0;accent-color:#1769aa}
+.opacity-presets{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.opacity-presets button{width:100%;height:48px;margin:0;padding:6px}
+.opacity-note{font-size:13px;color:#345;line-height:1.55;margin:8px 0 0}
+@media(max-width:860px){.app-layout{grid-template-columns:1fr}.nav-panel{position:static}#navGrid{grid-template-columns:repeat(4,1fr)}}
+@media(max-width:640px){#navGrid{grid-template-columns:repeat(2,1fr)}#navGrid button{background:rgba(23,105,170,calc(.45 + .55*var(--nav-opacity)))}.work-panel input,.work-panel select{background:rgba(255,255,255,.78)}.work-panel{padding:14px}}
+
+
+#msgBanner{display:none;position:fixed;top:14px;right:14px;z-index:9999;max-width:min(380px,92vw);background:#fff;border:3px solid #e6a817;border-radius:14px;box-shadow:0 12px 36px rgba(0,0,0,.35);padding:14px 16px;cursor:pointer;color:#123}
+#msgBanner b{color:#b45309}.unread-badge{display:inline-block;background:#dc2626;color:#fff;border-radius:99px;min-width:22px;padding:1px 7px;margin-left:6px;font-size:13px;font-weight:800;vertical-align:middle}
+.onlinePill{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:999px;font-weight:700;color:#fff;background:#8a99a8;border:2px solid rgba(255,255,255,.7);box-shadow:0 2px 8px rgba(0,0,0,.18)} .onlinePill.on{background:linear-gradient(135deg,#16a34a,#22c55e)!important} .onlinePill.off{background:#8a99a8!important} .onlinePill.warn{background:linear-gradient(135deg,#16a34a,#84cc16)!important}
+
+.voucher-wrap{position:relative}
+.voucher-sub{position:absolute;left:100%;top:0;background:#fff;color:#222;min-width:220px;box-shadow:0 4px 18px rgba(0,0,0,.25);z-index:99;display:none;border-radius:4px;overflow:hidden}
+.voucher-wrap:hover .voucher-sub,.voucher-wrap:focus-within .voucher-sub,.voucher-wrap.open .voucher-sub{display:block}
+.voucher-sub button{display:block;width:100%;text-align:left;background:#fff;color:#222;border:0;padding:14px 20px;font-size:16px;cursor:pointer}
+.voucher-sub button:hover,.voucher-sub button.sel{background:#35b558;color:#fff}
+
+/* v2.3.0 修复凭证科目名称重影：清除文字阴影/描边，编码与名称并排不重叠，清晰字体 */
+.vtable input,.vtable td,.vtable th,input,select,textarea{ text-shadow:none!important; -webkit-text-stroke:0!important; -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility; }
+.vtable input{color:#1f2937!important;font-family:"Microsoft YaHei","PingFang SC",system-ui,sans-serif;font-size:15px;font-weight:500;background:#fff!important}
+.vtable input::placeholder{color:#9aa7b4!important;opacity:1!important;text-shadow:none!important}
+.subjcell{display:grid;grid-template-columns:92px minmax(0,1fr);height:52px}
+.subjcell input{height:52px!important;min-width:0}
+.subjcell .lc{border-right:1px solid #e2e8f0!important;color:#0d543a!important;font-weight:700!important}
+.subjcell .ln{color:#111827!important}
+#sBody td{text-shadow:none!important;color:#1f2937}
+.stdbar{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.stdbar button{height:38px}
+
+/* v2.3.0 手机比例适配 + 折叠屏展开/折叠自适应 */
+#xzScanBtn{position:fixed;right:14px;bottom:18px;z-index:9998;min-height:48px;border-radius:24px;padding:0 18px;box-shadow:0 4px 16px rgba(0,0,0,.3)}
+#xzScanBox{position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.75);display:none;align-items:center;justify-content:center}
+#xzScanBox .xz-scan-card{background:#fff;border-radius:14px;padding:16px;width:min(94vw,480px);max-height:92vh;overflow:auto}
+#xzScanVideo{width:100%;border-radius:10px;background:#000}
+@media(max-width:820px){
+ html,body{max-width:100vw;overflow-x:hidden}
+ .app-shell,.app-layout{grid-template-columns:1fr!important}
+ .side,.nav-panel{position:static!important;width:100%!important}
+ #navGrid,.navgrid{grid-template-columns:repeat(2,1fr)!important}
+ .lm-nav,.side nav{display:flex;overflow-x:auto;-webkit-overflow-scrolling:touch}
+ .lm-sub{position:static!important;width:100%!important;max-height:60vh;overflow:auto}
+ button,input,select,textarea{min-height:44px;font-size:16px}
+ .row{display:flex;flex-wrap:wrap;gap:6px}.row>*{flex:1 1 46%}
+ table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%}
+ .card,.work-panel,.maincol{max-width:100vw!important}
+}
+/* 折叠屏：展开（宽屏/近方形）双栏，折叠（窄屏）单栏；分段视口避开铰链 */
+@media(min-width:600px) and (max-width:1100px) and (min-aspect-ratio:3/4){
+ .app-shell,.app-layout{grid-template-columns:180px 1fr!important}
+ #navGrid,.navgrid{grid-template-columns:repeat(3,1fr)!important}
+ .row>*{flex:1 1 30%}
+}
+@media(max-width:599px){.app-shell,.app-layout{grid-template-columns:1fr!important}}
+@media(horizontal-viewport-segments:2){
+ .app-shell,.app-layout{grid-template-columns:env(viewport-segment-width 0 0,180px) 1fr!important;column-gap:env(viewport-segment-left 1 0,0px)}
+}
+@media(vertical-viewport-segments:2){.work-panel{max-height:env(viewport-segment-height 0 0,100vh);overflow:auto}}
+
+/* v2.3.0 二折叠/三折叠屏：展开宽屏三栏感布局，折叠单栏 */
+@media(min-width:900px) and (max-width:1400px) and (min-aspect-ratio:1/1){
+ .app-shell,.app-layout{grid-template-columns:200px 1fr!important}
+ #navGrid,.navgrid{grid-template-columns:repeat(4,1fr)!important}
+ .row>*{flex:1 1 22%}
+}
+@media(horizontal-viewport-segments:3){
+ .app-shell,.app-layout{grid-template-columns:env(viewport-segment-width 0 0,200px) 1fr!important;column-gap:calc(env(viewport-segment-left 1 0,0px) + env(viewport-segment-left 2 0,0px))}
+}
+</style><style id="xzc-design-css">
+/* v1.0.0 设计升级：12双渐变配色/4形式/8方向/12按钮特效 */
+:root{--g1:#0f2a52;--g2:#1769aa;--gdeg:160deg}
+body{transition:background .6s}
+.dz-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:8px 0}
+.dz-grid button{height:52px;margin:0;padding:6px;color:#fff;font-weight:700;border:2px solid transparent;border-radius:14px;text-shadow:0 1px 3px rgba(0,0,0,.45)}
+.dz-grid button.sel{border-color:#fff;box-shadow:0 0 0 3px rgba(23,105,170,.65),0 6px 16px rgba(0,0,0,.3)}
+.dz-dir{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:8px 0}
+.dz-dir button{height:56px;margin:0;font-size:22px;color:#fff;border:2px solid rgba(255,255,255,.5);border-radius:16px;background:linear-gradient(var(--gdeg),var(--g1),var(--g2));box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 4px 12px rgba(0,0,0,.25)}
+.dz-dir button small{display:block;font-size:11px;font-weight:600}
+.dz-dir button.sel{border-color:#fff;box-shadow:0 0 0 3px rgba(255,255,255,.85),0 8px 20px rgba(0,0,0,.35);transform:scale(1.04)}
+.dz-preview{height:74px;border-radius:16px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:18px;text-shadow:0 1px 4px rgba(0,0,0,.5);margin:8px 0;border:2px solid rgba(255,255,255,.6)}
+@media(max-width:640px){.dz-grid{grid-template-columns:repeat(3,1fr)}.dz-dir{grid-template-columns:repeat(4,1fr)}}
+/* 12种按钮动态特效 */
+body.fx1 button{position:relative;overflow:hidden}body.fx1 button:after{content:'';position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.55) 50%,transparent 70%);transform:translateX(-120%);animation:fxshine 2.6s infinite}
+@keyframes fxshine{60%,100%{transform:translateX(120%)}}
+body.fx2 button:active{animation:fxripple .45s} @keyframes fxripple{0%{box-shadow:0 0 0 0 rgba(23,105,170,.55)}100%{box-shadow:0 0 0 16px rgba(23,105,170,0)}}
+body.fx3 button:hover{animation:fxbounce .55s} @keyframes fxbounce{30%{transform:translateY(-6px)}55%{transform:translateY(2px)}75%{transform:translateY(-3px)}}
+body.fx4 button{transition:transform .18s}body.fx4 button:hover{transform:scale(1.07)}body.fx4 button:active{transform:scale(.95)}
+body.fx5 button{animation:fxglow 1.8s infinite alternate} @keyframes fxglow{from{box-shadow:0 0 4px rgba(56,189,248,.4)}to{box-shadow:0 0 16px rgba(56,189,248,.95)}}
+body.fx6 button{position:relative;overflow:hidden}body.fx6 button:hover:after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.6),transparent);animation:fxsweep .7s}
+@keyframes fxsweep{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
+body.fx7 button{border:2px solid transparent;background-image:linear-gradient(rgba(23,105,170,.92),rgba(23,105,170,.92)),conic-gradient(from var(--fxa,0deg),#38bdf8,#a78bfa,#f472b6,#38bdf8);background-origin:border-box;background-clip:padding-box,border-box;animation:fxspin 3s linear infinite}
+@property --fxa{syntax:'<angle>';initial-value:0deg;inherits:false}@keyframes fxspin{to{--fxa:360deg}}
+body.fx8 button{transition:transform .2s,box-shadow .2s}body.fx8 button:hover{transform:translateY(-4px);box-shadow:0 10px 20px rgba(0,0,0,.3)}
+body.fx9 button{box-shadow:0 5px 0 rgba(0,0,0,.35)}body.fx9 button:active{transform:translateY(4px);box-shadow:0 1px 0 rgba(0,0,0,.35)}
+body.fx10 button{border:2px solid transparent;background-image:linear-gradient(rgba(23,105,170,.92),rgba(23,105,170,.92)),linear-gradient(90deg,#f00,#ff0,#0f0,#0ff,#00f,#f0f,#f00);background-size:100% 100%,300% 100%;background-origin:border-box;background-clip:padding-box,border-box;animation:fxrainbow 3s linear infinite}
+@keyframes fxrainbow{to{background-position:0 0,300% 0}}
+body.fx11 button{animation:fxbreath 2.2s ease-in-out infinite} @keyframes fxbreath{50%{transform:scale(1.045);filter:brightness(1.14)}}
+body.fx12 button{transition:transform .45s}body.fx12 button:hover{transform:perspective(400px) rotateX(16deg) rotateY(-10deg)}
+</style>
+<style id="xzc-fullwidth-css">
+/* v2.3.0 平铺占满全宽：取消居中 max-width，两侧不再留空 */
+.card{max-width:none;margin:14px}
+#hotBanner{max-width:none;margin:14px}
+#stepApp{max-width:none;width:auto;margin:14px}
+.app-layout{grid-template-columns:minmax(260px,22vw) minmax(0,1fr)}
+@media(max-width:860px){.app-layout{grid-template-columns:1fr}.card,#stepApp,#hotBanner{margin:10px}}
+</style>
+<style id="xzc-prolayout-css">
+/* v2.3.0 参考专业版占满布局：左侧窄导航竖排(图标+文字单列)+顶部横条+右侧主区铺满，全屏无两侧留空 */
+body.app-on>h1,body.app-on>.sub{display:none}
+#stepApp{margin:0;width:100%;max-width:none}
+.app-shell{display:grid;grid-template-columns:190px minmax(0,1fr);min-height:calc(100vh - 56px);width:100%}
+.side{background:linear-gradient(180deg,rgba(9,58,41,var(--nav-opacity)),rgba(13,84,58,var(--nav-opacity)));color:#fff;padding:14px 10px;position:sticky;top:0;height:calc(100vh - 56px);overflow-y:auto;overflow-x:hidden}
+.brand{font-size:23px;font-weight:800;padding:2px 8px;letter-spacing:1px}
+.brand small{display:block;font-size:12px;background:rgba(255,255,255,.18);border-radius:6px;padding:3px 7px;margin-top:7px;font-weight:600;letter-spacing:0}
+#navGrid{display:flex;flex-direction:column;gap:2px;margin-top:14px}
+#navGrid button{width:100%;height:42px;min-height:42px;margin:0;background:transparent;text-align:left;padding:0 12px;border-radius:9px;font-size:15px;display:flex;align-items:center;gap:10px;color:#fff;box-shadow:none}
+#navGrid button:hover{background:rgba(255,255,255,.15)}
+#navGrid button.sel{background:rgba(255,255,255,.24);box-shadow:inset 3px 0 0 #7ee2b8;font-weight:700}
+#navGrid .ic{width:20px;text-align:center;flex:0 0 20px;font-size:16px}
+.side .opacity-box{border-top:1px solid rgba(255,255,255,.28);color:#eafff3;margin-top:16px}
+.side .opacity-note{color:#cdeeda}.side .opacity-val{background:rgba(255,255,255,.22);color:#fff}
+.side .opacity-presets button{height:auto;min-height:40px;font-size:13px;padding:4px}
+.maincol{display:flex;flex-direction:column;min-width:0}
+.app-head{border-radius:0;margin:0;padding:9px 14px;background:rgba(255,255,255,var(--work-opacity));position:sticky;top:0;z-index:60}
+.app-head .row{flex-wrap:nowrap;overflow-x:auto;gap:8px}
+.app-head select,.app-head input{margin:0;height:40px}
+#bookSel{min-width:190px;flex:1 1 220px}
+#periodSel{min-width:118px}
+#newBook{width:150px}
+#syncInfo{white-space:nowrap;color:#345;font-size:14px}
+.pill{border-radius:99px;padding:6px 15px;min-height:38px;height:38px;background:#eef7f1;color:#0d543a;border:1px solid #bfe3cf;font-weight:600;white-space:nowrap;margin:0}
+.pill:hover{background:#dcf2e4}
+.pill.danger{background:#fdecec;color:#b3261e;border-color:#f3c2c0}
+#meInfo{white-space:nowrap}
+.work-panel{flex:1;border-radius:14px;margin:12px;min-height:0;background:rgba(255,255,255,var(--work-opacity))}
+@media(max-width:860px){.app-shell{grid-template-columns:1fr}.side{position:static;height:auto}#navGrid{display:grid;grid-template-columns:repeat(3,1fr)}#navGrid button{justify-content:center;padding:0 4px;font-size:14px}.app-head{position:static}.app-head .row{flex-wrap:wrap}.work-panel{margin:8px}}
+</style><style id="xzc-login-center-css">
+/* v2.3.0 登录框居中：连接服务器+登录卡片居中显示，不靠左 */
+#stepConnect,#stepLogin{max-width:620px;margin:28px auto;text-align:center}
+#stepConnect .row,#stepLogin .row{justify-content:center}
+#stepConnect h2,#stepLogin h2{text-align:center}
+#stepConnect p{text-align:center}
+#stepLogin input{flex:1 1 180px;max-width:230px}
+@media(max-width:640px){#stepConnect,#stepLogin{margin:14px}}
+<style id="xzc-theme-all-buttons-css">
+/* v2.3.0 修复：主题配色/形式/方向/特效应用到全部按钮（含左侧导航、顶栏、登录/连接按钮），不再写死蓝色 */
+:root{--btnbg:linear-gradient(var(--gdeg),var(--g1),var(--g2))}
+body.form-radial{--btnbg:radial-gradient(circle at 50% 40%,var(--g2),var(--g1) 78%)}
+body.form-conic{--btnbg:conic-gradient(from var(--gdeg) at 50% 50%,var(--g1),var(--g2),var(--g1))}
+body.form-mesh{--btnbg:radial-gradient(circle at 15% 15%,var(--g2),transparent 60%),radial-gradient(circle at 85% 20%,var(--g1),transparent 60%),linear-gradient(var(--gdeg),var(--g1),var(--g2))}
+button{background:var(--btnbg);color:#fff}
+button.ghost{background:var(--btnbg);color:#fff;opacity:.82}
+button.danger{background:var(--btnbg);color:#fff;box-shadow:inset 0 0 0 2px #dc2626}
+#navGrid button{background:var(--btnbg)!important;color:#fff;margin-bottom:4px;border:1px solid rgba(255,255,255,.35)}
+#navGrid button:hover{background:var(--btnbg)!important;filter:brightness(1.18)}
+#navGrid button.sel{background:var(--btnbg)!important;filter:brightness(1.28);box-shadow:inset 3px 0 0 #fff,0 0 0 2px rgba(255,255,255,.85);font-weight:800}
+.side{background:var(--btnbg)}
+.app-head button,.pill,.pill.danger{background:var(--btnbg);color:#fff;border-color:rgba(255,255,255,.5)}
+.pill:hover{background:var(--btnbg);filter:brightness(1.15)}
+#navGrid button{background:linear-gradient(rgba(11,61,145,.85),rgba(11,61,145,.85)),var(--btnbg)!important;color:#fff!important}
+#stepConnect button,#stepLogin button{background:var(--btnbg);color:#fff}
+.side .opacity-presets button{background:var(--btnbg);color:#fff}
+input[type=range]{accent-color:var(--g2)}
+body.fx7 button{background-image:var(--btnbg),conic-gradient(from var(--fxa,0deg),#38bdf8,#a78bfa,#f472b6,#38bdf8)}
+body.fx10 button{background-image:var(--btnbg),linear-gradient(90deg,#f00,#ff0,#0f0,#0ff,#00f,#f0f,#f00)}
+</style><style id="xzc-topbar-center-css">
+/* v2.3.0 顶部横条内容居中：账号/在线按钮/账套下拉/期间/建账套/刷新/切换账套/退出居中排列，不靠左 */
+.app-head{text-align:center}
+.app-head .row{justify-content:center;align-items:center;flex-wrap:wrap;overflow-x:visible;margin:0 auto}
+.app-head #bookSel{flex:0 1 220px}
+.app-head #meInfo,.app-head #syncInfo{text-align:center}
+@media(max-width:860px){.app-head .row{justify-content:center}}
+</style><style id="xzc-equal-height-css">
+/* v2.3.0 右侧大白边与左侧导航栏等高对齐：主区卡片铺满，不留下方大片空白 */
+#stepApp{margin:0;width:100%;max-width:none}
+.app-shell{align-items:stretch;min-height:calc(100vh - 14px)}
+.app-shell>.side{height:auto;min-height:100%;align-self:stretch;position:relative;top:auto;overflow:visible;box-sizing:border-box}
+.app-shell>.maincol{min-height:100%;align-self:stretch;display:flex;flex-direction:column}
+.app-shell .work-panel{flex:1 1 auto;min-height:calc(100vh - 120px);height:auto;box-sizing:border-box;margin-bottom:12px}
+.app-layout{align-items:stretch}
+.app-layout>.nav-panel,.app-layout>.work-panel{height:100%;min-height:100%;box-sizing:border-box;align-self:stretch}
+@media(max-width:860px){.app-shell{min-height:0}.app-shell>.side{min-height:0}.app-shell .work-panel{min-height:60vh}}
+</style><style id="xzc-v110-btn-contrast">
+/* v2.3.0 主按钮高对比：深蓝底白字，不随浅色主题变淡；禁用态灰底深字仍清晰 */
+button{background:linear-gradient(160deg,#0b3d91,#1769aa)!important;color:#fff!important;font-weight:700;text-shadow:0 1px 2px rgba(0,0,0,.5);border:1px solid #0b3d91!important;opacity:1!important}
+button.ghost{background:#e8f1f8!important;color:#0b3d91!important;text-shadow:none}
+button.danger{background:linear-gradient(160deg,#a93226,#c0392b)!important;color:#fff!important}
+button:disabled{background:#d7dee6!important;color:#33475b!important;text-shadow:none;cursor:not-allowed;opacity:1!important}
+#stepConnect button,#stepLogin button{background:linear-gradient(160deg,#0b3d91,#1769aa)!important;color:#fff!important;font-size:17px;padding:12px 22px}
+</style>
+<style id="lemonVoucher">
+aside{background:#0b2e1f!important;color:#fff}
+.lemon-bar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:8px 0}
+.lemon-bar button{background:#f1f5f9;color:#334155;border:1px solid #cbd5e1;padding:7px 16px;border-radius:4px}
+.lemon-head{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:14px 0}
+.lemon-head .tip{color:#f97316}
+.vtable{width:100%;border-collapse:collapse;background:#fff}
+.vtable th,.vtable td{border:1px solid #cbd5e1;padding:0;height:52px;text-align:center}
+.vtable th{height:34px;background:#f8fafc}
+.vtable input{width:100%;height:100%;border:0;outline:0;padding:6px;box-sizing:border-box;background:transparent}
+.amt{position:relative;min-width:220px}
+.amt .cells{display:grid;grid-template-columns:repeat(11,1fr);height:52px}
+.amt .cells span{border-left:1px solid #e2e8f0;display:flex;align-items:center;justify-content:center;font-weight:600}
+.amt .cells span:nth-child(8){border-left:1px solid #93c5fd}.amt .cells span:nth-child(10){border-left:1px solid #fca5a5}
+.amt input{position:absolute;inset:0;opacity:0;cursor:text}
+.amt:focus-within{box-shadow:inset 0 0 0 2px #22c55e}
+.amt-head{display:grid;grid-template-columns:repeat(11,1fr);font-size:12px;color:#64748b}
+.amt-head span{border-left:1px solid #e2e8f0}
+.vtotal{text-align:left!important;padding:10px!important;background:#fff7ed;font-weight:700}
+</style>
+</head><body>
+<h1>夏种财务 v2.3.0</h1><div class="sub"><b>HTML单机版</b></div><div class="sub">HTML单机版 · 服务器优先模式：先连服务器 → 后登录 → 所有操作都在服务器端保存（本地不存业务数据）</div>
+<div id="hotBanner"></div>
+<div id="msgBanner" onclick="openChatFromBanner()"></div>
+
+<div class="card" id="stepConnect">
+ <h2>① 连接服务器</h2>
+ <p><b>HTML单机版连接说明（先连服务器，后登录）：</b></p>
+ <p>① <b>推荐（服务器自带页）</b>：浏览器打开 <b>http://服务器IP:8866/</b>，服务器自带本 HTML版页面，会自动连上本机服务器。</p>
+ <p>② <b>本 HTML 文件本地打开</b>（双击文件或本地 http 打开）：在下面填服务器地址 <b>http://服务器IP:8866</b>（把「服务器IP」换成服务器电脑的局域网 IP，如 http://192.168.1.10:8866），点「连接服务器」，连上后再用服务器账号登录。</p>
+ <p>③ <b>GitHub Pages（https）打开本页时</b>：浏览器会拦截 https 页面连接局域网 http 服务器（混合内容拦截），这是浏览器安全限制、不是软件故障。此时只能填 <b>https</b> 服务器地址；要连局域网服务器，请改用上面 ① 或 ② 的打开方式。</p>
+ <p>前提：服务器端（服务器版 server）已在服务器电脑上开机运行；本 HTML单机版只负责连接与操作，账套/凭证等业务数据全部保存在服务器端，本机只记住服务器地址、主题和不透明度偏好。</p>
+ <div class="row"><input id="srv" style="flex:1" placeholder="http://192.168.1.10:8866">
+ <button onclick="connect()">连接服务器</button></div>
+ <p id="connMsg"></p>
+</div>
+<div class="card hide" id="stepLogin">
+ <h2>② 登录（服务器账号）</h2>
+ <div class="row"><input id="user" placeholder="账号"><input id="pass" type="password" placeholder="密码">
+ <button onclick="login()">登录</button><button class="ghost" onclick="backConnect()">换服务器</button></div>
+ <p id="loginMsg"></p>
+</div>
+<div class="card hide" id="stepApp">
+ <div class="app-shell">
+ <aside class="side" id="navPanel" aria-label="导航栏">
+ <div class="brand">夏种财务<small>HTML单机版 · 服务器版 v2.3.0</small></div>
+ <div id="navGrid"></div>
+  <div class="opacity-box" aria-label="不透明度调节">
+   <h4>不透明度调节</h4>
+   <div class="opacity-row"><label for="navOpacity">导航栏不透明度</label><span class="opacity-val" id="navOpacityVal">92%</span>
+    <input class="opacity-slider" id="navOpacity" data-opacity="nav" type="range" min="10" max="100" step="1" value="92" oninput="setOpacity('nav',this.value)"></div>
+   <div class="opacity-row"><label for="workOpacity">右侧操作页不透明度</label><span class="opacity-val" id="workOpacityVal">96%</span>
+    <input class="opacity-slider" id="workOpacity" data-opacity="work" type="range" min="10" max="100" step="1" value="96" oninput="setOpacity('work',this.value)"></div>
+   <div class="opacity-presets">
+    <button type="button" class="ghost" onclick="setOpacityPreset(100,100)">恢复不透明</button>
+    <button type="button" class="ghost" onclick="setOpacityPreset(65,78)">半透明</button>
+    <button type="button" class="ghost" onclick="setOpacityPreset(35,50)">低不透明</button>
+   </div>
+   <p class="opacity-note">往左拉是降低不透明度：导航栏和右侧操作页分开调，调低后透见后面的背景（毛玻璃效果）。设置会自动保存。</p>
+  </div>
+ </aside>
+ <div class="maincol">
+ <div class="app-head"><div class="row">
+ <b id="meInfo"></b><span id="onlineInfo" class="onlinePill off">○ 未连接</span>
+ <select id="bookSel" onchange="loadAll()" title="账套"></select>
+ <select id="periodSel" onchange="setPeriod(this.value)" title="期间"></select>
+ <input id="newBook" placeholder="新账套名（管理员）"><button class="pill" onclick="createBook()">建账套</button>
+ <button class="pill" onclick="loadAll()">刷新服务器数据</button><span id="syncInfo">999+账套 / 未同步</span>
+ <button class="pill" onclick="document.getElementById('bookSel').focus()">切换账套</button>
+ <button class="pill" onclick="xzGearMenu(event)" title="齿轮设置">⚙ 齿轮设置</button><button class="pill" onclick="xzSharePanel()">一键分享</button><button class="pill danger" onclick="logout()">退出登录</button></div></div>
+ <main class="work-panel" id="workPanel" aria-label="右侧操作页面">
+ <div id="tab-vouchers">
+  <div class="lemon-bar"><button onclick="saveAndNew()">保存并新增</button><button onclick="saveVoucher()">保存</button>
+  <button onclick="xzPrintMenu(event)">打印 ▾</button><button onclick="xzMoreMenu(event)">更多 ▾</button>
+  <span style="flex:1"></span><button class="ghost" onclick="xzShortcutPanel()">⌨ 快捷键</button><button class="ghost" onclick="xzColumnPanel()">列设置</button><button onclick="prevVoucher()">上一页</button><button onclick="nextVoucher()">下一页</button><span id="vMsg"></span></div>
+  <div class="lemon-head"><select id="vword"><option>记</option><option>收</option><option>付</option><option>转</option></select>
+  <input id="vno" style="width:60px;text-align:center" placeholder="1"><span>号</span>
+  <span>日期:</span><input id="vdate" type="date">
+  <span class="tip">亲，按回车键，能快速选择单元格哟！</span>
+  <span>附单据</span><input id="vattachNum" style="width:50px"><span>张</span>
+  <a href="#" onclick="voucherAttach();return false">附件</a><a href="#" onclick="voucherRemark();return false">备注</a>
+  <span>放大</span><button class="ghost" onclick="document.documentElement.requestFullscreen()">全屏</button></div>
+  <input id="vsummary" type="hidden">
+  <div class="wrap"><table class="vtable"><thead>
+  <tr><th rowspan="2" style="width:50px">序号</th><th rowspan="2">摘要</th><th rowspan="2">会计科目</th><th>借方金额</th><th>贷方金额</th></tr>
+  <tr><th><div class="amt-head"><span>亿</span><span>千</span><span>百</span><span>十</span><span>万</span><span>千</span><span>百</span><span>十</span><span>元</span><span>角</span><span>分</span></div></th>
+  <th><div class="amt-head"><span>亿</span><span>千</span><span>百</span><span>十</span><span>万</span><span>千</span><span>百</span><span>十</span><span>元</span><span>角</span><span>分</span></div></th></tr></thead>
+  <tbody id="lines"></tbody>
+  <tfoot><tr><td colspan="3" class="vtotal">合计：<span id="vTotalCn">零元整</span></td><td id="vDebitTotal"></td><td id="vCreditTotal"></td></tr></tfoot></table></div>
+  <div class="row"><button class="ghost" onclick="addLine()">+ 分录行</button><span>制单人：<b id="vMaker">会计</b></span></div>
+  <h4>已保存凭证（服务器）</h4>
+  <div class="wrap"><table><thead><tr><th>日期</th><th>凭证号</th><th>摘要</th><th>借方</th><th>贷方</th><th>录入/修改</th><th>状态</th><th>操作</th></tr></thead>
+  <tbody id="vBody"></tbody></table></div>
+ </div>
+ <div id="tab-subjects" class="hide"><h3>科目 · 内置2026年小企业会计准则</h3>
+  <div class="row"><input id="scode" list="stdSubjects" placeholder="编码"><input id="sname" list="stdSubjectNames" placeholder="名称">
+  <button onclick="saveSubject()">保存科目到服务器</button><button onclick="importStdSubjects()">一键导入内置科目到账套</button></div>
+  <div class="stdbar"><button class="ghost" onclick="setStdCat('全部')">全部</button><button class="ghost" onclick="setStdCat('资产')">资产</button><button class="ghost" onclick="setStdCat('负债')">负债</button><button class="ghost" onclick="setStdCat('权益')">权益</button><button class="ghost" onclick="setStdCat('成本')">成本</button><button class="ghost" onclick="setStdCat('损益')">损益</button><input id="stdSearch" placeholder="搜索编码/名称" oninput="renderStdSubjects()"><span id="stdCount"></span></div>
+  <h4>内置科目表（凭证科目编码/名称可直接下拉选择，选编码自动带名称，选名称自动带编码）</h4>
+  <div class="wrap"><table><thead><tr><th>编码</th><th>名称</th><th>类别</th><th>余额方向</th><th>操作</th></tr></thead><tbody id="stdBody"></tbody></table></div>
+  <h4>当前账套服务器科目</h4>
+  <div class="wrap"><table><thead><tr><th>编码</th><th>名称</th></tr></thead><tbody id="sBody"></tbody></table></div>
+ </div>
+ <div id="tab-report" class="hide"><h3>科目余额表（服务器计算）</h3>
+  <div class="wrap"><table><thead><tr><th>编码</th><th>科目</th><th>借方合计</th><th>贷方合计</th><th>余额</th></tr></thead>
+  <tbody id="rBody"></tbody></table></div><p id="rTotal"></p>
+ </div>
+
+ <div id="tab-module" class="hide"><h3 id="modTitle"></h3><p id="modDesc" style="color:#567"></p>
+  <div id="modForm" class="row"></div>
+  <div class="row"><button onclick="saveRecord()">保存到服务器</button><button class="ghost" onclick="loadRecords()">刷新</button>
+  <button class="ghost" onclick="exportRecords()">导出CSV</button><span id="modMsg"></span></div>
+  <div class="wrap"><table><thead id="modHead"></thead><tbody id="modBody"></tbody></table></div>
+  <p id="modSum"></p></div>
+ <div id="tab-home" class="hide"><h3>首页（服务器数据概览）</h3><div id="homeBox"></div></div>
+ <div id="tab-books" class="hide"><h3>账簿（服务器凭证汇总）</h3><div class="wrap"><table><thead><tr><th>科目</th><th>借方</th><th>贷方</th><th>余额</th></tr></thead><tbody id="booksBody"></tbody></table></div></div>
+ <div id="tab-fullreport" class="hide"><h3>报表：资产负债表 / 利润表 / 税务（服务器计算）</h3><div id="fullBox"></div>
+  <div class="row"><button onclick="loadFull()">刷新报表</button><button class="ghost" onclick="window.print()">打印</button></div></div>
+ <div id="tab-close" class="hide"><h3>结账</h3><div class="row"><input id="closeMonth" type="month">
+  <button onclick="doClose(false)">结账锁定</button><button class="ghost" onclick="doClose(true)">反结账</button></div><div id="closedBox"></div></div>
+ <div id="tab-chat" class="hide"><h3>聊天文件（服务器聊天 + 文件收发：单文件最大10G，同时发送10个）</h3><div id="atBox" class="hide" style="border:1px solid #93c5fd;border-radius:8px;padding:6px;margin:6px 0;background:#eff6ff"></div><div id="chatBox" style="max-height:300px;overflow:auto"></div>
+  <div class="row"><input id="chatText" placeholder="输入消息，输入 @ 可@某人" style="flex:1" oninput="atInput(this)"><button class="ghost" onclick="showAtList()">＠某人</button><button onclick="sendChat()">发送</button><button class="ghost" onclick="loadChat()">刷新</button> <button class="ghost" onclick="clearChat()">清理聊天记录</button> <button class="ghost" id="msgSoundBtn" onclick="toggleMsgSound()">🔊 提示音：开</button><button class="ghost" onclick="xzAtAll()">＠所有人</button><button class="ghost" onclick="xzExportChat()">导出聊天记录</button></div>
+  <h4>文件收发（存服务器，员工/管理员都可下载）</h4>
+  <div class="row"><input id="filePick" type="file" multiple style="flex:1"><button onclick="sendFiles()">发送文件</button><button class="ghost" onclick="loadFiles()">刷新文件区</button></div>
+  <p style="color:#64748b">单个文件最大 10G，可同时发送 10 个（多选超过10个的排队等候）；分片上传、断点续传（中断后重选同一文件继续）、每文件独立进度可取消/失败重试。诚实提醒：发送时浏览器页不要关；速度取决于局域网和服务器硬盘，10G 文件需要较长时间；服务器硬盘空间不足会失败。</p>
+  <div id="upBox"></div><div id="fileBox"></div></div>
+ <div id="tab-settings" class="hide"><h3>设置（存服务器）</h3>
+  <div class="row"><label>税率%<input id="setTax" type="number" step="0.1"></label><label>公司名<input id="setCompany"></label>
+  <button onclick="saveSettings()">保存到服务器</button></div><p>服务器地址、200人上限、快照在服务器端配置；管理员后台可立即快照。</p><div class="opacity-box"><h4>⚙ 齿轮/列设置/快捷键/一键分享</h4><div class="row"><button class="ghost" onclick="xzGearMenu(event)">⚙ 齿轮设置</button><button class="ghost" onclick="xzColumnPanel()">列设置（当前表格显隐列）</button><button class="ghost" onclick="xzShortcutPanel()">⌨ 快捷键表</button><button class="ghost" onclick="xzSharePanel()">一键分享</button></div><div class="row"><label><input type="checkbox" id="xzSetKeys" onchange="xzSetPref('keys',this.checked)"> 启用快捷键</label><label><input type="checkbox" id="xzSetScroll" onchange="xzSetPref('scroll',this.checked)"> 手机底部上滑/下滑按钮</label><label><input type="checkbox" id="xzSetMsgSound" onchange="xzSetMsgSound(this.checked)"> 聊天/文件提示音</label></div></div><div class="opacity-box"><h4>员工二维码/链接登录（管理员生成，一次性，专业版服务器）</h4><div class="row"><input id="xzEmpUser" placeholder="员工账号"><button onclick="xzEmpLink()">生成员工登录链接</button><button class="ghost" onclick="xzCopyEmpLink()">复制链接</button></div><p id="xzEmpLinkMsg" style="word-break:break-all"></p><p class="opacity-note">生成后把链接发给员工，员工扫码/打开链接免密登录（一次性、7天过期、重生成旧码失效）；服务器版（8765）无此接口时会如实提示，请用专业版（8866）。页面本身不生成二维码图片，可把链接粘贴到任意二维码工具生成二维码再发员工。</p></div></div>
+ <div id="tab-theme" class="hide"><h3>主题</h3><div class="navgrid">
+  <button onclick="setTheme('#0f2a52','#1769aa')">深空商务</button><button onclick="setTheme('#123524','#1d7a4f')">森林护眼</button>
+  <button onclick="setTheme('#2a0f2e','#8e44ad')">樱粉星云</button><button onclick="setTheme('#111','#b8860b')">黑金奢华</button></div>
+  <div class="opacity-box" id="designBox"><h4>🎨 设计升级 v2.3.0：12种双渐变配色 · 4种形式 · 8个方向 · 12种按钮特效</h4>
+<p class="opacity-note">点选实时预览，自动保存本机；点「保存到服务器」可同步服务器设置。按钮提示音可关闭。</p>
+<h4>12种双渐变配色</h4><div class="dz-grid" id="dzPalettes"></div>
+<h4>渐变形式（4种）</h4><div class="dz-grid" id="dzForms" style="grid-template-columns:repeat(4,1fr)"></div>
+<h4>渐变方向（8个）</h4><div class="dz-dir" id="dzDirs"></div>
+<div class="dz-preview" id="dzPreview">夏种财务 v2.3.0 预览</div>
+<h4>12个按钮 · 12种动态特效（点选应用到全部按钮）</h4><div class="dz-grid" id="dzFx"></div>
+<div class="dz-grid" style="grid-template-columns:repeat(2,1fr)"><button type="button" id="dzSoundBtn" onclick="toggleBtnSound()">🔊 按钮提示音：开</button>
+<button type="button" onclick="resetDesign()">恢复默认设计</button></div></div><div class="opacity-box"><h4>双区不透明度（与左侧导航栏下方滑杆同步）</h4>
+   <div class="opacity-row"><label>导航栏不透明度</label><span class="opacity-val" data-opacity-val="nav">92%</span>
+    <input class="opacity-slider" data-opacity="nav" type="range" min="10" max="100" step="1" value="92" oninput="setOpacity('nav',this.value)"></div>
+   <div class="opacity-row"><label>右侧操作页不透明度</label><span class="opacity-val" data-opacity-val="work">96%</span>
+    <input class="opacity-slider" data-opacity="work" type="range" min="10" max="100" step="1" value="96" oninput="setOpacity('work',this.value)"></div>
+   <div class="opacity-presets"><button type="button" class="ghost" onclick="setOpacityPreset(100,100)">恢复不透明</button><button type="button" class="ghost" onclick="setOpacityPreset(65,78)">半透明</button><button type="button" class="ghost" onclick="setOpacityPreset(35,50)">低不透明</button></div><p class="opacity-note">降低不透明度不是变白：是让面板变透，能看到面板后面的背景。网页版透见页面背景；桌面窗口本身支持透明时可透见桌面。</p></div></div>
+ <div id="tab-help" class="hide"><h3>帮助</h3><div class="row"><button onclick="xzSharePanel()">一键分享</button><button class="ghost" onclick="xzShortcutPanel()">⌨ 快捷键表</button><button class="ghost" onclick="xzColumnPanel()">列设置</button><button class="ghost" onclick="xzGearMenu(event)">⚙ 齿轮设置</button><button class="ghost" onclick="xzScan()">📷 扫码</button></div><p>v2.3.0 33总结补齐：齿轮设置/列设置（表格列显隐保存本机）、真实快捷键（Ctrl+S 保存凭证、Alt+数字切导航、回车移格、Ctrl+Enter 发聊天，见快捷键表）、一键分享（13平台复制文案+打开，系统分享/复制/导出）、手机底部上滑/下滑、联系作者双指三击打开开发者文档（导出TXT/Markdown/一键分享）、设置→主题/聊天文件/管理员后台/帮助入口恢复、账套设置真实页面、上一页/下一页真实翻凭证、凭证附件真实上传存服务器、打印/更多下拉子菜单、员工登录链接生成与扫码免密登录（专业版）、管理员重置密码/停用/启用。</p><p>v2.3.0 更新：修复凭证科目名称重影字体（清除文字阴影/描边，科目编码与名称并排显示不重叠）；内置2026年小企业会计准则科目表（资产/负债/权益/成本/损益，编码/名称/余额方向），凭证录入可下拉选择自动互填，科目页可分类搜索、一键导入当前账套。</p><p>v2.3.0 更新：聊天增加＠某人——输入 @ 或点「＠某人」弹出在线/员工列表选择，插入 @姓名；被＠消息黄色高亮标记，对方收到横幅+声音+未读提醒。</p><p>v2.3.0 更新：聊天页新增「清理聊天记录」按钮，二次确认后清理（服务器有接口则服务器清理，无接口本机隐藏旧记录），新消息正常。</p><p>v2.3.0 更新：修复顶部在线人数显示 0/200——登录后立即上报心跳并计数，管理员+员工都计入实际在线人数（如 2/200），每5秒心跳实时刷新；旧服务器无在线字段时至少显示 1/200，不再显示 0。</p><p>v2.3.0 更新：顶部横条内容居中排列（账号/绿色在线按钮/账套下拉/期间/建账套/刷新服务器数据/切换账套/退出登录居中，不再靠左）；功能不变。</p><p>v2.3.0 更新：顶部在线状态改为绿色按钮（● 在线）；服务器旧版无在线字段时显示「● 在线（服务器待升级）」，不再显示 undefined；未连接为灰色。员工列表绿色/灰色状态同步。</p><p>v2.3.0 更新：修复导航栏按钮颜色不跟随主题——主题配色/渐变形式/方向/按钮特效现在应用到全部按钮，包括左侧导航栏、顶部横条、登录/连接按钮；在「主题」页切换即时生效。</p><p>v2.3.0 更新：布局参考专业版占满样子——左侧窄导航栏竖排（图标+文字单列）、顶部横条（账套/期间/同步/账号/切换账套/退出登录）、右侧主区铺满剩余宽度，全屏无两侧留空；手机端导航自动变三列。功能不变。</p><p>v1.0.0 设计升级：12种双渐变配色、4种渐变形式（线性/径向/锥形/网格）、8个方向按钮、12个按钮12种动态特效、按钮提示音可关闭；在「主题」页切换，实时预览，保存本机并可同步服务器。</p><p>v0.9.9 更新：HTML 单机版文件内标题/标注由「HTML版」改为「HTML单机版」（在线版保持「HTML版」，服务器自带页保持「服务器版」）；其余功能不变。HTML单机版 v2.3.0（与服务器版同步）：标题正下方标注「HTML单机版」（在线版保持「HTML版」）；连接入口说明补全（服务器自带页 http://服务器IP:8866 推荐 / 本文件本地打开填服务器地址 / GitHub Pages https 不能连局域网 http 的诚实提示）。服务器版 v0.9.7 同期标注为「服务器版」。v0.9.1 更新：新增双区不透明度调节——导航栏不透明度、右侧操作页不透明度两个独立滑杆（10%–100%），降低后半透明毛玻璃透见背景，自动保存并可随设置同步到服务器。v0.9.0：发票、工资、库存及全部未迁板块迁入服务器优先模式（fwqyx27）。v0.9.8 更新：新消息提示（收到聊天/文件消息有提示音+右上角横幅+未读角标，不在聊天页也能看到，点横幅直达聊天；提示音可在聊天页开关）。v0.9.7 更新：新增文件收发（聊天页文件区，单文件最大10G、同时发送10个，分片上传/断点续传/独立进度/取消/失败重试，存服务器可下载；发送时勿关页面，速度取决于局域网与服务器硬盘）。v0.9.6 更新：修复员工端聊天看不到聊天记录（聊天全公司可见，不受账套分配限制；打开聊天页自动加载历史并每3秒实时刷新，发送后自己立即可见）。v0.9.5 更新：员工 200 人在线上限；员工列表实时在线状态按钮（绿=在线/灰=未登录）+ 正在操作的账套实时显示（切换账套自动上报，管理员列表自动刷新，不用手动同步）；页面热更新（服务器下发新页面，员工点提示刷新升级不用重装，带版本号与更新内容说明，校验失败回退旧版）；EXE/专业版客户端程序改动需装新版。</p>
+  <p>联系作者 QQ 710013903（点联系作者复制；鼠标三击右键或触屏双指三击打开开发者文档）</p>
+  <button id="contactBtn">联系作者</button><div id="devDoc" class="hide"><h4>开发者文档·开发进度</h4><p>v0.8.0 服务器优先试用 → v0.9.0 全模块迁入服务器端 → v0.9.1 双区不透明度 → v0.9.5 服务器版标注（HTML版保留 HTML 字样）→ HTML版同步 v0.9.5 → v0.9.7 修复员工端聊天记录不可见。→ v0.9.7 文件收发（单文件10G/同时10个/分片断点续传）→ v0.9.8 新消息提示（声音/横幅/未读角标）→ v0.9.9 HTML单机版标注 → v1.0.0 设计升级（12配色/4形式/8方向/12特效/提示音可关）→ v2.3.0 专业版式占满布局（左窄导航竖排+顶横条+右主区铺满）→ v2.3.0 导航栏按钮颜色跟随主题（全部按钮）→ v2.3.0 顶部横条内容居中。→ v2.3.0 33总结第一路：齿轮/列设置/快捷键/一键分享/双指三击开发者文档导出分享/手机滑动按钮/设置子入口恢复/账套设置页/翻凭证/附件上传/打印更多子菜单/员工登录链接/重置密码停用启用。</p><div class="row"><button class="ghost" onclick="xzDevExport('txt')">导出开发者文档TXT</button><button class="ghost" onclick="xzDevExport('md')">导出Markdown</button><button class="ghost" onclick="xzSharePanel(document.getElementById('devDoc').innerText)">一键分享开发者文档</button><button class="ghost" onclick="document.getElementById('devDoc').classList.add('hide')">关闭开发者文档</button></div></div></div>
+ <div id="tab-admin" class="hide"><h3>管理员后台：在线用户 / 分配 / 操作日志</h3>
+  <button onclick="loadAdmin()">刷新后台</button>
+  <button class="ghost" onclick="snapNow()">立即快照备份</button><span id="aMsg"></span>
+  <h4>页面热更新（小改动不用重装）</h4>
+  <p>HTML版/服务器自带页：管理员发布新页面后，员工端自动提示版本号与更新内容，点「立即热更新」刷新即升级；新页面校验失败自动回退旧版。EXE/专业版客户端程序本身的改动需安装新版（数据保留），页面改动走热更新。</p>
+  <div class="row"><input id="hotVer" placeholder="新版本号 如 v2.3.0"><input id="hotNotes" placeholder="更新内容说明" style="flex:1">
+  <input id="hotFile" type="file" accept=".html"><button onclick="publishHot()">发布热更新</button>
+  <button class="ghost" onclick="rollbackHot()">回退上一版页面</button></div>
+  <h4>在线用户（实时更新：员工切换账套自动上报，不用点刷新；最多 200 人同时在线）</h4><div class="wrap"><table><thead><tr><th>账号</th><th>姓名</th><th>IP</th><th>正在做</th><th>正在操作的账套</th><th>最后活动</th><th>操作</th></tr></thead><tbody id="onlineBody"></tbody></table></div>
+  <h4>员工列表（实时在线状态：<span style="color:#1d9e57">● 绿色=已连接服务器在线</span>，<span style="color:#8a99a8">● 灰色=未登录</span>；含正在操作的账套，自动刷新）</h4>
+  <div class="row"><input id="nu" placeholder="新账号"><input id="nn" placeholder="姓名">
+  <input id="np" placeholder="初始密码"><button onclick="createUser()">新增员工</button></div>
+  <div id="assignBox"></div>
+  <h4>员工账号操作（重置密码/停用/启用/登录链接）</h4><div class="row"><input id="xzAdmUser" placeholder="员工账号"><input id="xzAdmPass" placeholder="新密码（重置时填）"><button class="ghost" onclick="xzAdmReset()">重置密码</button><button class="ghost" onclick="xzAdmEnable(false)">停用</button><button class="ghost" onclick="xzAdmEnable(true)">启用</button><button class="ghost" onclick="xzEmpLink(document.getElementById('xzAdmUser').value)">生成员工登录链接</button></div><p id="xzAdmMsg" style="word-break:break-all"></p><h4>操作日志（全部操作都在服务器端留痕）</h4>
+  <div class="wrap"><table><thead><tr><th>时间</th><th>用户</th><th>操作</th><th>详情</th></tr></thead><tbody id="logBody"></tbody></table></div>
+ </div>
+ </main>
+ </div>
+ </div>
+</div>
+<script>
+function setOnlinePill(state,text){var e=document.getElementById('onlineInfo');if(!e)return;e.className='onlinePill '+(state||'off');e.textContent=text;}
+function onlineText(j){if(!j)return null;var n=(j.online!==undefined&&!Array.isArray(j.online))?j.online:(j.online_count!==undefined?j.online_count:(j.onlineCount!==undefined?j.onlineCount:(Array.isArray(j.online)?j.online.length:undefined)));var m=j.max_online||j.maxOnlineUsers||j.maxOnline||200;if(n===undefined)return null;n=parseInt(n,10);if(isNaN(n))n=0;if(typeof ME!=='undefined'&&ME&&n<1)n=1;return '● 在线 '+n+'/'+m;}
+
+var BASE='',TOKEN='',ME=null,BOOKS=[],VOUCHERS=[],EDIT=null,HEART=null,PAGE_VERSION='v2.3.0',ADMIN_TIMER=null;
+/* v0.9.5 双区不透明度：nav=导航栏，work=右侧操作页；本地立即保存，服务器设置同步 */
+var OPACITY={nav:92,work:96};
+function clampOpacity(v){v=parseInt(v,10);if(isNaN(v))v=96;return Math.max(10,Math.min(100,v))}
+function applyOpacity(){
+ document.documentElement.style.setProperty('--nav-opacity',(OPACITY.nav/100).toFixed(2));
+ document.documentElement.style.setProperty('--work-opacity',(OPACITY.work/100).toFixed(2));
+ document.querySelectorAll('.opacity-slider').forEach(function(el){el.value=OPACITY[el.getAttribute('data-opacity')]});
+ var nv=$('navOpacityVal'),wv=$('workOpacityVal');if(nv)nv.textContent=OPACITY.nav+'%';if(wv)wv.textContent=OPACITY.work+'%';
+ document.querySelectorAll('[data-opacity-val]').forEach(function(el){el.textContent=OPACITY[el.getAttribute('data-opacity-val')]+'%'});
+}
+function setOpacity(which,value){OPACITY[which]=clampOpacity(value);applyOpacity();
+ try{localStorage.setItem('xzc_nav_opacity',OPACITY.nav);localStorage.setItem('xzc_work_opacity',OPACITY.work)}catch(e){}
+}
+function setOpacityPreset(nav,work){setOpacity('nav',nav);setOpacity('work',work)}
+function loadOpacityLocal(){try{
+ var n=localStorage.getItem('xzc_nav_opacity'),w=localStorage.getItem('xzc_work_opacity');
+ if(n!==null)OPACITY.nav=clampOpacity(n); if(w!==null)OPACITY.work=clampOpacity(w);
+}catch(e){} applyOpacity()}
+
+function $(id){return document.getElementById(id)}
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function api(path,opt){opt=opt||{};opt.headers=Object.assign({'Content-Type':'application/json','X-Token':TOKEN},opt.headers||{});
+ return fetch(BASE+path,opt).then(function(r){return r.json().then(function(j){j._status=r.status;return j})})}
+/* 本地仅保存服务器地址，不保存任何账套/凭证数据 */
+(function(){var saved=localStorage.getItem('xzc_server')||'';
+ if(location.hostname&&location.hostname.indexOf('github.io')<0) saved=location.origin;
+ $('srv').value=saved; if(saved) connect();})();
+function normAddr(v){v=String(v||'').trim().replace(/：/g,':').replace(/／/g,'/').replace(/。/g,'.').replace(/\s+/g,'');v=v.replace(/\/+$/,'');if(v&&!/^https?:\/\//i.test(v))v='http://'+v;var m=v.match(/^(https?:\/\/)(\d{1,3}(?:\.\d{1,3}){3})$/i);if(m)v=m[1]+m[2]+':8866';return v}
+function connect(){BASE=normAddr($('srv').value);$('srv').value=BASE;
+ if(!BASE){$('connMsg').textContent='请填服务器地址，如 http://192.168.1.10:8866';return}
+ if(location.protocol==='https:'&&BASE.indexOf('http://')===0){
+   $('connMsg').textContent='⚠ 当前是 https 页面，浏览器会拦截 http 局域网服务器。请改用 http://服务器IP:8866 打开，或填 https 服务器地址。';return}
+ $('connMsg').textContent='连接中…';
+ fetch(BASE+'/api/health').then(function(r){return r.json()}).then(function(j){
+  if(!j.ok)throw new Error('服务器无响应');
+  localStorage.setItem('xzc_server',BASE);
+  $('connMsg').textContent='✅ 已连接 '+j.app+' '+j.version+'，'+(onlineText(j)?onlineText(j)+' 人':'● 在线（服务器待升级）')+'，服务器时间 '+(j.server_time||'');
+  $('stepConnect').classList.add('hide');$('stepLogin').classList.remove('hide');
+ }).catch(function(e){$('connMsg').textContent='❌ 连接失败：'+e.message+'。请按顺序检查：①服务器电脑已启动且窗口没关；②地址端口填对（专业版8866/EXE版8765，IP是服务器电脑的局域网IP）；③两台同一WiFi/局域网；④服务器电脑防火墙放行：右键管理员版「以管理员身份运行」一次自动放行，或防火墙入站规则放行TCP 8765/8866；⑤服务器网络改专用：设置→网络→WLAN→网络配置文件类型→专用。'})}
+function backConnect(){$('stepLogin').classList.add('hide');$('stepConnect').classList.remove('hide')}
+function login(){api('/api/login',{method:'POST',body:JSON.stringify({username:$('user').value.trim(),password:$('pass').value})})
+ .then(function(j){if(!j.ok){$('loginMsg').textContent='❌ '+j.err;return}
+  TOKEN=j.token;ME=j.user;$('pass').value='';
+  $('meInfo').textContent=ME.name+'（'+ME.username+'，'+(ME.role==='admin'?'管理员':'员工')+'）';
+  var _ot=onlineText(j); if(_ot)setOnlinePill('on',_ot); else setOnlinePill('warn','● 在线 1/200（服务器待升级）');
+  var _ab=$('adminBtn');if(_ab)_ab.style.display=ME.role==='admin'?'':'none';
+  $('stepLogin').classList.add('hide');$('stepApp').classList.remove('hide');document.body.classList.add('app-on');initPeriod();
+  $('vdate').value=new Date().toISOString().slice(0,10);addLine();addLine();loadBooks();
+  sendHeartbeat();HEART=setInterval(sendHeartbeat,5000);checkHot();setInterval(checkHot,60000);startMsgNotify();ADMIN_TIMER=setInterval(function(){if(ME&&ME.role==='admin'&&!$('tab-admin').classList.contains('hide'))loadAdmin()},5000);
+ }).catch(function(e){$('loginMsg').textContent='❌ '+e.message})}
+function sendHeartbeat(){if(!TOKEN)return;api('/api/heartbeat',{method:'POST',body:JSON.stringify({action:window._action||'查看账套',book_id:bookId()})}).then(function(j){var _ot=onlineText(j);if(_ot)setOnlinePill('on',_ot);else if(ME)setOnlinePill('warn','● 在线 1/200（服务器待升级）');if(j&&j.page_version&&j.page_version!==PAGE_VERSION)showHot(j.page_version,j.hot_notes)}).catch(function(){})}
+function checkHot(){if(!BASE)return;fetch(BASE+'/api/hotupdate/check?current='+encodeURIComponent(PAGE_VERSION)).then(function(r){return r.json()}).then(function(j){if(j.ok&&j.update_available)showHot(j.version,j.notes)}).catch(function(){})}
+function showHot(ver,notes){var b=$('hotBanner');if(!b||b.getAttribute('data-ver')===ver)return;b.setAttribute('data-ver',ver);
+ b.style.display='block';b.innerHTML='<b>🔥 热更新可用：'+esc(ver)+'</b>（当前页面 '+PAGE_VERSION+'）<br>更新内容：'+esc(notes||'')+
+ '<br><button onclick="applyHot()">立即热更新（不用重装）</button> <button class="ghost" onclick="document.getElementById(\'hotBanner\').style.display=\'none\'">稍后再说</button>'}
+function applyHot(){var url=BASE+'/hotupdate/index.html';
+ fetch(url).then(function(r){return r.text()}).then(function(t){
+  if(t.indexOf('夏种财务')<0||t.indexOf('</html>')<0)throw new Error('新页面校验失败');
+  location.href=url+'?t='+Date.now();})
+ .catch(function(e){alert('热更新失败（'+e.message+'），已保留当前旧版页面，可继续做账。')})}
+function publishHot(){var f=$('hotFile').files[0];if(!f)return alert('先选择新页面 HTML 文件');
+ if(!$('hotVer').value.trim())return alert('填新版本号');
+ f.text().then(function(t){api('/api/admin/hotupdate/publish',{method:'POST',body:JSON.stringify({version:$('hotVer').value.trim(),notes:$('hotNotes').value.trim(),html:t})})
+ .then(function(j){alert(j.ok?('✅ 热更新已发布 '+j.version+'，员工端将自动提示升级'):('❌ '+j.err))})})}
+function rollbackHot(){if(!confirm('回退到上一版页面？'))return;
+ api('/api/admin/hotupdate/rollback',{method:'POST',body:'{}'}).then(function(j){alert(j.ok?('已回退到 '+j.version):('❌ '+j.err))})}
+function logout(){api('/api/logout',{method:'POST',body:'{}'}).finally(function(){location.reload()})}
+function loadBooks(){api('/api/books').then(function(j){BOOKS=j.books||[];
+ $('bookSel').innerHTML=BOOKS.map(function(b){return '<option value="'+b.id+'">'+esc(b.name)+'</option>'}).join('')
+  ||'<option value="">（无分配账套，联系管理员分配）</option>';loadAll()})}
+function bookId(){return $('bookSel').value}
+function createBook(){if(!$('newBook').value.trim())return alert('填账套名');
+ api('/api/books/create',{method:'POST',body:JSON.stringify({name:$('newBook').value.trim()})})
+ .then(function(j){if(!j.ok)return alert(j.err);$('newBook').value='';loadBooks()})}
+function showTab(t){['vouchers','subjects','report','admin','module','home','books','fullreport','close','chat','settings','theme','help'].forEach(function(x){$('tab-'+x).classList.toggle('hide',x!==t)});
+ window._action={vouchers:'做凭证',subjects:'看科目',report:'看报表',admin:'管理员后台'}[t]||t;
+ if(t==='admin')loadAdmin(); if(t==='report')loadReport();}
+function initPeriod(){var s=$('periodSel');if(!s||s.options.length)return;var d=new Date(),y=d.getFullYear(),m=d.getMonth()+1,cur=y+'-'+(m<10?'0':'')+m;
+ for(var i=0;i<24;i++){var mm=m-i,yy=y;while(mm<1){mm+=12;yy--}var v=yy+'-'+(mm<10?'0':'')+mm;var o=document.createElement('option');o.value=v;o.textContent=v;if(v===cur)o.selected=true;s.appendChild(o)}}
+function setPeriod(v){var cm=$('closeMonth');if(cm)cm.value=v;var vd=$('vdate');if(vd&&vd.value)vd.value=v+vd.value.slice(7);window._action='期间 '+v;sendHeartbeat()}
+function markSync(){var s=$('syncInfo');if(s)s.textContent='999+账套 / 员工已同步 '+new Date().toLocaleTimeString('zh-CN',{hour12:false})+'（v2.3.0）'}
+
+/* v2.3.0 内置2026年小企业会计准则科目表（资产/负债/权益/成本/损益） */
+var STD_SUBJECTS=[{"code": "1001", "name": "库存现金", "cat": "资产", "dir": "借"}, {"code": "1002", "name": "银行存款", "cat": "资产", "dir": "借"}, {"code": "1012", "name": "其他货币资金", "cat": "资产", "dir": "借"}, {"code": "1101", "name": "短期投资", "cat": "资产", "dir": "借"}, {"code": "1121", "name": "应收票据", "cat": "资产", "dir": "借"}, {"code": "1122", "name": "应收账款", "cat": "资产", "dir": "借"}, {"code": "1123", "name": "预付账款", "cat": "资产", "dir": "借"}, {"code": "1131", "name": "应收股利", "cat": "资产", "dir": "借"}, {"code": "1132", "name": "应收利息", "cat": "资产", "dir": "借"}, {"code": "1221", "name": "其他应收款", "cat": "资产", "dir": "借"}, {"code": "1401", "name": "材料采购", "cat": "资产", "dir": "借"}, {"code": "1402", "name": "在途物资", "cat": "资产", "dir": "借"}, {"code": "1403", "name": "原材料", "cat": "资产", "dir": "借"}, {"code": "1404", "name": "材料成本差异", "cat": "资产", "dir": "借"}, {"code": "1405", "name": "库存商品", "cat": "资产", "dir": "借"}, {"code": "1407", "name": "商品进销差价", "cat": "资产", "dir": "贷"}, {"code": "1408", "name": "委托加工物资", "cat": "资产", "dir": "借"}, {"code": "1411", "name": "周转材料", "cat": "资产", "dir": "借"}, {"code": "1421", "name": "消耗性生物资产", "cat": "资产", "dir": "借"}, {"code": "1501", "name": "长期债券投资", "cat": "资产", "dir": "借"}, {"code": "1511", "name": "长期股权投资", "cat": "资产", "dir": "借"}, {"code": "1601", "name": "固定资产", "cat": "资产", "dir": "借"}, {"code": "1602", "name": "累计折旧", "cat": "资产", "dir": "贷"}, {"code": "1604", "name": "在建工程", "cat": "资产", "dir": "借"}, {"code": "1605", "name": "工程物资", "cat": "资产", "dir": "借"}, {"code": "1606", "name": "固定资产清理", "cat": "资产", "dir": "借"}, {"code": "1621", "name": "生产性生物资产", "cat": "资产", "dir": "借"}, {"code": "1622", "name": "生产性生物资产累计折旧", "cat": "资产", "dir": "贷"}, {"code": "1623", "name": "公益性生物资产", "cat": "资产", "dir": "借"}, {"code": "1701", "name": "无形资产", "cat": "资产", "dir": "借"}, {"code": "1702", "name": "累计摊销", "cat": "资产", "dir": "贷"}, {"code": "1801", "name": "长期待摊费用", "cat": "资产", "dir": "借"}, {"code": "1901", "name": "待处理财产损溢", "cat": "资产", "dir": "借"}, {"code": "2001", "name": "短期借款", "cat": "负债", "dir": "贷"}, {"code": "2201", "name": "应付票据", "cat": "负债", "dir": "贷"}, {"code": "2202", "name": "应付账款", "cat": "负债", "dir": "贷"}, {"code": "2203", "name": "预收账款", "cat": "负债", "dir": "贷"}, {"code": "2211", "name": "应付职工薪酬", "cat": "负债", "dir": "贷"}, {"code": "2221", "name": "应交税费", "cat": "负债", "dir": "贷"}, {"code": "2231", "name": "应付利息", "cat": "负债", "dir": "贷"}, {"code": "2232", "name": "应付利润", "cat": "负债", "dir": "贷"}, {"code": "2241", "name": "其他应付款", "cat": "负债", "dir": "贷"}, {"code": "2501", "name": "长期借款", "cat": "负债", "dir": "贷"}, {"code": "2701", "name": "长期应付款", "cat": "负债", "dir": "贷"}, {"code": "2801", "name": "递延收益", "cat": "负债", "dir": "贷"}, {"code": "3001", "name": "实收资本", "cat": "权益", "dir": "贷"}, {"code": "3002", "name": "资本公积", "cat": "权益", "dir": "贷"}, {"code": "3101", "name": "盈余公积", "cat": "权益", "dir": "贷"}, {"code": "3103", "name": "本年利润", "cat": "权益", "dir": "贷"}, {"code": "3104", "name": "利润分配", "cat": "权益", "dir": "贷"}, {"code": "4001", "name": "生产成本", "cat": "成本", "dir": "借"}, {"code": "4101", "name": "制造费用", "cat": "成本", "dir": "借"}, {"code": "4301", "name": "研发支出", "cat": "成本", "dir": "借"}, {"code": "4401", "name": "工程施工", "cat": "成本", "dir": "借"}, {"code": "4403", "name": "机械作业", "cat": "成本", "dir": "借"}, {"code": "5001", "name": "主营业务收入", "cat": "损益", "dir": "贷"}, {"code": "5051", "name": "其他业务收入", "cat": "损益", "dir": "贷"}, {"code": "5111", "name": "投资收益", "cat": "损益", "dir": "贷"}, {"code": "5301", "name": "营业外收入", "cat": "损益", "dir": "贷"}, {"code": "5401", "name": "主营业务成本", "cat": "损益", "dir": "借"}, {"code": "5402", "name": "其他业务成本", "cat": "损益", "dir": "借"}, {"code": "5403", "name": "税金及附加", "cat": "损益", "dir": "借"}, {"code": "5601", "name": "销售费用", "cat": "损益", "dir": "借"}, {"code": "5602", "name": "管理费用", "cat": "损益", "dir": "借"}, {"code": "5603", "name": "财务费用", "cat": "损益", "dir": "借"}, {"code": "5711", "name": "营业外支出", "cat": "损益", "dir": "借"}, {"code": "5801", "name": "所得税费用", "cat": "损益", "dir": "借"}, {"code": "100201", "name": "银行存款-基本户", "cat": "资产", "dir": "借"}, {"code": "101201", "name": "其他货币资金-银行汇票存款", "cat": "资产", "dir": "借"}, {"code": "101202", "name": "其他货币资金-银行本票存款", "cat": "资产", "dir": "借"}, {"code": "101203", "name": "其他货币资金-信用卡存款", "cat": "资产", "dir": "借"}, {"code": "101204", "name": "其他货币资金-信用证保证金存款", "cat": "资产", "dir": "借"}, {"code": "101205", "name": "其他货币资金-存出投资款", "cat": "资产", "dir": "借"}, {"code": "101206", "name": "其他货币资金-外埠存款", "cat": "资产", "dir": "借"}, {"code": "122101", "name": "其他应收款-备用金", "cat": "资产", "dir": "借"}, {"code": "140301", "name": "原材料-原料及主要材料", "cat": "资产", "dir": "借"}, {"code": "140302", "name": "原材料-辅助材料", "cat": "资产", "dir": "借"}, {"code": "160101", "name": "固定资产-房屋建筑物", "cat": "资产", "dir": "借"}, {"code": "160102", "name": "固定资产-机器设备", "cat": "资产", "dir": "借"}, {"code": "160103", "name": "固定资产-运输工具", "cat": "资产", "dir": "借"}, {"code": "160104", "name": "固定资产-电子设备", "cat": "资产", "dir": "借"}, {"code": "221101", "name": "应付职工薪酬-工资", "cat": "负债", "dir": "贷"}, {"code": "221102", "name": "应付职工薪酬-职工福利", "cat": "负债", "dir": "贷"}, {"code": "221103", "name": "应付职工薪酬-社会保险费", "cat": "负债", "dir": "贷"}, {"code": "221104", "name": "应付职工薪酬-住房公积金", "cat": "负债", "dir": "贷"}, {"code": "221105", "name": "应付职工薪酬-工会经费", "cat": "负债", "dir": "贷"}, {"code": "221106", "name": "应付职工薪酬-职工教育经费", "cat": "负债", "dir": "贷"}, {"code": "222101", "name": "应交税费-应交增值税", "cat": "负债", "dir": "贷"}, {"code": "222102", "name": "应交税费-未交增值税", "cat": "负债", "dir": "贷"}, {"code": "222103", "name": "应交税费-应交消费税", "cat": "负债", "dir": "贷"}, {"code": "222104", "name": "应交税费-应交营业税", "cat": "负债", "dir": "贷"}, {"code": "222105", "name": "应交税费-应交资源税", "cat": "负债", "dir": "贷"}, {"code": "222106", "name": "应交税费-应交所得税", "cat": "负债", "dir": "贷"}, {"code": "222107", "name": "应交税费-应交土地增值税", "cat": "负债", "dir": "贷"}, {"code": "222108", "name": "应交税费-应交城市维护建设税", "cat": "负债", "dir": "贷"}, {"code": "222109", "name": "应交税费-应交房产税", "cat": "负债", "dir": "贷"}, {"code": "222110", "name": "应交税费-应交城镇土地使用税", "cat": "负债", "dir": "贷"}, {"code": "222111", "name": "应交税费-应交车船税", "cat": "负债", "dir": "贷"}, {"code": "222112", "name": "应交税费-应交个人所得税", "cat": "负债", "dir": "贷"}, {"code": "222113", "name": "应交税费-教育费附加", "cat": "负债", "dir": "贷"}, {"code": "222114", "name": "应交税费-矿产资源补偿费", "cat": "负债", "dir": "贷"}, {"code": "222115", "name": "应交税费-排污费", "cat": "负债", "dir": "贷"}, {"code": "310401", "name": "利润分配-提取法定盈余公积", "cat": "权益", "dir": "贷"}, {"code": "310402", "name": "利润分配-提取任意盈余公积", "cat": "权益", "dir": "贷"}, {"code": "310403", "name": "利润分配-应付利润", "cat": "权益", "dir": "贷"}, {"code": "310404", "name": "利润分配-未分配利润", "cat": "权益", "dir": "贷"}, {"code": "400101", "name": "生产成本-直接材料", "cat": "成本", "dir": "借"}, {"code": "400102", "name": "生产成本-直接人工", "cat": "成本", "dir": "借"}, {"code": "400103", "name": "生产成本-制造费用", "cat": "成本", "dir": "借"}, {"code": "560101", "name": "销售费用-职工薪酬", "cat": "损益", "dir": "借"}, {"code": "560102", "name": "销售费用-广告费", "cat": "损益", "dir": "借"}, {"code": "560103", "name": "销售费用-业务宣传费", "cat": "损益", "dir": "借"}, {"code": "560201", "name": "管理费用-职工薪酬", "cat": "损益", "dir": "借"}, {"code": "560202", "name": "管理费用-办公费", "cat": "损益", "dir": "借"}, {"code": "560203", "name": "管理费用-差旅费", "cat": "损益", "dir": "借"}, {"code": "560204", "name": "管理费用-业务招待费", "cat": "损益", "dir": "借"}, {"code": "560205", "name": "管理费用-折旧费", "cat": "损益", "dir": "借"}, {"code": "560206", "name": "管理费用-水电费", "cat": "损益", "dir": "借"}, {"code": "560301", "name": "财务费用-利息支出", "cat": "损益", "dir": "借"}, {"code": "560302", "name": "财务费用-利息收入", "cat": "损益", "dir": "借"}, {"code": "560303", "name": "财务费用-手续费", "cat": "损益", "dir": "借"}];
+var STD_CAT='全部';
+function stdByCode(c){return STD_SUBJECTS.find(function(s){return s.code===String(c||'').trim()})}
+function stdByName(n){n=String(n||'').trim();return STD_SUBJECTS.find(function(s){return s.name===n})||STD_SUBJECTS.find(function(s){return s.name.indexOf(n)>=0&&n})}
+function fillSubject(inp){var tr=inp.closest('.line');if(!tr)return;var lc=tr.querySelector('.lc'),ln=tr.querySelector('.ln');var s=stdByCode(lc.value)||stdByName(ln.value);if(s){lc.value=s.code;ln.value=s.name}}
+function ensureSubjectDatalist(){if(document.getElementById('stdSubjects'))return;var d=document.createElement('datalist');d.id='stdSubjects';d.innerHTML=STD_SUBJECTS.map(function(s){return '<option value="'+esc(s.code)+'">'+esc(s.code+' '+s.name+'（'+s.cat+'·'+s.dir+'方）')+'</option>'}).join('');document.body.appendChild(d);
+ var d2=document.createElement('datalist');d2.id='stdSubjectNames';d2.innerHTML=STD_SUBJECTS.map(function(s){return '<option value="'+esc(s.name)+'">'+esc(s.code+' '+s.name)+'</option>'}).join('');document.body.appendChild(d2)}
+function renderStdSubjects(){ensureSubjectDatalist();var q=($('stdSearch')?$('stdSearch').value.trim():'');
+ var rows=STD_SUBJECTS.filter(function(s){return (STD_CAT==='全部'||s.cat===STD_CAT)&&(!q||s.code.indexOf(q)>=0||s.name.indexOf(q)>=0)});
+ if($('stdBody'))$('stdBody').innerHTML=rows.map(function(s){return '<tr><td>'+esc(s.code)+'</td><td>'+esc(s.name)+'</td><td>'+esc(s.cat)+'</td><td>'+esc(s.dir)+'方</td><td><button class="ghost" onclick="useStdSubject(\''+s.code+'\')">用于凭证</button></td></tr>'}).join('');
+ if($('stdCount'))$('stdCount').textContent='内置2026年小企业会计准则科目 '+STD_SUBJECTS.length+' 个，当前显示 '+rows.length+' 个'}
+function setStdCat(c){STD_CAT=c;renderStdSubjects()}
+function useStdSubject(code){var s=stdByCode(code);if(!s)return;showTab('vouchers');ensureSubjectDatalist();
+ var empty=Array.prototype.find.call(document.querySelectorAll('.line'),function(r){return !r.querySelector('.lc').value});
+ if(!empty){addLine();empty=document.querySelectorAll('.line')[document.querySelectorAll('.line').length-1]}
+ empty.querySelector('.lc').value=s.code;empty.querySelector('.ln').value=s.name;empty.querySelector('.ls').focus()}
+function importStdSubjects(){if(!confirm('把内置2026年小企业会计准则科目（'+STD_SUBJECTS.length+'个）导入当前账套服务器？已存在的编码服务器会更新名称。'))return;
+ var i=0,ok=0;function next(){if(i>=STD_SUBJECTS.length){alert('导入完成：成功 '+ok+'/'+STD_SUBJECTS.length);loadSubjects();return}
+  var s=STD_SUBJECTS[i++];if($('stdCount'))$('stdCount').textContent='正在导入 '+i+'/'+STD_SUBJECTS.length+' '+s.code+' '+s.name;
+  api('/api/subjects/save',{method:'POST',body:JSON.stringify({book_id:bookId(),code:s.code,name:s.name})}).then(function(j){if(j&&j.ok)ok++;next()}).catch(function(){next()})}
+ next()}
+
+function loadAll(){ensureSubjectDatalist();markSync();sendHeartbeat();if(!bookId())return;loadVouchers();loadSubjects()}
+function loadVouchers(){window._action='做凭证';
+ api('/api/vouchers?book_id='+encodeURIComponent(bookId())).then(function(j){VOUCHERS=j.vouchers||[];
+ $('vBody').innerHTML=VOUCHERS.map(function(v){return '<tr><td>'+esc(v.vdate)+'</td><td>'+esc(v.vno)+'</td><td>'+esc(v.summary)+
+ '</td><td>'+v.debit+'</td><td>'+v.credit+'</td><td>'+esc(v.updated_by)+' '+esc(v.updated_at)+'</td><td>'+
+ (v.locked_by?'<span class="lock">🔒 '+esc(v.locked_by)+' 编辑中</span>':'可编辑')+
+ '</td><td><button class="ghost" onclick="editVoucher(\''+v.id+'\')">编辑</button>'+
+ '<button class="danger" onclick="delVoucher(\''+v.id+'\')">删除</button></td></tr>'}).join('')})}
+function amtCells(v){var n=Math.round((parseFloat(v)||0)*100),str=n?String(n).padStart(11,' '):'';return Array.from({length:11},function(_,i){return '<span>'+(str[i]&&str[i]!==' '?str[i]:'')+'</span>'}).join('')}
+function renderAmt(inp){inp.parentNode.querySelector('.cells').innerHTML=amtCells(inp.value);updateVoucherTotal()}
+function cnMoney(n){if(!n)return '零元整';var d='零壹贰叁肆伍陆柒捌玖',u=['','拾','佰','仟'],g=['','万','亿'],s='',int=Math.floor(n),dec=Math.round((n-int)*100),gi=0;while(int>0){var part=int%10000,ps='';for(var i=0;i<4;i++){var x=part%10;if(x)ps=d[x]+u[i]+ps;else if(ps&&ps[0]!=='零')ps='零'+ps;part=Math.floor(part/10)}if(ps)s=ps+g[gi]+s;int=Math.floor(int/10000);gi++}s=(s||'零')+'元';if(!dec)s+='整';else{s+=dec>=10?d[Math.floor(dec/10)]+'角':'零';if(dec%10)s+=d[dec%10]+'分'}return s}
+function updateVoucherTotal(){var td=0,tc=0;document.querySelectorAll('.line').forEach(function(r){td+=parseFloat(r.querySelector('.ld').value)||0;tc+=parseFloat(r.querySelector('.lr').value)||0});var a=document.getElementById('vTotalCn');if(a)a.textContent=cnMoney(td);var b=document.getElementById('vDebitTotal');if(b)b.textContent=td?td.toFixed(2):'';var c=document.getElementById('vCreditTotal');if(c)c.textContent=tc?tc.toFixed(2):''}
+function addLine(ln){ln=ln||{};var tr=document.createElement('tr');tr.className='line';var idx=document.querySelectorAll('.line').length+1;
+ tr.innerHTML='<td>'+idx+'</td><td><input class="ls" placeholder="摘要" value="'+esc(ln.summary||'')+'"></td>'+
+ '<td class="subjcell"><input class="lc" list="stdSubjects" placeholder="科目编码" onchange="fillSubject(this)" value="'+esc(ln.code||'')+'"><input class="ln" list="stdSubjectNames" placeholder="科目名称" onchange="fillSubject(this)" value="'+esc(ln.name||'')+'"></td>'+
+ '<td class="amt"><div class="cells">'+amtCells(ln.debit)+'</div><input class="ld" type="number" step="0.01" value="'+(ln.debit||'')+'" oninput="renderAmt(this)"></td>'+
+ '<td class="amt"><div class="cells">'+amtCells(ln.credit)+'</div><input class="lr" type="number" step="0.01" value="'+(ln.credit||'')+'" oninput="renderAmt(this)"></td>';
+ document.getElementById('lines').appendChild(tr);updateVoucherTotal()}
+function collectLines(){return Array.prototype.map.call(document.querySelectorAll('.line'),function(d){
+ return{code:d.querySelector('.lc').value.trim(),name:d.querySelector('.ln').value.trim(),summary:d.querySelector('.ls').value.trim(),
+ debit:parseFloat(d.querySelector('.ld').value)||0,credit:parseFloat(d.querySelector('.lr').value)||0}}).filter(function(x){return x.code})}
+function saveAndNew(){window._saveNew=true;saveVoucher()}
+function voucherMore(){var c=prompt('更多：1=增加分录行 2=清空当前凭证 3=打印','1');if(c==='1')addLine();else if(c==='2'){document.getElementById('lines').innerHTML='';addLine();addLine();addLine();addLine()}else if(c==='3')window.print()}
+function voucherAttach(){var f=document.createElement('input');f.type='file';f.onchange=function(){if(f.files[0])alert('附件已选择：'+f.files[0].name+'（随凭证保存时在聊天文件区上传存服务器）')};f.click()}
+function voucherRemark(){var r=prompt('凭证备注',window._vRemark||'');if(r!==null)window._vRemark=r}
+function prevVoucher(){alert('已是第一张/请在下方列表点编辑')}
+function nextVoucher(){alert('请在下方列表点编辑下一张')}
+function editVoucher(id){api('/api/lock',{method:'POST',body:JSON.stringify({resource:'voucher:'+id})}).then(function(j){
+ if(!j.ok)return alert(j.err);
+ var v=VOUCHERS.find(function(x){return x.id===id});EDIT=v;
+ $('vdate').value=v.vdate;$('vno').value=v.vno;$('vsummary').value=v.summary;
+ $('lines').innerHTML='';v.lines.forEach(addLine);$('vMsg').textContent='编辑中（已加锁，他人不可同时改）';window._action='编辑凭证 '+v.vno;})}
+function saveVoucher(force,copy){var payload={book_id:bookId(),vdate:$('vdate').value,vno:(($('vword')?$('vword').value:'记')+'-'+($('vno').value.trim()||'1')),
+ summary:(collectLines()[0]||{}).summary||$('vsummary').value.trim(),lines:collectLines(),attach_num:$('vattachNum')?$('vattachNum').value:'',remark:window._vRemark||'',force:!!force};
+ if(EDIT&&!copy){payload.id=EDIT.id;payload.rev=EDIT.rev}
+ api('/api/vouchers/save',{method:'POST',body:JSON.stringify(payload)}).then(function(j){
+  if(j.conflict){
+   var c=prompt('⚠ 服务器版已被 '+j.server.updated_by+' 于 '+j.server.updated_at+' 更新。\n输入 1=拉取服务器版（放弃本地改动）\n输入 2=本地另存为新凭证\n输入 3=确认覆盖服务器版（覆盖前自动备份快照）','1');
+   if(c==='1'){EDIT=j.server;editVoucher(j.server.id)}
+   else if(c==='2'){saveVoucher(false,true)}
+   else if(c==='3'){if(confirm('二次确认：覆盖服务器版？覆盖前会自动备份。')){EDIT.rev=j.server.rev;saveVoucher(true)}}
+   return}
+  if(!j.ok)return alert(j.err);
+  $('vMsg').textContent='✅ 已保存到服务器 rev '+j.rev+' '+new Date().toLocaleTimeString();
+  if(EDIT)api('/api/lock',{method:'POST',body:JSON.stringify({resource:'voucher:'+EDIT.id,release:true})});
+  EDIT=null;$('vsummary').value='';$('lines').innerHTML='';addLine();addLine();addLine();addLine();if(window._saveNew){$('vno').value=(parseInt($('vno').value)||1)+1;window._saveNew=false}loadVouchers();})}
+function delVoucher(id){if(!confirm('删除服务器上的这张凭证？'))return;
+ api('/api/vouchers/delete',{method:'POST',body:JSON.stringify({id:id})}).then(function(j){if(!j.ok)return alert(j.err);loadVouchers()})}
+function loadSubjects(){ensureSubjectDatalist();renderStdSubjects();api('/api/subjects?book_id='+encodeURIComponent(bookId())).then(function(j){
+ $('sBody').innerHTML=(j.subjects||[]).map(function(s){return '<tr><td>'+esc(s.code)+'</td><td>'+esc(s.name)+'</td></tr>'}).join('')})}
+function saveSubject(){api('/api/subjects/save',{method:'POST',body:JSON.stringify({book_id:bookId(),code:$('scode').value.trim(),name:$('sname').value.trim()})})
+ .then(function(j){if(!j.ok)return alert(j.err);loadSubjects()})}
+function loadReport(){api('/api/reports/balance?book_id='+encodeURIComponent(bookId())).then(function(j){
+ $('rBody').innerHTML=(j.rows||[]).map(function(a){return '<tr><td>'+esc(a.code)+'</td><td>'+esc(a.name)+'</td><td>'+a.debit+'</td><td>'+a.credit+'</td><td>'+a.balance+'</td></tr>'}).join('');
+ $('rTotal').textContent='借方合计 '+j.total_debit+' / 贷方合计 '+j.total_credit+(j.total_debit===j.total_credit?' ✅ 平':' ⚠ 不平')})}
+function loadAdmin(){api('/api/admin/online').then(function(j){
+ $('onlineBody').innerHTML=(j.online||[]).map(function(s){return '<tr><td>'+esc(s.username)+'</td><td>'+esc(s.name)+'</td><td>'+esc(s.ip)+
+ '</td><td>'+esc(s.action)+'</td><td>'+esc(s.current_book_name||'—')+'</td><td>'+new Date(s.last_seen_ts||s.last_seen*1000).toLocaleTimeString()+
+ '</td><td><button class="danger" onclick="kick(\''+s.token+'\',\''+esc(s.username)+'\')">强制下线</button></td></tr>'}).join('');
+ var _seen={},_n=0;(j.online||j.onlineUsers||[]).forEach(function(s){if(s.username&&!_seen[s.username]){_seen[s.username]=1;_n++}});if(j.online_count!==undefined)_n=j.online_count;if(j.onlineCount!==undefined)_n=j.onlineCount;if(_n<1)_n=1;setOnlinePill('on','● 在线 '+_n+'/'+(j.max_online||j.maxOnlineUsers||200))});
+ api('/api/admin/users').then(function(j){var asg={};(j.assignments||[]).forEach(function(a){asg[a.user_id+'|'+a.book_id]=1});
+  var _oc=(j.online_count!==undefined?j.online_count:(j.onlineCount!==undefined?j.onlineCount:(j.users||j.employees||[]).filter(function(u){return u.online}).length));if(_oc<1)_oc=1;setOnlinePill('on','● 在线 '+_oc+'/'+(j.max_online||j.maxOnlineUsers||200));
+  $('assignBox').innerHTML=(j.users||[]).map(function(u){return '<div class="row"><button type="button" class="onbtn '+(u.online?'on':'off')+'" onclick="alert(\''+esc(u.username)+(u.online?(' 在线，正在操作账套：'+esc(u.current_book_name||'未选账套')):' 未登录')+'\')">'+(u.online?'● 在线':'○ 未登录')+'</button><b>'+esc(u.username)+' '+esc(u.name)+'</b><span class="badge">'+esc(u.role)+'</span><span class="badge">正在操作：'+esc(u.online?(u.current_book_name||'未选账套'):'—')+'</span>'+
+   BOOKS.map(function(b){return '<label><input type="checkbox" '+(asg[u.id+'|'+b.id]?'checked':'')+
+    ' onchange="assign(\''+u.id+'\',\''+b.id+'\',this.checked)"> '+esc(b.name)+'</label>'}).join('')+'</div>'}).join('')});
+ api('/api/admin/logs').then(function(j){$('logBody').innerHTML=(j.logs||[]).map(function(l){
+  return '<tr><td>'+esc(l.ts)+'</td><td>'+esc(l.username)+'</td><td>'+esc(l.action)+'</td><td>'+esc(l.detail)+'</td></tr>'}).join('')})}
+function kick(token,name){if(!confirm('强制下线 '+name+'？'))return;
+ api('/api/admin/kick',{method:'POST',body:JSON.stringify({token:token,username:name})}).then(loadAdmin)}
+function assign(uid,bid,on){api('/api/admin/assign',{method:'POST',body:JSON.stringify({user_id:uid,book_id:bid,on:on})}).then(function(j){if(!j.ok)alert(j.err)})}
+function createUser(){api('/api/admin/users/save',{method:'POST',body:JSON.stringify({username:$('nu').value.trim(),name:$('nn').value.trim(),password:$('np').value,role:'staff'})})
+ .then(function(j){if(!j.ok)return alert(j.err);$('nu').value=$('nn').value=$('np').value='';loadAdmin()})}
+function snapNow(){api('/api/admin/snapshot-now',{method:'POST',body:'{}'}).then(function(j){$('aMsg').textContent=j.ok?'✅ 快照已存服务器':'❌ '+j.err})}
+
+var NAV=[['home','首页'],['bookset','账套'],['vouchers','凭证'],['books','账簿'],['fullreport','报表'],['invoice','发票'],['subjects','科目'],['close','结账'],['assets','固定资产'],['cashier','出纳管理'],['aux','辅助核算'],['ar','往来账龄'],['stock','库存管理'],['payroll','工资管理'],['tax','税务'],['budget','预算'],['expense','费用报销'],['contract','合同管理'],['approve','审批流'],['import','数据接口'],['users','员工管理'],['logs','日志'],['chat','聊天文件'],['settings','设置'],['theme','主题'],['help','帮助'],['report','科目余额表'],['admin','管理员后台']];
+var MODS={
+ invoice:{t:'发票',d:'进项/销项发票台账，税额汇总进报表税务',f:[['kind','类型 in进项/out销项'],['date','日期'],['no','发票号码'],['party','对方'],['amount','金额','number'],['tax','税额','number']]},
+ assets:{t:'固定资产',d:'资产卡片与折旧信息存服务器',f:[['name','资产名称'],['date','购入日期'],['cost','原值','number'],['life','年限','number'],['depr','累计折旧','number'],['note','备注']]},
+ cashier:{t:'出纳管理',d:'银行对账/现金日记',f:[['date','日期'],['account','账户'],['summary','摘要'],['income','收入','number'],['expense','支出','number'],['balance','余额','number']]},
+ aux:{t:'辅助核算',d:'客户/供应商/部门/项目辅助项',f:[['type','类别'],['code','编码'],['name','名称'],['note','备注']]},
+ ar:{t:'往来账龄',d:'应收应付账龄',f:[['party','往来单位'],['kind','应收/应付'],['date','日期'],['amount','金额','number'],['due','到期日'],['note','备注']]},
+ stock:{t:'库存管理',d:'库存商品出入库，数量金额存服务器',f:[['name','商品'],['spec','规格'],['qty','数量','number'],['price','单价','number'],['kind','入库/出库'],['date','日期']]},
+ payroll:{t:'工资管理',d:'工资表存服务器',f:[['month','月份'],['name','员工'],['base','基本工资','number'],['bonus','奖金','number'],['deduct','扣款','number'],['net','实发','number']]},
+ tax:{t:'税务',d:'申报记录；税额汇总见报表页服务器计算',f:[['month','月份'],['kind','税种'],['amount','税额','number'],['status','状态'],['note','备注']]},
+ budget:{t:'预算',d:'预算编制与执行',f:[['month','月份'],['item','项目'],['budget','预算','number'],['actual','实际','number'],['note','备注']]},
+ expense:{t:'费用报销',d:'报销单存服务器',f:[['date','日期'],['name','报销人'],['item','事项'],['amount','金额','number'],['status','状态']]},
+ contract:{t:'合同管理',d:'合同台账',f:[['no','合同号'],['party','对方'],['amount','金额','number'],['start','开始'],['end','结束'],['status','状态']]},
+ approve:{t:'审批流',d:'审批单与结果',f:[['title','事项'],['applicant','申请人'],['amount','金额','number'],['status','待审/通过/驳回'],['approver','审批人'],['note','意见']]},
+ import:{t:'数据接口',d:'粘贴JSON数组导入服务器（每项含module与data）',f:[['note','说明'],['json','JSON数组']]},
+ users:{t:'员工管理',d:'员工档案（登录账号在管理员后台建）',f:[['name','姓名'],['dept','部门'],['phone','电话'],['role','岗位'],['note','备注']]},
+ logs:{t:'日志',d:'业务日志记录（系统操作日志在管理员后台）',f:[['date','日期'],['title','事项'],['note','内容']]}
+};
+var CURMOD='',RECORDS=[],EDITREC=null;
+var NAV_ICON={home:'🏠',bookset:'📚',vouchers:'🧾',books:'📒',fullreport:'📊',invoice:'🧧',subjects:'🗂️',close:'🔒',assets:'🏭',cashier:'💰',aux:'🧩',ar:'⏳',stock:'📦',payroll:'💵',tax:'🏛️',budget:'🎯',expense:'🧮',contract:'📝',approve:'✅',import:'🔌',users:'👥',logs:'📜',chat:'💬',settings:'⚙️',theme:'🎨',help:'❓',report:'⚖️',admin:'🛡️'};
+function buildNav(){$('navGrid').innerHTML=NAV.map(function(n){var b='<button data-nav="'+n[0]+'" onclick="goNav(\''+n[0]+'\')"><span class="ic">'+(NAV_ICON[n[0]]||'•')+'</span>'+n[1]+'</button>';if(n[0]==='vouchers')b='<div class="voucher-wrap" id="voucherWrap">'+b+'<div class="voucher-sub"><button onclick="voucherSub(\'new\')">新增凭证</button><button class="sel" onclick="voucherSub(\'view\')">查看凭证</button><button onclick="voucherSub(\'archive\')">会计电子档案</button><button onclick="voucherSub(\'receipt\')">收票宝</button></div></div>';return b}).join('')}
+function voucherSub(k){document.querySelectorAll('.voucher-sub button').forEach(function(b){b.classList.remove('sel')});event.target.classList.add('sel');
+ if(k==='new'){goNav('vouchers');document.getElementById('lines').innerHTML='';addLine();addLine();addLine();addLine();window.scrollTo(0,0)}
+ else if(k==='view'){goNav('vouchers');loadVouchers();var e=document.getElementById('vBody');if(e)e.scrollIntoView({behavior:'smooth'})}
+ else if(k==='archive'){goNav('books')}
+ else if(k==='receipt'){goNav('invoice')}}
+function goNav(k){document.querySelectorAll('#navGrid button').forEach(function(b){b.classList.toggle('sel',b.getAttribute('data-nav')===k)});
+ if(k==='bookset'){window._action='账套';alert('账套在上方下拉切换；管理员可建账套并在后台分配');return}
+ if(MODS[k]){CURMOD=k;showTab('module');renderModForm();loadRecords();return}
+ showTab(k);
+ if(k==='home')loadHome(); if(k==='books')loadBooksTab(); if(k==='fullreport')loadFull();
+ if(k==='close')loadClosed(); if(k==='chat'){clearUnread();startChatAuto()} if(k==='settings')loadSettings();
+}
+function renderModForm(){var m=MODS[CURMOD];$('modTitle').textContent=m.t+'（服务器端）';$('modDesc').textContent=m.d;
+ $('modForm').innerHTML=m.f.map(function(f){return '<label>'+f[1]+'<input id="mf-'+f[0]+'" '+(f[2]?'type="'+f[2]+'"':'')+'></label>'}).join('');
+ $('modHead').innerHTML='<tr>'+m.f.map(function(f){return '<th>'+f[1]+'</th>'}).join('')+'<th>修改人</th><th>操作</th></tr>';EDITREC=null}
+function loadRecords(){window._action=MODS[CURMOD].t;
+ api('/api/records?book_id='+encodeURIComponent(bookId())+'&module='+CURMOD).then(function(j){RECORDS=j.records||[];
+  var m=MODS[CURMOD];var sum=0;
+  $('modBody').innerHTML=RECORDS.map(function(r){var amt=parseFloat(r.data.amount||r.data.net||0);if(amt)sum+=amt;
+   return '<tr>'+m.f.map(function(f){return '<td>'+esc(r.data[f[0]]==null?'':r.data[f[0]])+'</td>'}).join('')+
+   '<td>'+esc(r.updated_by)+'</td><td><button class="ghost" onclick="editRecord(\''+r.id+'\')">编辑</button><button class="danger" onclick="delRecord(\''+r.id+'\')">删除</button></td></tr>'}).join('');
+  $('modSum').textContent='共 '+RECORDS.length+' 条（服务器）'+(sum?'，金额合计 '+sum.toFixed(2):'')})}
+function editRecord(id){var r=RECORDS.find(function(x){return x.id===id});EDITREC=r;
+ MODS[CURMOD].f.forEach(function(f){$('mf-'+f[0]).value=r.data[f[0]]==null?'':r.data[f[0]]});$('modMsg').textContent='编辑中 rev '+r.rev}
+function saveRecord(force){var data={};MODS[CURMOD].f.forEach(function(f){var v=$('mf-'+f[0]).value;data[f[0]]=f[2]==='number'?(parseFloat(v)||0):v});
+ if(CURMOD==='import'&&data.json){try{var items=JSON.parse(data.json);
+   return api('/api/import',{method:'POST',body:JSON.stringify({book_id:bookId(),items:items})}).then(function(j){alert(j.ok?'已导入服务器 '+j.count+' 条':j.err);loadRecords()})}
+  catch(e){return alert('JSON格式错误：'+e.message)}}
+ var payload={book_id:bookId(),module:CURMOD,data:data,force:!!force};
+ if(EDITREC){payload.id=EDITREC.id;payload.rev=EDITREC.rev}
+ api('/api/records/save',{method:'POST',body:JSON.stringify(payload)}).then(function(j){
+  if(j.conflict){var c=prompt('服务器版已被 '+j.server.updated_by+' 更新。1=拉取服务器版 2=确认覆盖（先备份）','1');
+   if(c==='1'){EDITREC=j.server;editRecord(j.server.id);loadRecords()}else if(c==='2'&&confirm('二次确认覆盖？')){EDITREC.rev=j.server.rev;saveRecord(true)}return}
+  if(!j.ok)return alert(j.err);$('modMsg').textContent='✅ 已保存到服务器';EDITREC=null;renderModForm();loadRecords()})}
+function delRecord(id){if(!confirm('删除服务器上这条记录？'))return;
+ api('/api/records/delete',{method:'POST',body:JSON.stringify({book_id:bookId(),id:id})}).then(function(j){if(!j.ok)alert(j.err);loadRecords()})}
+function exportRecords(){var m=MODS[CURMOD];var rows=[m.f.map(function(f){return f[1]})];
+ RECORDS.forEach(function(r){rows.push(m.f.map(function(f){return r.data[f[0]]==null?'':r.data[f[0]]}))});
+ var csv=rows.map(function(r){return r.join(',')}).join('\n');
+ var a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv'}));a.download=CURMOD+'.csv';a.click()}
+function loadHome(){api('/api/reports/full?book_id='+encodeURIComponent(bookId())).then(function(j){
+ $('homeBox').innerHTML='<p>资产 '+j.balance_sheet.assets+' · 负债 '+j.balance_sheet.liabilities+' · 权益 '+j.balance_sheet.equity+' · 利润 '+j.income.profit+'</p><p>应交税费（销项-进项）'+j.tax.payable+'</p>'})}
+function loadBooksTab(){api('/api/reports/balance?book_id='+encodeURIComponent(bookId())).then(function(j){
+ $('booksBody').innerHTML=(j.rows||[]).map(function(a){return '<tr><td>'+esc(a.code)+' '+esc(a.name)+'</td><td>'+a.debit+'</td><td>'+a.credit+'</td><td>'+a.balance+'</td></tr>'}).join('')})}
+function loadFull(){api('/api/reports/full?book_id='+encodeURIComponent(bookId())).then(function(j){var b=j.balance_sheet,i=j.income,t=j.tax;
+ $('fullBox').innerHTML='<h4>资产负债表</h4><p>资产 '+b.assets+' = 负债 '+b.liabilities+' + 权益 '+b.equity+' + 未分配利润 '+b.profit+'（差额 '+b.check+'）</p>'+
+ '<h4>利润表</h4><p>收入 '+i.revenue+' - 费用成本 '+i.expense+' = 利润 '+i.profit+'</p>'+
+ '<h4>税务</h4><p>进项税 '+t.input_tax+' · 销项税 '+t.output_tax+' · 应交 '+t.payable+'</p>'})}
+function loadClosed(){api('/api/closed?book_id='+encodeURIComponent(bookId())).then(function(j){
+ $('closedBox').innerHTML='已结账月份：'+((j.closed||[]).map(function(x){return x.month+'（'+x.closed_by+'）'}).join('、')||'无')})}
+function doClose(reopen){var m=$('closeMonth').value;if(!m)return alert('选月份');
+ api(reopen?'/api/reopen':'/api/close',{method:'POST',body:JSON.stringify({book_id:bookId(),month:m})}).then(function(j){if(!j.ok)alert(j.err);loadClosed()})}
+var CHAT_TIMER=null;
+function chatClearedAt(){return +(localStorage.getItem('xz-chat-cleared-at')||0)}
+function filterCleared(msgs){var t=chatClearedAt();if(!t)return msgs;return msgs.filter(function(m){var w=Date.parse(String(m.ts||m.created||'').replace(' ','T'));return isNaN(w)||w>t})}
+function renderChat(msgs){msgs=filterCleared(msgs||[]);var box=$('chatBox');var nearBottom=box.scrollHeight-box.scrollTop-box.clientHeight<80;
+ box.innerHTML=msgs.length?msgs.map(function(m){var who=m.name||m.sender_name||m.username||m.sender||'';var when=String(m.ts||m.created||'').replace('T',' ').slice(0,19);
+  var atMe=ME&&(String(m.text||'').indexOf('@'+ME.name)>=0||String(m.text||'').indexOf('@'+ME.username)>=0);var body=esc(m.text).replace(/@([^\s@]+)/g,'<span style="background:#fef08a;color:#854d0e;font-weight:700;border-radius:4px;padding:0 3px">@$1</span>');return '<p style="'+(atMe?'background:#fef9c3;border-left:4px solid #eab308;padding:6px':'')+'"><b>'+esc(who)+'</b>'+(atMe?' <span style="color:#b45309;font-weight:700">＠了你</span>':'')+' <span style="color:#64748b">'+esc(when)+'</span><br>'+body+'</p>'}).join('')
+  :'<p style="color:#64748b">暂无聊天记录，在下方输入消息发送。</p>';
+ if(nearBottom)box.scrollTop=box.scrollHeight}
+function loadChat(){/* v0.9.7 员工端聊天修复：兼容专业版(/api/chat/list,sender_name/created)与服务器版(/api/chat,username/ts)两种接口字段 */
+ api('/api/chat').then(function(j){
+  if(j&&j.ok&&j.messages)return renderChat(j.messages);
+  return api('/api/chat/list').then(function(j2){
+   if(j2&&j2.ok&&j2.messages)return renderChat(j2.messages);
+   $('chatBox').innerHTML='<p style="color:#b91c1c">聊天记录加载失败：'+esc((j2&&j2.err)||(j&&j.err)||'服务器无响应')+'，点「刷新」重试。</p>'})})
+ .catch(function(e){$('chatBox').innerHTML='<p style="color:#b91c1c">聊天记录加载失败：'+esc(e.message)+'，请确认已连接服务器后点「刷新」。</p>'})}
+function startChatAuto(){loadChat();loadFiles();if(CHAT_TIMER)clearInterval(CHAT_TIMER);
+ CHAT_TIMER=setInterval(function(){if(!$('tab-chat').classList.contains('hide')){loadChat();loadFiles()}},3000)}
+function clearChat(){if(!confirm('确定清理聊天记录吗？清理后本机列表为空，新消息正常显示。'))return;
+ api('/api/chat/clear',{method:'POST',body:'{}'}).then(function(j){
+  if(j&&j.ok){localStorage.removeItem('xz-chat-cleared-at');renderChat([]);alert('聊天记录已清理（服务器）');loadChat();return}
+  throw new Error((j&&j.err)||'服务器无清理接口')})
+ .catch(function(){localStorage.setItem('xz-chat-cleared-at',String(Date.now()));renderChat([]);alert('服务器无清理接口，已在本机清理隐藏旧记录；新消息正常显示。')})}
+
+var AT_USERS=[];
+function atInput(el){var v=el.value;if(v.slice(-1)==='@'||/@[^\s@]*$/.test(v)&&v.indexOf('@')>=0&&v.slice(-1)!==' ')showAtList();else $('atBox').classList.add('hide')}
+function showAtList(){var box=$('atBox');box.classList.remove('hide');box.innerHTML='加载员工列表…';
+ Promise.all([api('/api/admin/users').catch(function(){return null}),api('/api/admin/online').catch(function(){return null})]).then(function(r){
+  var users=(r[0]&&(r[0].users||r[0].employees))||[];var online={};((r[1]&&r[1].online)||[]).forEach(function(u){online[u.username]=1});
+  if(!users.length&&r[1])users=(r[1].online||[]);
+  AT_USERS=users.filter(function(u){return !ME||u.username!==ME.username});
+  if(!AT_USERS.length){box.innerHTML='暂无其他员工（服务器未返回员工列表时，可直接输入 @姓名 发送）';return}
+  box.innerHTML='<b>选择要＠的人：</b> '+AT_USERS.map(function(u,i){var on=u.online||online[u.username];return '<button class="ghost" onclick="pickAt('+i+')">'+(on?'🟢':'⚪')+' @'+esc(u.name||u.username)+'</button>'}).join(' ')})}
+function pickAt(i){var u=AT_USERS[i];if(!u)return;var el=$('chatText');var name=u.name||u.username;
+ el.value=el.value.replace(/@[^\s@]*$/,'')+'@'+name+' ';$('atBox').classList.add('hide');el.focus()}
+function sendChat(){var txt=$('chatText').value.trim();if(!txt)return;
+ api('/api/chat/send',{method:'POST',body:JSON.stringify({book_id:bookId(),text:txt})})
+ .then(function(j){if(!j.ok)return alert(j.err||'发送失败');$('chatText').value='';loadChat()})
+ .catch(function(e){alert('发送失败：'+e.message)})}
+function saveSettings(){api('/api/settings/save',{method:'POST',body:JSON.stringify({book_id:bookId(),settings:{taxRate:$('setTax').value,company:$('setCompany').value,navOpacity:OPACITY.nav,workOpacity:OPACITY.work,design:JSON.stringify(DESIGN)}})})
+ .then(function(j){alert(j.ok?'已保存到服务器':j.err)})}
+function setTheme(a,b){document.body.style.background='linear-gradient(160deg,'+a+','+b+')';localStorage.setItem('xzc_theme',a+'|'+b)}
+(function(){var t=localStorage.getItem('xzc_theme');if(t){var x=t.split('|');setTheme(x[0],x[1])}
+ loadOpacityLocal();
+ buildNav();
+ var cb=$('contactBtn');if(cb){cb.onclick=function(){navigator.clipboard&&navigator.clipboard.writeText('710013903');alert('QQ 710013903 已复制')};
+  var n=0;cb.oncontextmenu=function(e){e.preventDefault();if(++n>=3){$('devDoc').classList.remove('hide');n=0}}}})();
+
+
+/* v0.9.8 新消息提示：登录后全局轮询（不在聊天页也提示），声音+横幅+未读角标+标题提醒；文件消息同样提示 */
+var MSG_SEEN=null,MSG_UNREAD=0,MSG_TIMER=null,MSG_TITLE=document.title;
+function msgSoundOn(){try{return localStorage.getItem('xzc_msg_sound')!=='0'}catch(e){return true}}
+function refreshMsgSoundBtn(){var b=$('msgSoundBtn');if(b)b.textContent=msgSoundOn()?'🔊 提示音：开':'🔇 提示音：关'}
+function toggleMsgSound(){try{localStorage.setItem('xzc_msg_sound',msgSoundOn()?'0':'1')}catch(e){}refreshMsgSoundBtn();if(msgSoundOn())playMsgSound()}
+function playMsgSound(){if(!msgSoundOn())return;try{var AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;
+ var ctx=window._msgCtx||(window._msgCtx=new AC());if(ctx.state==='suspended')ctx.resume();
+ [880,1318].forEach(function(f,i){var o=ctx.createOscillator(),g=ctx.createGain();o.type='sine';o.frequency.value=f;
+  g.gain.setValueAtTime(.0001,ctx.currentTime+i*.16);g.gain.exponentialRampToValueAtTime(.25,ctx.currentTime+i*.16+.02);
+  g.gain.exponentialRampToValueAtTime(.0001,ctx.currentTime+i*.16+.15);o.connect(g);g.connect(ctx.destination);
+  o.start(ctx.currentTime+i*.16);o.stop(ctx.currentTime+i*.16+.16)})}catch(e){}}
+function msgKey(m){return String(m.id||'')+'|'+String(m.username||m.sender||'')+'|'+String(m.ts||m.created||'')+'|'+String(m.text||'')}
+function chatVisible(){var t=$('tab-chat');return t&&!t.classList.contains('hide')&&!document.hidden}
+function updateUnreadBadge(){document.querySelectorAll('#navGrid button').forEach(function(b){
+  if(b.getAttribute('data-nav')==='chat')b.innerHTML='<span class="ic">💬</span>聊天文件'+(MSG_UNREAD?'<span class="unread-badge">'+MSG_UNREAD+'</span>':'')});
+ document.title=MSG_UNREAD?('【'+MSG_UNREAD+'条新消息】'+MSG_TITLE):MSG_TITLE}
+function clearUnread(){MSG_UNREAD=0;var b=$('msgBanner');if(b)b.style.display='none';updateUnreadBadge()}
+function openChatFromBanner(){clearUnread();goNav('chat')}
+function notifyNewMsgs(fresh){if(!fresh.length)return;var m=fresh[fresh.length-1];
+ var who=m.name||m.sender_name||m.username||m.sender||'同事';var txt=String(m.text||'');
+ var isFile=txt.indexOf('📎')===0||txt.indexOf('文件：')>=0;
+ var atMe=ME&&fresh.some(function(x){return String(x.text||'').indexOf('@'+ME.name)>=0||String(x.text||'').indexOf('@'+ME.username)>=0});if(chatVisible()&&!atMe)return;if(atMe)playMsgSound();
+ MSG_UNREAD+=fresh.length;updateUnreadBadge();playMsgSound();
+ var b=$('msgBanner');if(b){b.style.display='block';
+  b.innerHTML='<b>'+(atMe?'🔔 有人＠了你':(isFile?'📎 收到新文件':'💬 收到新消息'))+'（共 '+MSG_UNREAD+' 条未读）</b><br><b>'+esc(who)+'</b>：'+esc(txt.slice(0,120))+'<br><span style="color:#64748b">点这里打开聊天文件查看</span>'}
+ if(window.Notification&&Notification.permission==='granted'){try{new Notification(isFile?'夏种财务：收到新文件':'夏种财务：收到新消息',{body:who+'：'+txt.slice(0,100)})}catch(e){}}}
+function checkNewMsgs(){if(!TOKEN||!ME)return;
+ api('/api/chat').then(function(j){if(j&&j.ok&&j.messages)return j.messages;
+  return api('/api/chat/list').then(function(j2){return (j2&&j2.ok&&j2.messages)||null})})
+ .then(function(msgs){if(!msgs)return;
+  if(MSG_SEEN===null){MSG_SEEN={};msgs.forEach(function(m){MSG_SEEN[msgKey(m)]=1});return}
+  var fresh=msgs.filter(function(m){var k=msgKey(m);if(MSG_SEEN[k])return false;MSG_SEEN[k]=1;
+   return String(m.username||m.sender||'')!==String(ME.username||'')});
+  if(fresh.length){notifyNewMsgs(fresh);if(chatVisible()){renderChat(msgs);loadFiles()}}})
+ .catch(function(){})}
+function startMsgNotify(){refreshMsgSoundBtn();MSG_SEEN=null;clearUnread();
+ if(window.Notification&&Notification.permission==='default'){try{Notification.requestPermission()}catch(e){}}
+ checkNewMsgs();if(MSG_TIMER)clearInterval(MSG_TIMER);MSG_TIMER=setInterval(checkNewMsgs,3000)}
+
+/* v0.9.7 文件收发：单文件最大10G、同时10个、分片/断点续传/独立进度/取消/重试 */
+var MAX_FILE=10*1024*1024*1024,MAX_PAR=10,UPQ=[],UPRUN=0,UPSEQ=0;
+function fmtSize(n){n=+n||0;var u=['B','KB','MB','GB'];for(var i=0;i<4;i++){if(n<1024||i===3)return (Math.round(n*10)/10)+u[i];n/=1024}}
+function sendFiles(){var inp=$('filePick'),fs=[].slice.call(inp.files||[]);if(!fs.length)return alert('请先选择文件（可多选）');
+ fs.forEach(function(f){if(f.size>MAX_FILE){alert('「'+f.name+'」'+fmtSize(f.size)+' 超过单个最大 10G 上限，不能发送');return}
+  var t={seq:++UPSEQ,file:f,status:'排队中',pct:0,id:'',cancel:false};UPQ.push(t);renderUp()});
+ inp.value='';pumpUp()}
+function pumpUp(){while(UPRUN<MAX_PAR){var t=UPQ.filter(function(x){return x.status==='排队中'})[0];if(!t)break;
+  t.status='发送中';UPRUN++;renderUp();uploadOne(t).then(function(){UPRUN--;pumpUp()})}}
+function renderUp(){$('upBox').innerHTML=UPQ.map(function(t){return '<div style="border:1px solid #cbd5e1;border-radius:8px;padding:6px;margin:4px 0">'
+ +esc(t.file.name)+'（'+fmtSize(t.file.size)+'） '+esc(t.status)+' '+t.pct+'%'
+ +'<div style="height:8px;background:#e2e8f0;border-radius:4px"><div style="height:8px;border-radius:4px;background:#1769aa;width:'+t.pct+'%"></div></div>'
+ +(t.status==='发送中'||t.status==='排队中'?'<button class="ghost" onclick="cancelUp('+t.seq+')">取消</button>':'')
+ +(t.status.indexOf('失败')===0?'<button onclick="retryUp('+t.seq+')">重试（断点续传）</button>':'')+'</div>'}).join('')}
+function cancelUp(seq){var t=UPQ.filter(function(x){return x.seq===seq})[0];if(!t)return;t.cancel=true;
+ if(t.id)api('/api/files/cancel',{method:'POST',body:JSON.stringify({id:t.id})}).catch(function(){});
+ t.status='已取消';renderUp()}
+function retryUp(seq){var t=UPQ.filter(function(x){return x.seq===seq})[0];if(!t)return;t.cancel=false;t.status='排队中';renderUp();pumpUp()}
+function uploadOne(t){var f=t.file,fp=f.name+'|'+f.size+'|'+f.lastModified;
+ return api('/api/files/init',{method:'POST',body:JSON.stringify({name:f.name,size:f.size,fingerprint:fp})}).then(function(j){
+  if(!j.ok)throw new Error(j.err||'服务器拒绝');
+  t.id=j.id;var cs=j.chunk_size||4*1024*1024,total=f.size?Math.ceil(f.size/cs):0,done={};
+  (j.received||[]).forEach(function(i){done[i]=1});
+  var sent=Object.keys(done).length;
+  t.pct=total?Math.round(sent/total*100):100;renderUp();
+  var chain=Promise.resolve();
+  for(var i=0;i<total;i++){(function(idx){if(done[idx])return;
+   chain=chain.then(function(){if(t.cancel)throw new Error('已取消');
+    var blob=f.slice(idx*cs,Math.min(f.size,(idx+1)*cs)),tryN=0;
+    function attempt(){return fetch(BASE+'/api/files/chunk?id='+encodeURIComponent(t.id)+'&index='+idx,
+      {method:'POST',headers:{'X-Token':TOKEN,'Content-Type':'application/octet-stream'},body:blob})
+      .then(function(r){return r.json()}).then(function(cj){if(!cj.ok)throw new Error(cj.err||'分片失败')})
+      .catch(function(e){if(t.cancel)throw e;if(++tryN<3)return attempt();throw e})}
+    return attempt().then(function(){sent++;t.pct=Math.round(sent/total*100);renderUp()})})})(i)}
+  return chain.then(function(){if(t.cancel)throw new Error('已取消');
+   return api('/api/files/complete',{method:'POST',body:JSON.stringify({id:t.id})})})
+   .then(function(cj){if(!cj.ok)throw new Error(cj.err||'完成失败');
+    t.status='✅ 已发送';t.pct=100;renderUp();loadFiles();loadChat()});
+ }).catch(function(e){if(t.status!=='已取消'){t.status='失败：'+e.message;renderUp()}})}
+function loadFiles(){api('/api/files').then(function(j){if(!j.ok){$('fileBox').innerHTML='<p style="color:#b91c1c">文件区加载失败：'+esc(j.err||'')+'</p>';return}
+ $('fileBox').innerHTML=(j.files&&j.files.length)?j.files.map(function(f){return '<div style="border:1px solid #cbd5e1;border-radius:8px;padding:6px;margin:4px 0">📎 '
+  +esc(f.name)+'（'+fmtSize(f.size)+'） 发送者 '+esc(f.sender_name||f.sender)+' '+esc(f.created)+' 下载'+(f.downloads||0)+'次 '
+  +'<a href="'+BASE+'/api/files/download?id='+encodeURIComponent(f.id)+'&token='+encodeURIComponent(TOKEN)+'">下载</a></div>'}).join('')
+  :'<p style="color:#64748b">暂无文件，在上方选择文件发送。</p>'})
+ .catch(function(e){$('fileBox').innerHTML='<p style="color:#b91c1c">文件区加载失败：'+esc(e.message)+'</p>'})}
+
+</script><script id="xzc-design-js">
+/* v1.0.0 设计升级 */
+var PALETTES=[['深空商务','#0f2a52','#1769aa'],['极光冰蓝','#0ea5e9','#22d3ee'],['熔火橙红','#7c2d12','#f97316'],['樱粉星云','#2a0f2e','#ec4899'],['森林护眼','#123524','#1d7a4f'],['黑金奢华','#111111','#b8860b'],['糖果多巴胺','#f472b6','#facc15'],['水晶玻璃','#38bdf8','#a5f3fc'],['霓虹电竞','#1e1b4b','#22ff88'],['宣纸国风','#78350f','#d6c7a8'],['海洋珊瑚','#0c4a6e','#fb7185'],['紫罗兰梦','#4c1d95','#c084fc']];
+var FORMS=[['线性','linear'],['径向','radial'],['锥形','conic'],['网格','mesh']];
+var DIRS=[['↑','上',0],['↗','右上',45],['→','右',90],['↘','右下',135],['↓','下',180],['↙','左下',225],['←','左',270],['↖','左上',315]];
+var FXS=['流光','波纹','弹跳','缩放','发光','扫光','旋转边框','浮起','按压凹陷','彩虹边','呼吸','翻转'];
+var DESIGN={palette:0,form:'linear',deg:160,fx:1,sound:true};
+try{var _d=JSON.parse(localStorage.getItem('xzc_design')||'null');if(_d)DESIGN=Object.assign(DESIGN,_d)}catch(e){}
+function gradientCSS(){var p=PALETTES[DESIGN.palette]||PALETTES[0],d=DESIGN.deg;
+ if(DESIGN.form==='radial')return 'radial-gradient(circle at 50% 40%,'+p[2]+','+p[1]+' 75%)';
+ if(DESIGN.form==='conic')return 'conic-gradient(from '+d+'deg at 50% 50%,'+p[1]+','+p[2]+','+p[1]+')';
+ if(DESIGN.form==='mesh')return 'radial-gradient(circle at 15% 15%,'+p[2]+'cc,transparent 55%),radial-gradient(circle at 85% 20%,'+p[1]+'cc,transparent 55%),radial-gradient(circle at 50% 90%,'+p[2]+'99,transparent 60%),linear-gradient('+d+'deg,'+p[1]+','+p[2]+')';
+ return 'linear-gradient('+d+'deg,'+p[1]+','+p[2]+')'}
+function applyDesign(){var p=PALETTES[DESIGN.palette]||PALETTES[0];
+ document.documentElement.style.setProperty('--g1',p[1]);document.documentElement.style.setProperty('--g2',p[2]);
+ document.documentElement.style.setProperty('--gdeg',DESIGN.deg+'deg');
+ document.body.style.background=gradientCSS();document.body.style.backgroundAttachment='fixed';
+ document.body.className=document.body.className.replace(/\bfx\d+\b/g,'').replace(/\bform-\w+\b/g,'').trim()+' fx'+DESIGN.fx+' form-'+DESIGN.form;
+ var pv=document.getElementById('dzPreview');if(pv)pv.style.background=gradientCSS();
+ document.querySelectorAll('#dzPalettes button').forEach(function(b,i){b.classList.toggle('sel',i===DESIGN.palette)});
+ document.querySelectorAll('#dzForms button').forEach(function(b){b.classList.toggle('sel',b.dataset.form===DESIGN.form)});
+ document.querySelectorAll('#dzDirs button').forEach(function(b){b.classList.toggle('sel',+b.dataset.deg===DESIGN.deg)});
+ document.querySelectorAll('#dzFx button').forEach(function(b,i){b.classList.toggle('sel',i+1===DESIGN.fx)});
+ var sb=document.getElementById('dzSoundBtn');if(sb)sb.textContent=DESIGN.sound?'🔊 按钮提示音：开':'🔇 按钮提示音：关';
+ try{localStorage.setItem('xzc_design',JSON.stringify(DESIGN))}catch(e){}}
+function buildDesign(){var pp=document.getElementById('dzPalettes');if(!pp)return;
+ pp.innerHTML=PALETTES.map(function(p,i){return '<button type="button" style="background:linear-gradient(135deg,'+p[1]+','+p[2]+')" onclick="DESIGN.palette='+i+';applyDesign()">'+p[0]+'</button>'}).join('');
+ document.getElementById('dzForms').innerHTML=FORMS.map(function(f){return '<button type="button" data-form="'+f[1]+'" style="background:linear-gradient(135deg,var(--g1),var(--g2))" onclick="DESIGN.form=\''+f[1]+'\';applyDesign()">'+f[0]+'</button>'}).join('');
+ document.getElementById('dzDirs').innerHTML=DIRS.map(function(d){return '<button type="button" data-deg="'+d[2]+'" onclick="DESIGN.deg='+d[2]+';applyDesign()">'+d[0]+'<small>'+d[1]+' '+d[2]+'°</small></button>'}).join('');
+ document.getElementById('dzFx').innerHTML=FXS.map(function(f,i){return '<button type="button" style="background:linear-gradient(135deg,var(--g1),var(--g2))" onclick="DESIGN.fx='+(i+1)+';applyDesign()">'+(i+1)+'.'+f+'</button>'}).join('');
+ applyDesign()}
+function toggleBtnSound(){DESIGN.sound=!DESIGN.sound;applyDesign()}
+function resetDesign(){DESIGN={palette:0,form:'linear',deg:160,fx:1,sound:true};applyDesign()}
+var _ac=null;function btnBeep(){if(!DESIGN.sound)return;try{_ac=_ac||new (window.AudioContext||window.webkitAudioContext)();
+ var o=_ac.createOscillator(),g=_ac.createGain();o.frequency.value=520+DESIGN.fx*40;o.type='sine';
+ g.gain.setValueAtTime(.12,_ac.currentTime);g.gain.exponentialRampToValueAtTime(.001,_ac.currentTime+.16);
+ o.connect(g);g.connect(_ac.destination);o.start();o.stop(_ac.currentTime+.17)}catch(e){}}
+document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('button'))btnBeep()},true);
+buildDesign();
+</script>
+<style id="lemon-v200">
+.side,.nav-panel{background:#0a2e1c!important;color:#e8f5ec}
+.brand{color:#fff;font-size:20px;font-weight:800;padding:10px}
+.brand small{display:block;font-size:12px;color:#9fd3ae;font-weight:400}
+#navGrid{display:block}
+#navGrid .lm-wrap{position:relative}
+#navGrid>div>button,#navGrid>button{display:flex;width:100%;height:48px;margin:0;background:transparent;color:#e8f5ec;border-radius:0;align-items:center;gap:8px;padding:0 16px;text-align:left;font-size:16px}
+#navGrid button.sel{background:#14532d!important;color:#fff;border-left:4px solid #4ade80}
+#navGrid button:hover{background:#11402a!important}
+.lm-sub{display:none;position:absolute;left:100%;top:0;min-width:190px;background:#fff;color:#222;box-shadow:0 8px 28px rgba(0,0,0,.28);z-index:99;padding:6px 0}
+.lm-wrap:hover .lm-sub,.lm-wrap:focus-within .lm-sub{display:block}
+.lm-sub button{display:block;width:100%;height:44px;margin:0;background:#fff!important;color:#222!important;text-align:left;padding:0 18px;border-radius:0}
+.lm-sub button:hover,.lm-sub button.sel{background:#37b24d!important;color:#fff!important}
+#lmTabs{display:flex;gap:2px;flex-wrap:wrap;background:#eef3f0;padding:6px;border-radius:10px;margin-bottom:10px}
+#lmTabs button{background:#fff;color:#333;min-height:38px;border-radius:6px 6px 0 0}
+#lmTabs button.sel{background:#37b24d;color:#fff}
+.lm-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:10px 0}
+.lm-card{background:linear-gradient(135deg,#14532d,#37b24d);color:#fff;border-radius:12px;padding:16px}
+.lm-card b{font-size:22px;display:block}
+@media(max-width:860px){.lm-sub{position:static;box-shadow:none}}
+@media print{.side,#lmTabs,.opacity-box{display:none!important}}
+</style>
+<script id="lemon-v200-js">
+var LM_NAV=[
+ ['home','🏠 首页',[]],
+ ['vouchers','🧾 凭证',[['new','新增凭证'],['view','查看凭证'],['template','凭证模板'],['summary','凭证汇总'],['organize','凭证整理'],['print','凭证打印'],['archive','会计电子档案'],['receipt','收票宝']]],
+ ['cashier','💰 资金',[['cash','现金日记账'],['bank','银行日记账'],['daily','资金日报']]],
+ ['invoice','🧧 发票',[['in','进项发票'],['out','销项发票'],['sum','发票汇总']]],
+ ['payroll','💵 工资',[['table','工资表'],['slip','工资条'],['taxcalc','个税申报']]],
+ ['assets','🏭 资产',[['fixed','固定资产'],['depr','资产折旧'],['intangible','无形资产']]],
+ ['close','🔒 期末结转',[['carry','期末结转'],['doclose','结账'],['reopen','反结账']]],
+ ['books','📒 账簿',[['detail','明细账'],['general','总账'],['balance','科目余额表'],['multi','多栏账']]],
+ ['fullreport','📊 报表',[['bs','资产负债表'],['pl','利润表'],['cf','现金流量表'],['bal','科目余额表']]],
+ ['tax','🏛️ 一键报税',[['declare','税务申报'],['payable','应交税费'],['records','报税记录']]],
+ ['settings','⚙️ 设置',[['subjects','科目设置'],['bookset','账套设置'],['system','系统设置'],['theme','主题'],['chat','聊天文件'],['admin','管理员后台'],['help','帮助']]]
+];
+var _goNav=goNav;
+function lmTabs(){var t=document.getElementById('lmTabs');if(t)return;var w=document.querySelector('.work-panel')||document.getElementById('stepApp');if(!w)return;t=document.createElement('div');t.id='lmTabs';t.innerHTML=[['home','首页'],['vouchers','新增凭证'],['view','查看凭证'],['cashier','现金日记账'],['fullreport','报表']].map(function(x){return '<button data-tab="'+x[0]+'" onclick="lmTab(\''+x[0]+'\')">'+x[1]+'</button>'}).join('');w.insertBefore(t,w.firstChild)}
+function lmTab(k){document.querySelectorAll('#lmTabs button').forEach(function(b){b.classList.toggle('sel',b.getAttribute('data-tab')===k)});if(k==='view')return lmSub('vouchers','view');goNav(k)}
+buildNav=function(){document.getElementById('navGrid').innerHTML=LM_NAV.map(function(n){var sub=n[2].length?'<div class="lm-sub">'+n[2].map(function(x){return '<button onclick="lmSub(\''+n[0]+'\',\''+x[0]+'\')">'+x[1]+'</button>'}).join('')+'</div>':'';return '<div class="lm-wrap"><button data-nav="'+n[0]+'" onclick="goNav(\''+n[0]+'\')">'+n[1]+(n[2].length?' ▸':'')+'</button>'+sub+'</div>'}).join('');lmTabs()};
+goNav=function(k){lmTabs();document.querySelectorAll('#navGrid>div>button').forEach(function(b){b.classList.toggle('sel',b.getAttribute('data-nav')===k)});_goNav(k);if(k==='home')lmHome()};
+function lmSub(nav,k){
+ if(nav==='vouchers'){
+  if(k==='new'){goNav('vouchers');var L=document.getElementById('lines');if(L){L.innerHTML='';addLine();addLine();addLine();addLine()}window.scrollTo(0,0);return}
+  if(k==='view'){goNav('vouchers');loadVouchers();var e=document.getElementById('vBody');if(e)e.scrollIntoView({behavior:'smooth'});return}
+  if(k==='template')return lmTemplate();
+  if(k==='summary')return lmSummary();
+  if(k==='organize')return lmOrganize();
+  if(k==='print'){goNav('vouchers');setTimeout(function(){window.print()},300);return}
+  if(k==='archive')return goNav('books');
+  if(k==='receipt')return goNav('invoice');
+ }
+ if(nav==='settings'){if(k==='subjects')return showTab('subjects'),loadSubjects();if(k==='bookset'){alert('账套在顶栏下拉切换；管理员可在后台建账套并分配');return}return goNav(k)}
+ if(nav==='close'){goNav('close');if(k==='reopen')alert('在结账页选月份后点「反结账」');return}
+ if(nav==='books'){if(k==='balance'||k==='general'||k==='multi')return showTab('report'),loadReport();goNav('books');return}
+ if(nav==='fullreport'){goNav('fullreport');return}
+ if(nav==='payroll'&&k==='taxcalc')return goNav('tax');
+ goNav(nav);
+ var d=document.getElementById('modDesc');if(d)d.textContent+=' · 当前：'+k;
+}
+function lmBox(html){goNav('vouchers');var e=document.getElementById('lmExtra');if(!e){e=document.createElement('div');e.id='lmExtra';var t=document.getElementById('tab-vouchers');t.appendChild(e)}e.innerHTML=html;e.scrollIntoView({behavior:'smooth'})}
+function lmTemplate(){var lines=typeof collectLines==='function'?collectLines():[];lmBox('<h3>凭证模板（服务器）</h3><div class="row"><input id="tplName" placeholder="模板名称"><button onclick="lmTplSave()">保存当前凭证为模板</button><button class="ghost" onclick="lmTplList()">刷新模板列表</button></div><div id="tplList"></div>');lmTplList()}
+function lmTplSave(){var name=document.getElementById('tplName').value.trim();if(!name)return alert('填模板名称');api('/api/records/save',{method:'POST',body:JSON.stringify({book_id:bookId(),module:'vtemplate',data:{name:name,lines:JSON.stringify(collectLines())}})}).then(function(j){alert(j.ok?'模板已保存到服务器':(j.err||'保存失败'));lmTplList()})}
+function lmTplList(){api('/api/records?book_id='+encodeURIComponent(bookId())+'&module=vtemplate').then(function(j){window._tpls=j.records||[];document.getElementById('tplList').innerHTML=_tpls.map(function(r,i){return '<p>'+esc(r.data.name)+' <button class="ghost" onclick="lmTplUse('+i+')">套用</button></p>'}).join('')||'<p>暂无模板，先填凭证再保存</p>'})}
+function lmTplUse(i){var lines=[];try{lines=JSON.parse(_tpls[i].data.lines||'[]')}catch(e){}var L=document.getElementById('lines');L.innerHTML='';(lines.length?lines:[{},{}]).forEach(function(x){addLine(x)});updateVoucherTotal();window.scrollTo(0,0)}
+function lmSummary(){api('/api/vouchers?book_id='+encodeURIComponent(bookId())).then(function(j){var vs=j.vouchers||[],m={};vs.forEach(function(v){var k=v.summary||'（无摘要）';m[k]=m[k]||{n:0,d:0,c:0};m[k].n++;m[k].d+=+v.debit||0;m[k].c+=+v.credit||0});lmBox('<h3>凭证汇总（服务器，共 '+vs.length+' 张）</h3><table><tr><th>摘要</th><th>张数</th><th>借方</th><th>贷方</th></tr>'+Object.keys(m).map(function(k){return '<tr><td>'+esc(k)+'</td><td>'+m[k].n+'</td><td>'+m[k].d.toFixed(2)+'</td><td>'+m[k].c.toFixed(2)+'</td></tr>'}).join('')+'</table>')})}
+function lmOrganize(){api('/api/vouchers?book_id='+encodeURIComponent(bookId())).then(function(j){var vs=(j.vouchers||[]).slice().sort(function(a,b){return String(a.vdate).localeCompare(String(b.vdate))});var bad=vs.filter(function(v){return Math.abs((+v.debit||0)-(+v.credit||0))>0.005});lmBox('<h3>凭证整理检查（服务器）</h3><p>共 '+vs.length+' 张，按日期排序如下；借贷不平 '+bad.length+' 张'+(bad.length?'：'+bad.map(function(v){return esc(v.vno)}).join('、'):'，全部平衡 ✅')+'</p><table><tr><th>顺序</th><th>日期</th><th>凭证号</th><th>摘要</th><th>借方</th><th>贷方</th></tr>'+vs.map(function(v,i){return '<tr><td>'+(i+1)+'</td><td>'+esc(v.vdate)+'</td><td>'+esc(v.vno)+'</td><td>'+esc(v.summary)+'</td><td>'+v.debit+'</td><td>'+v.credit+'</td></tr>'}).join('')+'</table>')})}
+function lmHome(){api('/api/reports/full?book_id='+encodeURIComponent(bookId())).then(function(j){var b=j.balance_sheet||{},i=j.income||{},t=j.tax||{};var cards=[['资产',b.assets],['负债',b.liabilities],['权益',b.equity],['利润',i.profit],['收入',i.revenue],['应交税费',t.payable]];var box=document.getElementById('homeBox');if(!box)return;box.innerHTML='<div class="lm-cards">'+cards.map(function(c){return '<div class="lm-card">'+c[0]+'<b>'+(c[1]==null?0:c[1])+'</b></div>'}).join('')+'</div><canvas id="lmChart" width="640" height="220" style="max-width:100%"></canvas>';var cv=document.getElementById('lmChart'),x=cv.getContext('2d'),vals=cards.map(function(c){return Math.abs(+c[1]||0)}),mx=Math.max.apply(null,vals.concat([1]));vals.forEach(function(v,idx){var h=v/mx*160;x.fillStyle='#37b24d';x.fillRect(30+idx*100,190-h,56,h);x.fillStyle='#333';x.fillText(cards[idx][0],30+idx*100,208)})}).catch(function(){})}
+document.addEventListener('DOMContentLoaded',function(){try{buildNav()}catch(e){}});
+</script>
+
+<script id="lemon-v230-js">
+var LM230_PAGES={
+archive:['会计电子档案',['档案编号','期间','档案类型','凭证号','保管期限','备注']],
+receipt:['收票宝',['收票日期','票据类型','对方单位','金额','状态','备注']],
+bank:['银行日记账',['日期','银行账户','摘要','收入','支出','余额']],
+statement:['银行对账单',['日期','银行账户','摘要','收入','支出','对账状态']],
+accounts:['资金账户',['账户名称','账户类型','账号','开户行','期初余额','当前余额']],
+otherjournal:['其他日记账',['日期','账户','摘要','收入','支出','余额']],
+transfer:['内部转账',['日期','转出账户','转入账户','金额','手续费','备注']],
+notes:['票据管理',['票据类型','票据号','出票日','到期日','金额','状态']],
+fundreport:['资金报表',['报表名称','账户','期初','本期收入','本期支出','期末']],
+checkgl:['核对总账',['科目','日记账余额','总账余额','差额','核对结果','备注']],
+category:['收支类别',['类别名称','收支方向','上级类别','对应科目','状态','备注']],
+yinqi:['银企互联',['银行','企业账号','连接状态','同步时间','流水笔数','备注']],
+acctset:['账户设置',['账户名称','默认账户','结算方式','启用状态','排序','备注']],
+expense:['费用发票',['日期','发票号','费用项目','报销人','金额','税额']],
+verify:['发票查验',['发票代码','发票号码','开票日期','金额','查验结果','备注']],
+invsettings:['发票设置',['设置项','税率','开票限额','默认税率','状态','备注']],
+oneticket:['一键取票',['取票日期','来源','票据类型','对方单位','金额','状态']],
+expensedoc:['费用单据',['单据号','日期','费用项目','部门','金额','审批状态']],
+fundlist:['发票资金一览',['期间','销项金额','进项金额','已收','已付','未收未付']],
+risk:['发票风险',['发票号','对方单位','金额','风险类型','风险等级','处理状态']],
+salarymanage:['工资管理',['期间','部门','员工','基本工资','奖金','实发工资']],
+employee:['员工信息',['工号','姓名','部门','职位','入职日期','状态']],
+slip:['工资条',['期间','员工','应发','扣款','实发','发放状态']],
+salaryset:['工资设置',['工资项目','计算方式','是否计税','排序','状态','备注']],
+salarystats:['工资统计',['期间','部门','人数','应发合计','扣款合计','实发合计']],
+social:['五险一金',['期间','员工','养老保险','医疗保险','失业保险','公积金']],
+assetmanage:['资产管理',['资产编码','资产名称','类别','购入日期','原值','净值']],
+assetcat:['资产类别',['类别编码','类别名称','折旧方法','使用年限','残值率','状态']],
+deprsum:['折旧汇总',['期间','类别','资产数量','本期折旧','累计折旧','净值']],
+assetreport:['资产报表',['期间','类别','原值','累计折旧','净值','资产数量']],
+assetset:['资产设置',['设置项','折旧方法','残值率','启用状态','排序','备注']],
+deprdetail:['折旧明细',['期间','资产名称','原值','本期折旧','累计折旧','净值']],
+assetsummary:['资产汇总',['类别','资产数量','原值合计','累计折旧','净值合计','备注']],
+catcheck:['类别核对',['类别','账面数量','实盘数量','差额','核对结果','备注']],
+detail:['明细账',['日期','凭证号','摘要','借方','贷方','余额']],
+general:['总账',['科目','期初余额','本期借方','本期贷方','期末余额','方向']],
+balance:['科目余额表',['科目编码','科目名称','期初余额','本期借方','本期贷方','期末余额']],
+auxdetail:['辅助明细账',['辅助项目','日期','摘要','借方','贷方','余额']],
+auxbalance:['辅助余额表',['辅助项目','期初余额','本期借方','本期贷方','期末余额','方向']],
+multi:['多栏账',['科目','栏目','借方','贷方','余额','备注']],
+qtydetail:['数量金额明细账',['商品','日期','数量','单价','金额','结存数量']],
+qtygeneral:['数量金额总账',['商品','期初数量','入库数量','出库数量','期末数量','期末金额']],
+auxitem:['核算项目余额表',['核算项目','期初余额','本期借方','本期贷方','期末余额','方向']],
+bs:['资产负债表',['项目','行次','期末余额','年初余额','备注','状态']],
+pl:['利润表',['项目','行次','本期金额','本年累计','备注','状态']],
+cf:['现金流量表',['项目','行次','本期金额','上期金额','备注','状态']],
+equity:['所有者权益变动表',['项目','行次','本期金额','上年金额','备注','状态']],
+receivable:['应收统计表',['客户','期初应收','本期应收','本期已收','期末应收','账龄']],
+payable:['应付统计表',['供应商','期初应付','本期应付','本期已付','期末应付','账龄']],
+incexp:['收入费用明细表',['项目','收入','成本','费用','利润','备注']],
+customreport:['自定义报表',['报表名称','统计口径','期间','金额','创建人','备注']],
+reporttpl:['报表模板',['模板名称','报表类型','适用期间','默认模板','状态','备注']],
+bal:['科目余额表',['科目编码','科目名称','期初余额','本期借方','本期贷方','期末余额']],
+taxmanage:['税务管理',['税种','申报期间','应纳税额','已缴税额','申报状态','截止日期']],
+taxrecords:['申报记录',['申报日期','税种','期间','税额','申报状态','回执号']],
+currency:['币别设置',['币别代码','币别名称','汇率','本位币','状态','备注']],
+aux:['辅助核算',['核算类型','编码','名称','状态','排序','备注']],
+opening:['期初设置',['科目','期初借方','期初贷方','数量','单价','备注']],
+users:['用户管理',['用户名','姓名','角色','手机号','状态','备注']],
+perms:['权限设置',['角色','模块','查看','新增','编辑','删除']],
+params:['参数设置',['参数名称','参数值','说明','状态','排序','备注']],
+backup:['备份与恢复',['备份时间','备份名称','文件大小','备份人','状态','备注']],
+oplog:['操作日志',['操作时间','用户','模块','操作','单号','备注']],
+voucherword:['凭证字设置',['凭证字','名称','默认','排序','状态','备注']],
+summarylib:['摘要库',['摘要内容','分类','常用','排序','状态','备注']],
+settle:['结算方式',['结算方式','对应科目','默认','排序','状态','备注']],
+printset:['打印设置',['单据类型','纸张','方向','页边距','默认打印机','备注']]
+};
+LM_NAV=[
+ ['home','🏠 首页',[]],
+ ['vouchers','🧾 凭证',[['new','新增凭证'],['view','查看凭证'],['template','凭证模板'],['summary','凭证汇总'],['organize','凭证整理'],['print','凭证打印'],['archive','会计电子档案'],['receipt','收票宝']]],
+ ['cashier','💰 资金',[['cash','现金日记账'],['bank','银行日记账'],['statement','银行对账单'],['accounts','资金账户'],['otherjournal','其他日记账'],['transfer','内部转账'],['notes','票据管理'],['fundreport','资金报表'],['checkgl','核对总账'],['category','收支类别'],['yinqi','银企互联'],['acctset','账户设置']]],
+ ['invoice','🧧 发票',[['out','销项发票'],['in','进项发票'],['expense','费用发票'],['verify','发票查验'],['sum','发票汇总'],['invsettings','发票设置'],['oneticket','一键取票'],['expensedoc','费用单据'],['fundlist','发票资金一览'],['risk','发票风险']]],
+ ['payroll','💵 工资',[['salarymanage','工资管理'],['employee','员工信息'],['taxcalc','个税计算'],['slip','工资条'],['salaryset','工资设置'],['salarystats','工资统计'],['social','五险一金']]],
+ ['assets','🏭 资产',[['assetmanage','资产管理'],['assetcat','资产类别'],['deprsum','折旧汇总'],['assetreport','资产报表'],['assetset','资产设置'],['deprdetail','折旧明细'],['assetsummary','资产汇总'],['catcheck','类别核对']]],
+ ['close','🔒 期末结转',[['carry','期末结转'],['doclose','结账'],['reopen','反结账']]],
+ ['books','📒 账簿',[['detail','明细账'],['general','总账'],['balance','科目余额表'],['auxdetail','辅助明细账'],['auxbalance','辅助余额表'],['multi','多栏账'],['qtydetail','数量金额明细账'],['qtygeneral','数量金额总账'],['auxitem','核算项目余额表']]],
+ ['fullreport','📊 报表',[['bs','资产负债表'],['pl','利润表'],['cf','现金流量表'],['equity','所有者权益变动表'],['receivable','应收统计表'],['payable','应付统计表'],['incexp','收入费用明细表'],['customreport','自定义报表'],['reporttpl','报表模板'],['bal','科目余额表'],['fundreport','资金报表']]],
+ ['tax','🏛️ 一键报税',[['taxmanage','税务管理'],['taxrecords','申报记录']]],
+ ['settings','⚙️ 设置',[['subjects','科目设置'],['currency','币别设置'],['aux','辅助核算'],['bookset','账套设置'],['opening','期初设置'],['users','用户管理'],['perms','权限设置'],['params','参数设置'],['backup','备份与恢复'],['oplog','操作日志'],['voucherword','凭证字设置'],['summarylib','摘要库'],['settle','结算方式'],['printset','打印设置'],['system','系统设置'],['theme','主题'],['chat','聊天文件'],['admin','管理员后台'],['help','帮助'],['tutorial','使用教程文档']]]
+];
+var _lmSub220=lmSub;
+function lm230Page(key){
+ var def=LM230_PAGES[key];if(!def)return false;
+ var title=def[0],fields=def[1];
+ goNav('vouchers');
+ var e=document.getElementById('lmExtra');if(!e){e=document.createElement('div');e.id='lmExtra';document.getElementById('tab-vouchers').appendChild(e)}
+ var tabs=key==='fundreport'?'<div class="row">'+['资金日报','现金银行','应收一览','应付一览','收支汇总','账户余额'].map(function(t,i){return '<button class="'+(i?'ghost':'')+'" onclick="lm230FundTab(this,\''+t+'\')">'+t+'</button>'}).join('')+'</div>':'';
+ e.innerHTML='<h3>'+title+'</h3>'+tabs+'<div class="row">'+fields.map(function(f,i){return '<input id="lm230f'+i+'" placeholder="'+f+'">'}).join('')+'</div><div class="row"><button onclick="lm230Save(\''+key+'\')">保存</button><button class="ghost" onclick="lm230List(\''+key+'\')">查询</button><button class="ghost" onclick="lm230Export(\''+key+'\')">导出CSV</button><button class="ghost" onclick="window.print()">打印</button></div><div id="lm230List"></div>';
+ lm230List(key);e.scrollIntoView({behavior:'smooth'});return true;
+}
+function lm230FundTab(btn,t){btn.parentNode.querySelectorAll('button').forEach(function(b){b.classList.add('ghost')});btn.classList.remove('ghost');var i=document.getElementById('lm230f0');if(i)i.value=t;lm230List('fundreport')}
+function lm230Save(key){var fields=LM230_PAGES[key][1],d={};fields.forEach(function(f,i){d[f]=document.getElementById('lm230f'+i).value});api('/api/records/save',{method:'POST',body:JSON.stringify({book_id:bookId(),module:'lm_'+key,data:d})}).then(function(j){alert(j.ok?'已保存到服务器':'保存失败：'+(j.error||''));lm230List(key)})}
+function lm230List(key){api('/api/records?book_id='+encodeURIComponent(bookId())+'&module=lm_'+key).then(function(j){window._lm230=j.records||[];var fields=LM230_PAGES[key][1];var tot=0;var rows=_lm230.map(function(r,i){fields.forEach(function(f){var v=parseFloat(r.data[f]);if(!isNaN(v)&&/金额|余额|收入|支出|借方|贷方|工资|折旧|原值|净值|税额|合计/.test(f))tot+=v});return '<tr>'+fields.map(function(f){return '<td>'+esc(r.data[f]||'')+'</td>'}).join('')+'<td><button class="ghost" onclick="lm230Del(\''+key+'\','+i+')">删除</button></td></tr>'}).join('');document.getElementById('lm230List').innerHTML='<p>共 '+_lm230.length+' 条，金额合计 '+tot.toFixed(2)+'</p><table><tr>'+fields.map(function(f){return '<th>'+f+'</th>'}).join('')+'<th>操作</th></tr>'+rows+'</table>'})}
+function lm230Del(key,i){var r=_lm230[i];if(!r||!confirm('删除这条记录？'))return;api('/api/records/delete',{method:'POST',body:JSON.stringify({book_id:bookId(),module:'lm_'+key,id:r.id})}).then(function(){lm230List(key)})}
+function lm230Export(key){var fields=LM230_PAGES[key][1];var csv=fields.join(',')+'\n'+(_lm230||[]).map(function(r){return fields.map(function(f){return '"'+String(r.data[f]||'').replace(/"/g,'""')+'"'}).join(',')}).join('\n');var a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv'}));a.download=LM230_PAGES[key][0]+'.csv';a.click()}
+lmSub=function(nav,k){
+ if(LM230_PAGES[k]&&!(nav==='books'&&k==='detail'))return lm230Page(k);
+ if(nav==='settings'&&k==='subjects')return showTab('subjects'),loadSubjects();
+ if(nav==='settings'&&k==='bookset'){alert('账套在顶栏下拉切换；管理员可在后台建账套并分配');return}
+ if(nav==='payroll'&&k==='taxcalc')return goNav('tax');
+ return _lmSub220(nav,k);
+};
+buildNav();
+</script>
+
+<script id="xz-v230-mobile">
+(function(){
+ var TUTORIAL="夏种财务 v2.3.0 设置使用教程（文档版）\n\n一、科目设置：设置→科目设置，按资产/负债/权益/成本/损益分类，搜索编码或名称；点「一键导入内置科目到账套」导入2026小企业会计准则121科目；凭证里选科目编码自动带名称。\n二、币别设置：填币别代码、名称、汇率，保存到服务器，可查询导出。\n三、辅助核算：建核算类型、编码、名称，供明细账辅助核算使用。\n四、账套设置：顶栏下拉切换账套；管理员后台建账套并分配给员工。\n五、期初设置：填科目期初借方/贷方，保存后核对借贷平衡。\n六、用户管理：管理员后台新建员工账号、分配账套、重置密码、停用/强制下线。\n七、权限设置：按角色勾选模块查看/新增/编辑/删除。\n八、参数设置：税率、公司名、主题、不透明度等保存到服务器。\n九、备份与恢复：记录备份，服务器整点快照，恢复前自动再快照。\n十、操作日志：查操作时间、用户、模块、单号。\n十一、凭证字/摘要库/结算方式：维护常用项，录凭证时选用。\n十二、打印设置：选单据类型、纸张、方向、页边距，打印前预览。\n十三、主题/聊天文件/管理员后台/帮助：在设置相关入口进入；聊天支持@某人、清理记录、文件收发与提醒。\n注意：页面与服务器版本必须一致（同为 v2.3.0）；员工填服务器IP:8866（专业版）或8765（EXE版），不要填本机IP。\n\n十四、手机与二折叠/三折叠屏：手机自动适配比例，导航横向滑动、按钮等分两列、表格横向滚动、触控高度不小于44px；点右下「📷扫码」调用摄像头扫二维码/条码，链接询问打开、编码自动填入搜索框，不支持时可手动粘贴（摄像头需 https 或本机/App 授权）。折叠屏展开时自动双栏宽屏布局，折叠时自动单栏手机布局，旋转/展开折叠实时自适应不丢已填内容。安卓/鸿蒙/苹果源码包加载同版页面，连服务器时填服务器IP:8866（专业版）或8765（EXE版），不要填本机IP；页面与服务器同为 v2.3.0。\n\n十五、齿轮设置：顶栏「⚙ 齿轮设置」或帮助页齿轮按钮，子菜单含系统设置、主题/不透明度、列设置、快捷键表、一键分享、聊天文件、管理员后台、帮助、使用教程文档，点哪项直达哪页。\n十六、列设置：凭证页点「列设置」，或齿轮→列设置，对当前可见表格勾选显示/取消隐藏列，保存本机，刷新后仍生效；「全选显示/恢复默认」一键还原。先打开有表格的页（凭证列表/账簿/各模块列表）再点。\n十七、快捷键（真实可用，设置里可关）：Ctrl+S 保存当前凭证/记录，Ctrl+Shift+S 保存并新增，Alt+1~9 切导航（首页/凭证/资金/发票/工资/资产/期末结转/账簿/报表），Alt+0 设置，Alt+C 聊天文件，Alt+H 帮助，F2 新增凭证，凭证分录格内回车移到下一格，聊天框 Ctrl+Enter 发送，Esc 关闭弹窗/菜单，? 打开快捷键表。凭证页「⌨ 快捷键」按钮也可打开表。\n十八、一键分享：顶栏/帮助/设置/齿轮里点「一键分享」，含微信、QQ、今日头条、抖音、快手、视频号、小红书、百度网盘、微云、阿里云盘、夸克网盘、迅雷网盘、115网盘共13平台，另有系统分享、复制文本、导出TXT。各平台无个人直接发布接口，点平台是复制文案并打开该平台（微信/视频号只复制，到微信粘贴发送），不假装直发。\n十九、联系作者与开发者文档：帮助页点「联系作者」复制 QQ 710013903；鼠标在按钮上三击右键，或触屏双指三击，打开开发者文档（开发进度），可导出TXT、导出Markdown、一键分享、关闭。\n二十、手机底部滑动按钮：手机端左下「↑ 上滑/↓ 下滑」按屏滚动，右下「📷扫码」；设置里可关滑动按钮。折叠屏展开/折叠自动适配不丢已填内容。\n二十一、员工二维码/链接登录：设置页或管理员后台填员工账号点「生成员工登录链接」，复制链接发员工，员工扫码/打开链接免密登录（一次性、7天过期、重生成旧码失效）。此功能需专业版服务器（8866）；服务器版（8765）无此接口会如实提示。页面不生成二维码图片，可把链接粘贴到任意二维码工具生成二维码。\n二十二、管理员账号操作：管理员后台填员工账号，新密码填好点「重置密码」；「停用/启用」切换账号可用状态；也可在此生成员工登录链接。\n二十三、账套设置页：设置→账套设置，列出全部账套可一键切换，管理员可在此建账套，分配在管理员后台勾选。设置子菜单另含系统设置、主题、聊天文件、管理员后台、帮助入口。\n二十四、凭证翻页与附件：凭证页「上一页/下一页」按已保存凭证顺序真实翻到上一张/下一张并加锁编辑；「附件」选文件后真实分片上传存服务器，在聊天文件区看进度/下载；「打印▾」含打印当前凭证/凭证列表/报表/打印设置子菜单，「更多▾」含增加分录行/清空/模板/汇总/整理/列设置/快捷键表。\n二十五、聊天补齐：聊天页「＠某人」选人、输入@选人、「＠所有人」一键插入，清理聊天记录二次确认，导出聊天记录TXT；新消息/文件到达有声音（可关）+横幅+未读角标，点横幅直达聊天。主题页不透明度另有恢复不透明/半透明/低不透明预设，与导航栏滑杆同步。\n";
+ function tutorialPage(){
+  goNav('vouchers');
+  var e=document.getElementById('lmExtra');if(!e){e=document.createElement('div');e.id='lmExtra';document.getElementById('tab-vouchers').appendChild(e)}
+  e.innerHTML='<h3>📖 使用教程文档版</h3><div class="row"><button onclick="xzTutorialExport()">导出教程TXT</button><button class="ghost" onclick="window.print()">打印教程</button></div><pre style="white-space:pre-wrap;line-height:1.8;font-size:15px">'+TUTORIAL.replace(/&/g,'&amp;').replace(/</g,'&lt;')+'</pre>';
+  e.scrollIntoView({behavior:'smooth'});return true;
+ }
+ window.xzTutorialExport=function(){var a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+TUTORIAL],{type:'text/plain'}));a.download='夏种财务-设置使用教程-文档版.txt';a.click()};
+ var _lmSub230=lmSub;
+ lmSub=function(nav,k){if(nav==='settings'&&k==='tutorial')return tutorialPage();return _lmSub230(nav,k)};
+ // 扫码：摄像头 BarcodeDetector，失败手动粘贴；链接询问打开，编码填入可见搜索/名称框
+ var stream=null,timer=null;
+ function dispatch(txt){
+  txt=(txt||'').trim();if(!txt)return;
+  if(/^https?:\/\//i.test(txt)){if(confirm('扫到链接，打开吗？\n'+txt))window.open(txt,'_blank');return}
+  var inputs=[].slice.call(document.querySelectorAll('input:not([type=hidden]):not([type=password])')).filter(function(i){return i.offsetParent!==null});
+  var target=inputs.filter(function(i){return /搜索|关键字|编码|名称|科目|摘要/.test(i.placeholder||'')})[0]||inputs[0];
+  if(target){target.value=txt;target.dispatchEvent(new Event('input',{bubbles:true}));target.focus();alert('已填入：'+txt)}
+  else alert('扫码结果：'+txt);
+ }
+ function closeScan(){var b=document.getElementById('xzScanBox');if(b)b.style.display='none';if(timer)clearInterval(timer);if(stream)stream.getTracks().forEach(function(t){t.stop()});stream=null}
+ window.xzCloseScan=closeScan;
+ window.xzScanManual=function(){var v=document.getElementById('xzScanManual').value;closeScan();dispatch(v)};
+ window.xzScan=async function(){
+  var box=document.getElementById('xzScanBox');box.style.display='flex';
+  var video=document.getElementById('xzScanVideo'),msg=document.getElementById('xzScanMsg');
+  try{
+   stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'}});
+   video.srcObject=stream;await video.play();
+   if(!('BarcodeDetector' in window)){msg.textContent='此浏览器不支持自动识别，请手动粘贴编码。';return}
+   var det=new BarcodeDetector({formats:['qr_code','code_128','code_39','ean_13','ean_8']});
+   timer=setInterval(async function(){try{var codes=await det.detect(video);if(codes&&codes.length){var v=codes[0].rawValue;closeScan();dispatch(v)}}catch(e){}},400);
+  }catch(e){msg.textContent='摄像头打不开（需 https 或 App 授权），请手动粘贴编码。'}
+ };
+ function mount(){
+  if(document.getElementById('xzScanBtn'))return;
+  var b=document.createElement('button');b.id='xzScanBtn';b.textContent='📷 扫码';b.onclick=window.xzScan;document.body.appendChild(b);
+  var box=document.createElement('div');box.id='xzScanBox';
+  box.innerHTML='<div class="xz-scan-card"><h3>📷 扫码</h3><video id="xzScanVideo" playsinline muted></video><p id="xzScanMsg">对准二维码/条码…</p><div class="row"><input id="xzScanManual" placeholder="手动粘贴编码/链接"><button onclick="xzScanManual()">确定</button><button class="ghost" onclick="xzCloseScan()">关闭</button></div></div>';
+  document.body.appendChild(box);
+  // 折叠屏展开/折叠/旋转：标记状态供布局自适应，已填内容不刷新不丢失
+  function foldState(){var w=innerWidth,h=innerHeight;document.documentElement.dataset.fold=(w>=600&&w/h>=0.65)?'open':'closed'}
+  addEventListener('resize',foldState);addEventListener('orientationchange',foldState);foldState();
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();
+ buildNav();
+})();
+</script>
+
+<style id="xz-33fix-css">
+.xz-pop{position:fixed;inset:0;z-index:10000;background:rgba(0,0,0,.55);display:none;align-items:center;justify-content:center}
+.xz-pop .xz-card{background:#fff;color:#123;border-radius:14px;padding:16px;width:min(94vw,560px);max-height:92vh;overflow:auto}
+.xz-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:6px}.xz-grid button{height:48px;margin:0}
+@media(max-width:640px){.xz-grid{grid-template-columns:repeat(2,1fr)}}
+.xz-menu{position:fixed;z-index:10001;background:#fff;border-radius:10px;box-shadow:0 10px 32px rgba(0,0,0,.35);padding:6px;min-width:210px}
+.xz-menu button{display:block;width:100%;text-align:left;background:#fff!important;color:#123!important;text-shadow:none;border:0!important;margin:0;min-height:44px}
+.xz-menu button:hover{background:#e8f1f8!important}
+#xzScrollBtns{position:fixed;left:14px;bottom:18px;z-index:9997;display:none;gap:6px}
+#xzScrollBtns button{min-height:48px;border-radius:24px;padding:0 16px;box-shadow:0 4px 16px rgba(0,0,0,.3)}
+@media(max-width:820px){#xzScrollBtns.on{display:flex}body{padding-bottom:76px}}
+.xz-colhide{display:none!important}
+</style>
+<script id="xz-33fix-js">
+/* v2.3.0 33总结第一路补齐：齿轮/列设置/快捷键/一键分享/隐藏按钮/真实逻辑 */
+function xzPref(k,d){try{var v=localStorage.getItem('xz33_'+k);return v===null?d:v==='1'}catch(e){return d}}
+window.xzSetPref=function(k,on){try{localStorage.setItem('xz33_'+k,on?'1':'0')}catch(e){}xzSyncPrefs()};
+window.xzSetMsgSound=function(on){try{localStorage.setItem('xzc_msg_sound',on?'1':'0')}catch(e){}if(typeof refreshMsgSoundBtn==='function')refreshMsgSoundBtn()};
+function xzSyncPrefs(){var a=document.getElementById('xzSetKeys'),b=document.getElementById('xzSetScroll'),c=document.getElementById('xzSetMsgSound');
+ if(a)a.checked=xzPref('keys',true);if(b)b.checked=xzPref('scroll',true);
+ if(c)c.checked=(typeof msgSoundOn==='function'?msgSoundOn():true);
+ var sb=document.getElementById('xzScrollBtns');if(sb)sb.classList.toggle('on',xzPref('scroll',true));}
+function xzPop(id,title,html){var e=document.getElementById(id);
+ if(!e){e=document.createElement('div');e.id=id;e.className='xz-pop';document.body.appendChild(e)}
+ e.innerHTML='<div class="xz-card"><h3>'+title+'</h3>'+html+'</div>';e.style.display='flex';
+ e.onclick=function(ev){if(ev.target===e)e.style.display='none'};return e}
+function xzClosePop(id){var e=document.getElementById(id);if(e)e.style.display='none'}
+function xzMenu(ev,items){xzCloseMenu();var m=document.createElement('div');m.id='xzMenu';m.className='xz-menu';
+ m.innerHTML=items.map(function(x,i){return '<button onclick="xzMenuGo('+i+')">'+x[0]+'</button>'}).join('');
+ window._xzMenuItems=items;document.body.appendChild(m);
+ var x=ev&&ev.clientX?ev.clientX:innerWidth/2,y=ev&&ev.clientY?ev.clientY:120;
+ m.style.left=Math.min(x,innerWidth-230)+'px';m.style.top=Math.min(y+8,innerHeight-items.length*46-16)+'px';
+ setTimeout(function(){document.addEventListener('click',xzCloseMenu,{once:true})},0)}
+function xzCloseMenu(){var m=document.getElementById('xzMenu');if(m)m.remove()}
+window.xzMenuGo=function(i){var it=window._xzMenuItems[i];xzCloseMenu();if(it&&it[1])it[1]()};
+/* 齿轮设置 */
+window.xzGearMenu=function(ev){xzMenu(ev,[
+ ['⚙ 系统设置（税率/公司名）',function(){goNav('settings');loadSettings()}],
+ ['🎨 主题/不透明度',function(){goNav('theme')}],
+ ['列设置（当前表格）',function(){xzColumnPanel()}],
+ ['⌨ 快捷键表',function(){xzShortcutPanel()}],
+ ['一键分享',function(){xzSharePanel()}],
+ ['💬 聊天文件',function(){goNav('chat')}],
+ ['🛡️ 管理员后台',function(){goNav('admin')}],
+ ['❓ 帮助',function(){goNav('help')}],
+ ['📖 使用教程文档',function(){lmSub('settings','tutorial')}]])};
+/* 一键分享：13平台复制文案+打开（无个人发布API，如实说明）+系统分享/复制/导出 */
+var XZ_SHARE=[['微信',''],['QQ','https://connect.qq.com/widget/shareqq/index.html'],
+ ['今日头条','https://mp.toutiao.com/'],['抖音','https://creator.douyin.com/'],
+ ['快手','https://cp.kuaishou.com/'],['视频号',''],['小红书','https://creator.xiaohongshu.com/'],
+ ['百度网盘','https://pan.baidu.com/'],['微云','https://www.weiyun.com/'],
+ ['阿里云盘','https://www.alipan.com/'],['夸克网盘','https://pan.quark.cn/'],
+ ['迅雷网盘','https://pan.xunlei.com/'],['115网盘','https://115.com/']];
+window.xzSharePanel=function(text){window._xzShareText=text||('夏种财务 v2.3.0 服务器优先财务软件，联系作者 QQ 710013903。服务器地址：'+(typeof BASE!=='undefined'&&BASE?BASE:'（先连接服务器）'));
+ xzPop('xzSharePop','一键分享','<p>各平台无个人直接发布接口：点平台=复制文案并打开该平台（微信/视频号只复制文案，到微信里粘贴发送）。</p>'
+ +'<div class="xz-grid">'+XZ_SHARE.map(function(p,i){return '<button class="ghost" onclick="xzShareTo('+i+')">'+p[0]+'</button>'}).join('')
+ +'<button onclick="xzShareSystem()">系统分享</button><button class="ghost" onclick="xzShareCopy()">复制文本</button>'
+ +'<button class="ghost" onclick="xzShareExport()">导出TXT</button><button class="ghost" onclick="xzClosePop(\'xzSharePop\')">关闭</button></div>'
+ +'<p id="xzShareMsg"></p>')};
+function xzCopy(t,msg){function done(){var m=document.getElementById('xzShareMsg');if(m)m.textContent=msg||'✅ 已复制'}
+ if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(done).catch(function(){prompt('复制下面文本',t)});
+ else prompt('复制下面文本',t)}
+window.xzShareTo=function(i){var p=XZ_SHARE[i];xzCopy(window._xzShareText,'✅ 文案已复制'+(p[1]?'，正在打开'+p[0]:'，请到'+p[0]+'粘贴发送'));
+ if(p[1])setTimeout(function(){window.open(p[1],'_blank')},300)};
+window.xzShareCopy=function(){xzCopy(window._xzShareText)};
+window.xzShareSystem=function(){if(navigator.share)navigator.share({title:'夏种财务 v2.3.0',text:window._xzShareText}).catch(function(){});
+ else xzCopy(window._xzShareText,'此浏览器无系统分享，已复制文案')};
+window.xzShareExport=function(){var a=document.createElement('a');
+ a.href=URL.createObjectURL(new Blob(['\ufeff'+window._xzShareText],{type:'text/plain'}));a.download='夏种财务-分享文案.txt';a.click()};
+/* 快捷键表+真实按键 */
+var XZ_KEYS=[['Ctrl+S','保存当前凭证（凭证页）/保存记录（模块页）'],['Ctrl+Shift+S','保存并新增凭证'],
+ ['Alt+1~9','切换导航：首页/凭证/资金/发票/工资/资产/期末结转/账簿/报表'],['Alt+0','设置'],
+ ['Alt+C','聊天文件'],['Alt+H','帮助'],['F2','新增凭证'],['回车（凭证分录格内）','移到下一格'],
+ ['Ctrl+Enter（聊天框）','发送聊天'],['Esc','关闭弹窗/菜单'],['?','打开快捷键表']];
+window.xzShortcutPanel=function(){xzPop('xzKeyPop','⌨ 快捷键表',
+ '<table>'+XZ_KEYS.map(function(k){return '<tr><td><b>'+k[0]+'</b></td><td>'+k[1]+'</td></tr>'}).join('')+'</table>'
+ +'<div class="row"><label><input type="checkbox" '+(xzPref('keys',true)?'checked':'')+' onchange="xzSetPref(\'keys\',this.checked)"> 启用快捷键</label>'
+ +'<button class="ghost" onclick="xzClosePop(\'xzKeyPop\')">关闭</button></div>')};
+document.addEventListener('keydown',function(e){
+ if(e.key==='Escape'){xzCloseMenu();['xzSharePop','xzKeyPop','xzColPop'].forEach(xzClosePop);return}
+ if(!xzPref('keys',true))return;
+ var tag=(e.target&&e.target.tagName)||'',typing=/INPUT|TEXTAREA|SELECT/.test(tag);
+ if(e.ctrlKey&&e.key==='Enter'&&e.target&&e.target.id==='chatText'){e.preventDefault();sendChat();return}
+ if(e.key==='Enter'&&e.target&&e.target.closest&&e.target.closest('.line')){
+   e.preventDefault();var inputs=[].slice.call(document.querySelectorAll('#lines input'));
+   var i=inputs.indexOf(e.target);if(i>=0&&inputs[i+1])inputs[i+1].focus();
+   else if(i>=0){addLine();var n=document.querySelectorAll('#lines input');n[i+1]&&n[i+1].focus()}return}
+ if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='s'){e.preventDefault();
+   if(e.shiftKey)saveAndNew();
+   else if(!$('tab-vouchers').classList.contains('hide'))saveVoucher();
+   else if(!$('tab-module').classList.contains('hide'))saveRecord();return}
+ if(e.altKey&&/^[0-9]$/.test(e.key)){e.preventDefault();
+   var tops=['settings','home','vouchers','cashier','invoice','payroll','assets','close','books','fullreport'];
+   goNav(tops[+e.key]);return}
+ if(e.altKey&&(e.key==='c'||e.key==='C')){e.preventDefault();goNav('chat');return}
+ if(e.altKey&&(e.key==='h'||e.key==='H')){e.preventDefault();goNav('help');return}
+ if(e.key==='F2'){e.preventDefault();lmSub('vouchers','new');return}
+ if(e.key==='?'&&!typing){e.preventDefault();xzShortcutPanel()}
+});
+/* 列设置：当前可见表格列显隐，保存本机 */
+function xzVisibleTable(){var ts=[].slice.call(document.querySelectorAll('.work-panel table'));
+ return ts.filter(function(t){return t.offsetParent!==null&&t.querySelector('th')})[0]||null}
+function xzColSig(t){return 'xz33_cols_'+[].slice.call(t.querySelectorAll('tr:first-child th')).map(function(x){return x.textContent.trim()}).join('|')}
+function xzApplyCols(){var t=xzVisibleTable();if(!t)return;var hidden=[];
+ try{hidden=JSON.parse(localStorage.getItem(xzColSig(t))||'[]')}catch(e){}
+ [].slice.call(t.rows).forEach(function(r){[].slice.call(r.cells).forEach(function(c,i){
+   c.classList.toggle('xz-colhide',hidden.indexOf(i)>=0)})})}
+window.xzColumnPanel=function(){var t=xzVisibleTable();
+ if(!t){alert('当前页没有表格，先打开凭证列表/账簿/模块列表再点列设置');return}
+ var heads=[].slice.call(t.querySelectorAll('tr:first-child th')).map(function(x){return x.textContent.trim()||'列'});
+ var hidden=[];try{hidden=JSON.parse(localStorage.getItem(xzColSig(t))||'[]')}catch(e){}
+ window._xzColTable=t;
+ xzPop('xzColPop','列设置（当前表格）','<p>勾选=显示，取消=隐藏，保存本机，刷新后仍生效。</p>'
+ +heads.map(function(h,i){return '<div class="row"><label><input type="checkbox" data-col="'+i+'" '+(hidden.indexOf(i)<0?'checked':'')+' onchange="xzColToggle()"> '+esc(h)+'</label></div>'}).join('')
+ +'<div class="row"><button class="ghost" onclick="xzColAll(true)">全选显示</button>'
+ +'<button class="ghost" onclick="xzColAll(false)">恢复默认</button>'
+ +'<button class="ghost" onclick="xzClosePop(\'xzColPop\')">关闭</button></div>')};
+window.xzColToggle=function(){var t=window._xzColTable;if(!t)return;var hidden=[];
+ document.querySelectorAll('#xzColPop [data-col]').forEach(function(c){if(!c.checked)hidden.push(+c.getAttribute('data-col'))});
+ try{localStorage.setItem(xzColSig(t),JSON.stringify(hidden))}catch(e){}xzApplyCols()};
+window.xzColAll=function(all){var t=window._xzColTable;if(!t)return;
+ try{localStorage.removeItem(xzColSig(t))}catch(e){}
+ document.querySelectorAll('#xzColPop [data-col]').forEach(function(c){c.checked=true});xzApplyCols()};
+setInterval(xzApplyCols,1500);
+/* 打印/更多子菜单 */
+window.xzPrintMenu=function(ev){xzMenu(ev,[
+ ['打印当前凭证',function(){window.print()}],
+ ['打印凭证列表',function(){goNav('vouchers');loadVouchers();setTimeout(function(){window.print()},400)}],
+ ['打印报表',function(){goNav('fullreport');setTimeout(function(){window.print()},400)}],
+ ['打印设置（设置→打印设置）',function(){lmSub('settings','printset')}]])};
+window.xzMoreMenu=function(ev){xzMenu(ev,[
+ ['+ 增加分录行',function(){addLine()}],
+ ['清空当前凭证',function(){document.getElementById('lines').innerHTML='';addLine();addLine();addLine();addLine()}],
+ ['凭证模板',function(){lmSub('vouchers','template')}],
+ ['凭证汇总',function(){lmSub('vouchers','summary')}],
+ ['凭证整理检查',function(){lmSub('vouchers','organize')}],
+ ['列设置',function(){xzColumnPanel()}],
+ ['⌨ 快捷键表',function(){xzShortcutPanel()}]])};
+voucherMore=function(ev){xzMoreMenu(ev||window.event)};
+/* 上一页/下一页真实翻凭证 */
+function xzStepVoucher(d){function go(){if(!VOUCHERS.length){alert('暂无已保存凭证');return}
+  var idx=EDIT?VOUCHERS.findIndex(function(v){return v.id===EDIT.id}):(d>0?-1:VOUCHERS.length);
+  var n=idx+d;if(n<0){alert('已是第一张');return}if(n>=VOUCHERS.length){alert('已是最后一张');return}
+  editVoucher(VOUCHERS[n].id)}
+ if(!VOUCHERS.length)api('/api/vouchers?book_id='+encodeURIComponent(bookId()))
+   .then(function(j){VOUCHERS=j.vouchers||[];go()}).catch(function(){alert('凭证列表加载失败')});
+ else go()}
+prevVoucher=function(){xzStepVoucher(-1)};nextVoucher=function(){xzStepVoucher(1)};
+/* 凭证附件真实上传存服务器 */
+voucherAttach=function(){var f=document.createElement('input');f.type='file';f.multiple=true;
+ f.onchange=function(){var fs=[].slice.call(f.files||[]);if(!fs.length)return;
+  fs.forEach(function(file){if(file.size>MAX_FILE){alert('「'+file.name+'」超过单个最大10G');return}
+   var t={seq:++UPSEQ,file:file,status:'排队中',pct:0,id:'',cancel:false};UPQ.push(t);renderUp()});
+  pumpUp();alert('附件开始上传到服务器（聊天文件区可看进度/下载），上传完在聊天文件区查看。')};f.click()};
+/* loadSettings 原缺失补齐 */
+window.loadSettings=function(){xzSyncPrefs();if(!bookId())return;
+ api('/api/settings?book_id='+encodeURIComponent(bookId())).then(function(j){
+  if(!j||!j.ok)return;var st=j.settings||{};
+  if(st.taxRate!==undefined)$('setTax').value=st.taxRate;
+  if(st.company!==undefined)$('setCompany').value=st.company;
+  if(st.navOpacity!==undefined||st.workOpacity!==undefined){
+    if(st.navOpacity!==undefined)OPACITY.nav=clampOpacity(st.navOpacity);
+    if(st.workOpacity!==undefined)OPACITY.work=clampOpacity(st.workOpacity);applyOpacity()}
+ }).catch(function(){})};
+/* 聊天 @所有人/导出 */
+window.xzAtAll=function(){var el=$('chatText');el.value=(el.value?el.value+' ':'')+'@所有人 ';el.focus()};
+window.xzExportChat=function(){var txt=$('chatBox').innerText||'';
+ var a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+txt],{type:'text/plain'}));
+ a.download='夏种财务-聊天记录.txt';a.click()};
+/* 员工登录链接生成/复制/扫码免密登录 */
+window._xzEmpLink='';
+window.xzEmpLink=function(uname){var u=(uname||($('xzEmpUser')?$('xzEmpUser').value:'')||'').trim();
+ if(!u){alert('填员工账号');return}
+ api('/api/qr/employee-link',{method:'POST',body:JSON.stringify({username:u})}).then(function(j){
+  var msg=j&&j.ok?('✅ 员工 '+j.username+' 登录链接（一次性，7天过期）：'+(j.link||((BASE||location.origin)+'/#emp-login?token='+j.token+'&user='+encodeURIComponent(j.username))))
+   :('❌ '+((j&&j.err)||'服务器无员工链接接口（服务器版8765无此功能，请用专业版8866）'));
+  if(j&&j.ok)window._xzEmpLink=j.link||((BASE||location.origin)+'/#emp-login?token='+j.token+'&user='+encodeURIComponent(j.username));
+  ['xzEmpLinkMsg','xzAdmMsg'].forEach(function(id){var e=$(id);if(e&&e.offsetParent!==null)e.textContent=msg});
+  if(!(j&&j.ok))alert(msg);
+ }).catch(function(e){alert('生成失败：'+e.message+'（服务器版8765无此接口，请用专业版8866）')})};
+window.xzCopyEmpLink=function(){if(!window._xzEmpLink){alert('先生成员工登录链接');return}
+ xzCopy(window._xzEmpLink);alert('员工登录链接已复制，发给员工扫码/打开即可免密登录')};
+/* 管理员重置密码/停用/启用（经员工列表拿 id 后 users/save） */
+function xzAdmUser(cb){var u=($('xzAdmUser').value||'').trim();if(!u){alert('填员工账号');return}
+ api('/api/admin/users').then(function(j){var user=(j.users||[]).filter(function(x){return x.username===u})[0];
+  if(!user){alert('员工账号不存在：'+u);return}cb(user)}).catch(function(e){alert('读取员工列表失败：'+e.message)})}
+window.xzAdmReset=function(){var pw=$('xzAdmPass').value;if(!pw){alert('填新密码');return}
+ xzAdmUser(function(user){api('/api/admin/users/save',{method:'POST',body:JSON.stringify(
+  {id:user.id,username:user.username,name:user.name,role:user.role||'staff',enabled:true,password:pw})})
+  .then(function(j){$('xzAdmMsg').textContent=j.ok?'✅ 已重置 '+user.username+' 的密码':'❌ '+(j.err||'重置失败');loadAdmin()})})};
+window.xzAdmEnable=function(on){xzAdmUser(function(user){
+ api('/api/admin/users/save',{method:'POST',body:JSON.stringify(
+  {id:user.id,username:user.username,name:user.name,role:user.role||'staff',enabled:on})})
+  .then(function(j){$('xzAdmMsg').textContent=j.ok?('✅ 已'+(on?'启用':'停用')+' '+user.username):'❌ '+(j.err||'操作失败');loadAdmin()})})};
+/* 账套设置真实页面 + 设置子入口拦截 */
+var _xzLmSub=lmSub;
+lmSub=function(nav,k){
+ if(nav==='settings'&&k==='bookset'){goNav('vouchers');
+  var e=document.getElementById('lmExtra');if(!e){e=document.createElement('div');e.id='lmExtra';document.getElementById('tab-vouchers').appendChild(e)}
+  e.innerHTML='<h3>账套设置</h3><p>当前账套在顶栏下拉切换；管理员建账套后在管理员后台分配给员工。</p>'
+   +BOOKS.map(function(b){return '<div class="row"><b>'+esc(b.name)+'</b><button class="ghost" onclick="xzSwitchBook(\''+b.id+'\')">切换到此账套</button></div>'}).join('')
+   +'<div class="row"><input id="xzNewBook" placeholder="新账套名（管理员）"><button onclick="xzCreateBook()">建账套</button>'
+   +'<button class="ghost" onclick="loadBooks();lmSub(\'settings\',\'bookset\')">刷新账套列表</button>'
+   +'<button class="ghost" onclick="goNav(\'admin\')">管理员后台分配账套</button></div>';
+  e.scrollIntoView({behavior:'smooth'});return}
+ if(nav==='settings'&&k==='system'){goNav('settings');loadSettings();return}
+ if(nav==='settings'&&['theme','chat','admin','help'].indexOf(k)>=0){goNav(k);return}
+ return _xzLmSub(nav,k)};
+window.xzSwitchBook=function(id){$('bookSel').value=id;loadAll();alert('已切换账套')};
+window.xzCreateBook=function(){var n=$('xzNewBook').value.trim();if(!n){alert('填账套名');return}
+ $('newBook').value=n;createBook();setTimeout(function(){lmSub('settings','bookset')},800)};
+/* 联系作者双指三击 + 开发者文档导出 */
+window.xzDevExport=function(fmt){var t=document.getElementById('devDoc').innerText;
+ var a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+(fmt==='md'?'# 夏种财务开发者文档\n\n':'')+t],{type:'text/plain'}));
+ a.download='夏种财务-开发者文档.'+(fmt==='md'?'md':'txt');a.click()};
+(function(){var cb=document.getElementById('contactBtn');if(!cb)return;var taps=0,last=0;
+ cb.addEventListener('touchstart',function(e){if(e.touches.length===2){var now=Date.now();
+   if(now-last>1200)taps=0;last=now;if(++taps>=3){document.getElementById('devDoc').classList.remove('hide');taps=0}}},{passive:true});
+ /* 手机底部上滑/下滑 */
+ var d=document.createElement('div');d.id='xzScrollBtns';
+ d.innerHTML='<button onclick="window.scrollBy({top:-innerHeight*0.85,behavior:\'smooth\'})">↑ 上滑</button>'
+  +'<button onclick="window.scrollBy({top:innerHeight*0.85,behavior:\'smooth\'})">↓ 下滑</button>';
+ document.body.appendChild(d);xzSyncPrefs();
+ /* 员工链接扫码/打开免密登录 */
+ var m=location.hash.match(/emp-login\?token=([^&]+)/);
+ if(m){BASE=location.origin;$('srv').value=BASE;
+  fetch(BASE+'/api/qr/employee-redeem',{method:'POST',headers:{'Content-Type':'application/json'},
+   body:JSON.stringify({token:decodeURIComponent(m[1]),device_name:navigator.userAgent.slice(0,40)})})
+  .then(function(r){return r.json()}).then(function(j){
+   if(!j.ok){$('connMsg').textContent='❌ 员工链接登录失败：'+j.err;return}
+   TOKEN=j.token;ME=j.user;ME.role=(j.user.role_id==='role-admin'||j.user.role==='admin')?'admin':'staff';
+   $('meInfo').textContent=ME.name+'（'+ME.username+'，'+(ME.role==='admin'?'管理员':'员工')+'）';
+   setOnlinePill('on','● 在线 1/200');
+   $('stepConnect').classList.add('hide');$('stepLogin').classList.add('hide');
+   $('stepApp').classList.remove('hide');document.body.classList.add('app-on');initPeriod();
+   $('vdate').value=new Date().toISOString().slice(0,10);addLine();addLine();loadBooks();
+   sendHeartbeat();HEART=setInterval(sendHeartbeat,5000);checkHot();setInterval(checkHot,60000);startMsgNotify();
+   history.replaceState(null,'',location.pathname);
+  }).catch(function(e){$('connMsg').textContent='❌ 员工链接登录失败：'+e.message})}
+})();
+</script>
+<style id="xz-cache-v230-css">
+.xz-cache-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;margin:6px 0}
+.xz-cache-grid button{min-height:48px;margin:0}
+.xz-cache-grid .full{grid-column:1/-1}
+.xz-cache-form{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:8px 0}
+.xz-cache-form label{display:block}
+.xz-cache-form select{width:100%;padding:10px;min-height:44px}
+@media(max-width:640px){.xz-cache-form{grid-template-columns:1fr}}
+</style>
+<script id="xz-cache-v230-js">
+/* ===== v2.3.0 缓存设置 + 一键备份各大云盘 + 打开弹窗提醒/已设置跳过（参考晓寒进销存v3.2.0） =====
+   夏种财务为服务器优先：账套/凭证等业务数据存服务器，本机缓存只存服务器地址、主题/不透明度、
+   快捷键/滑动/提示音开关、列设置、聊天清理标记等本机设置。缓存备份备份的是这些本机设置，
+   不含服务器业务数据；业务数据备份走 设置→备份与恢复 / 管理员后台立即快照。 */
+var XZ_CACHE_KEY='xiazhang-cache-settings-v230';
+var XZ_CLOUDS=[['百度网盘','https://pan.baidu.com/'],['阿里云盘','https://www.alipan.com/'],
+ ['夸克网盘','https://pan.quark.cn/'],['腾讯微云','https://www.weiyun.com/'],
+ ['115网盘','https://115.com/'],['迅雷网盘','https://pan.xunlei.com/'],
+ ['Google云盘','https://drive.google.com/'],['OneDrive','https://onedrive.live.com/']];
+function xzCacheDefaults(){return{done:false,remind:true,freqDays:7,defaultCloud:'百度网盘',lastBackup:'',lastCloud:'',setAt:'',skipUntil:0}}
+function xzCacheLoad(){try{var o=JSON.parse(localStorage.getItem(XZ_CACHE_KEY)||'null');if(o&&typeof o==='object'){var d=xzCacheDefaults();for(var k in o)d[k]=o[k];return d}}catch(e){}return xzCacheDefaults()}
+function xzCacheSave(s){try{localStorage.setItem(XZ_CACHE_KEY,JSON.stringify(s))}catch(e){}return s}
+function xzCacheLsOK(){try{localStorage.setItem('__xz_cache_test__','1');localStorage.removeItem('__xz_cache_test__');return true}catch(e){return false}}
+function xzCacheStats(){var cats={'服务器地址':0,'主题/不透明度/设计':0,'快捷键/滑动/提示音开关':0,'列设置':0,'聊天清理标记':0,'缓存设置本身':0,'其他本机缓存':0};
+ var total=0,count=0,detail=[];
+ try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i),v=localStorage.getItem(k)||'';
+  var bytes=(k.length+v.length)*2;total+=bytes;count++;
+  var cat='其他本机缓存';
+  if(k==='xzc_server')cat='服务器地址';
+  else if(k==='xzc_theme'||k==='xzc_design'||k==='xzc_nav_opacity'||k==='xzc_work_opacity')cat='主题/不透明度/设计';
+  else if(k.indexOf('xz33_keys')===0||k.indexOf('xz33_scroll')===0||k==='xzc_msg_sound')cat='快捷键/滑动/提示音开关';
+  else if(k.indexOf('xz33_cols_')===0)cat='列设置';
+  else if(k==='xz-chat-cleared-at')cat='聊天清理标记';
+  else if(k===XZ_CACHE_KEY)cat='缓存设置本身';
+  cats[cat]+=bytes;detail.push({key:k,cat:cat,bytes:bytes})}}catch(e){}
+ return{ok:xzCacheLsOK(),bytes:total,kb:(total/1024).toFixed(2),count:count,cats:cats,detail:detail}}
+function xzCacheShouldRemind(now){var s=xzCacheLoad();now=now||Date.now();
+ if(!s.remind)return false;
+ if(!s.done)return true;
+ if(s.skipUntil&&now<s.skipUntil)return false;
+ if(!s.freqDays)return false;
+ var base=s.lastBackup?Date.parse(s.lastBackup):(s.setAt?Date.parse(s.setAt):0);
+ if(!base)return true;
+ return now-base>=s.freqDays*86400000}
+function xzCacheFileName(){var d=new Date(),p=function(n){return String(n).padStart(2,'0')};
+ return '夏种财务缓存备份-本机设置-'+d.getFullYear()+p(d.getMonth()+1)+p(d.getDate())+'-'+p(d.getHours())+p(d.getMinutes())+'-v2.3.0.json'}
+function xzCacheBackupObj(){var local={};
+ try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);
+  if(k.indexOf('xz')===0||k.indexOf('xiazhang')===0)local[k]=localStorage.getItem(k)}}catch(e){}
+ return{app:'夏种财务',version:'2.3.0',kind:'local-cache-settings',cacheBackup:true,
+  exportedAt:new Date().toISOString(),
+  note:'本文件只含本机缓存设置（服务器地址/主题/不透明度/开关/列设置等），不含服务器业务数据；账套/凭证在服务器，业务备份走设置→备份与恢复/管理员后台快照。',
+  server:(typeof BASE!=='undefined'&&BASE)?BASE:(local['xzc_server']||''),localCache:local}}
+function xzCacheDownload(fname){var a=document.createElement('a');
+ a.href=URL.createObjectURL(new Blob([JSON.stringify(xzCacheBackupObj(),null,2)],{type:'application/json'}));
+ a.download=fname;a.click();setTimeout(function(){URL.revokeObjectURL(a.href)},2000)}
+function xzCacheMarkBackup(cloud){var s=xzCacheLoad();s.done=true;s.lastBackup=new Date().toISOString();
+ s.lastCloud=cloud;if(!s.setAt)s.setAt=s.lastBackup;xzCacheSave(s);return s}
+window.xzCloudBackup=function(name){var c=XZ_CLOUDS.filter(function(x){return x[0]===name})[0]||XZ_CLOUDS[0];
+ var fname=xzCacheFileName();
+ try{window.open(c[1],'_blank')}catch(e){}
+ xzCacheDownload(fname);
+ if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(fname).catch(function(){});
+ var s=xzCacheMarkBackup(c[0]);s.defaultCloud=c[0];xzCacheSave(s);
+ alert('已生成缓存备份文件：'+fname+'\n已为你打开【'+c[0]+'】网页（文件名已复制）。\n请在网盘页面点「上传」，选择刚下载的这个文件上传即可。\n说明：网页不能替你登录网盘直接上传，所以是「自动下载备份+打开网盘」一步完成。\n本文件只含本机缓存设置，不含服务器业务数据。');
+ if(window._xzCachePageOpen)xzCachePage()};
+window.xzCloudBackupDefault=function(){xzCloudBackup(xzCacheLoad().defaultCloud)};
+window.xzShareCacheBackup=function(){var fname=xzCacheFileName(),file=null;
+ try{file=new File([JSON.stringify(xzCacheBackupObj(),null,2)],fname,{type:'application/json'})}catch(e){}
+ if(file&&navigator.canShare&&navigator.canShare({files:[file]})){
+  navigator.share({title:'夏种财务缓存备份',text:fname,files:[file]}).then(function(){
+   xzCacheMarkBackup('系统分享');if(window._xzCachePageOpen)xzCachePage()}).catch(function(){});return}
+ xzCacheDownload(fname);xzCacheMarkBackup('只导出文件');
+ alert('当前浏览器不支持直接分享文件，已下载缓存备份文件：'+fname+'\n请把它上传到你的网盘（百度/阿里/夸克/微云等）。');
+ if(window._xzCachePageOpen)xzCachePage()};
+window.xzExportCacheOnly=function(){var fname=xzCacheFileName();xzCacheDownload(fname);
+ xzCacheMarkBackup('只导出文件');alert('已导出缓存备份文件：'+fname+'\n只含本机缓存设置，不含服务器业务数据。');
+ if(window._xzCachePageOpen)xzCachePage()};
+window.xzRestoreCache=function(inp){var f=inp.files&&inp.files[0];if(!f)return;
+ var r=new FileReader();
+ r.onload=function(){try{var o=JSON.parse(r.result);
+   if(!o||o.app!=='夏种财务'||o.kind!=='local-cache-settings'||!o.localCache)
+    return alert('这不是夏种财务缓存备份文件，未导入。');
+   if(!confirm('导入缓存备份（导出于 '+(o.exportedAt||'未知')+'）？\n将恢复本机设置（服务器地址/主题/开关/列设置等），不影响服务器业务数据。'))return;
+   var n=0;for(var k in o.localCache){
+    if(k.indexOf('xz')===0||k.indexOf('xiazhang')===0){
+     try{localStorage.setItem(k,String(o.localCache[k]));n++}catch(e){}}}
+   var s=xzCacheLoad();s.done=true;if(!s.setAt)s.setAt=new Date().toISOString();xzCacheSave(s);
+   alert('已恢复 '+n+' 项本机缓存设置。刷新页面后全部生效。');
+   if(window._xzCachePageOpen)xzCachePage();
+  }catch(e){alert('导入失败：文件不是有效的缓存备份 JSON。')}};
+ r.readAsText(f);inp.value=''};
+window.xzCacheSkip=function(){var s=xzCacheLoad();s.done=true;
+ if(!s.setAt)s.setAt=new Date().toISOString();
+ s.skipUntil=Date.now()+(s.freqDays||7)*86400000;xzCacheSave(s);xzCloseCacheReminder();
+ alert('已设置，跳过提醒。'+(s.freqDays?('超过 '+s.freqDays+' 天没备份到云盘时再提醒。'):''));
+ if(window._xzCachePageOpen)xzCachePage()};
+window.xzCloseCacheReminder=function(){var m=document.getElementById('xzCacheModal');if(m)m.remove();
+ var b=document.getElementById('xzCacheBanner');if(b)b.remove()};
+window.xzGoCacheSettings=function(){xzCloseCacheReminder();
+ var app=document.getElementById('stepApp');
+ if(app&&!app.classList.contains('hide')){lmSub('settings','cache');return}
+ window._xzCachePending=true;
+ alert('先连接服务器并登录，登录后自动打开「设置→缓存设置」。')};
+window.xzShowCacheReminder=function(force){xzCloseCacheReminder();var s=xzCacheLoad();
+ var overdue=s.done&&s.freqDays;
+ var title=overdue?'缓存备份提醒':'缓存设置提醒';
+ var text=overdue?('本机缓存里存着服务器地址、主题、列设置等本机设置，清理浏览器缓存/换电脑/换浏览器会丢这些设置（账套/凭证业务数据在服务器，不受影响）。你已超过 '+s.freqDays+' 天没把缓存备份到云盘，建议现在一键备份到【'+s.defaultCloud+'】。')
+  :'本机缓存里存着服务器地址、主题、列设置等本机设置，清理浏览器缓存/换电脑/换浏览器会丢这些设置（账套/凭证业务数据在服务器，不受影响）。建议先做缓存设置，并一键备份到云盘。已经设置好的，点「已设置，跳过」以后不再每次弹窗。';
+ var btns='<div class="xz-cache-grid">'
+  +'<button onclick="xzGoCacheSettings()">去设置缓存</button>'
+  +'<button onclick="xzCloseCacheReminder();xzCloudBackupDefault()">一键备份到'+esc(s.defaultCloud)+'</button>'
+  +'<button class="ghost" onclick="xzCacheSkip()">已设置，跳过</button>'
+  +'<button class="ghost" onclick="xzCloseCacheReminder()">稍后再说</button></div>';
+ if(innerWidth<=820&&!force){var b=document.createElement('div');b.id='xzCacheBanner';
+  b.style.cssText='position:fixed;left:8px;right:8px;bottom:76px;z-index:10002;background:#fff;color:#123;border:2px solid #1677ff;border-radius:8px;padding:12px;box-shadow:0 4px 18px rgba(0,0,0,.25);max-height:70vh;overflow:auto';
+  b.innerHTML='<b>'+title+'</b><p style="margin:8px 0;line-height:1.7">'+text+'</p>'+btns;
+  document.body.appendChild(b);return}
+ var m=document.createElement('div');m.id='xzCacheModal';
+ m.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:10002;display:flex;align-items:center;justify-content:center;padding:16px';
+ m.innerHTML='<div style="background:#fff;color:#123;border-radius:10px;padding:20px;width:min(94vw,520px);max-height:92vh;overflow:auto">'
+  +'<h2 style="margin:0 0 10px">'+title+'</h2><p style="line-height:1.8">'+text+'</p>'+btns
+  +'<p style="color:#888">一键备份说明：点击后自动下载缓存备份文件并打开对应网盘网页，把文件上传到网盘即可；网页不能替你登录网盘直接上传。</p></div>';
+ m.addEventListener('click',function(e){if(e.target===m)xzCloseCacheReminder()});
+ document.body.appendChild(m)};
+document.addEventListener('keydown',function(e){if(e.key==='Escape')xzCloseCacheReminder()});
+window.xzSaveCacheSettings=function(){var s=xzCacheLoad();
+ s.defaultCloud=document.getElementById('xzCacheCloud').value;
+ s.freqDays=+document.getElementById('xzCacheFreq').value;
+ s.remind=document.getElementById('xzCacheRemind').checked;
+ s.done=true;s.setAt=new Date().toISOString();s.skipUntil=0;xzCacheSave(s);
+ alert('缓存设置已保存。打开时不再每次弹窗；超过 '+(s.freqDays?s.freqDays+' 天没备份到云盘时再提醒。':'（不按天数提醒）'));
+ xzCachePage()};
+window.xzResetCacheSettings=function(){if(!confirm('恢复缓存默认设置？下次打开会再次弹窗提醒。'))return;
+ xzCacheSave(xzCacheDefaults());xzCachePage();alert('已恢复默认，下次打开弹窗提醒缓存设置')};
+function xzCachePage(){window._xzCachePageOpen=true;
+ goNav('vouchers');
+ var e=document.getElementById('lmExtra');
+ if(!e){e=document.createElement('div');e.id='lmExtra';document.getElementById('tab-vouchers').appendChild(e)}
+ var s=xzCacheLoad(),st=xzCacheStats();
+ var catRows=Object.keys(st.cats).map(function(c){
+  return '<tr><td>'+c+'</td><td>'+(st.cats[c]/1024).toFixed(2)+' KB</td></tr>'}).join('');
+ e.innerHTML='<h3>💾 缓存设置</h3>'
+ +'<p>夏种财务是服务器优先模式：账套、凭证等业务数据全部存在服务器，本机浏览器缓存（localStorage）只存服务器地址、主题/不透明度、快捷键/滑动/提示音开关、列设置、聊天清理标记等本机设置。清理浏览器缓存、换电脑、换浏览器前，先把缓存备份到云盘；恢复时从云盘下载备份文件，在本页「从云盘文件导入恢复」。业务数据备份请走 设置→备份与恢复 / 管理员后台「立即快照备份」。</p>'
+ +'<table><tr><th>项目</th><th>内容</th></tr>'
+ +'<tr><td>缓存状态</td><td>'+(st.ok?'正常':'⚠ 不可用（浏览器禁用本地存储）')+'，占用 '+st.kb+' KB，共 '+st.count+' 项本机缓存</td></tr>'
+ +'<tr><td>是否已设置</td><td>'+(s.done?'✅ 已设置'+(s.setAt?'（'+new Date(s.setAt).toLocaleString()+'）':''):'⚠ 还没设置，打开时会弹窗提醒')+'</td></tr>'
+ +'<tr><td>上次云盘备份</td><td>'+(s.lastBackup?new Date(s.lastBackup).toLocaleString()+' → '+esc(s.lastCloud):'还没备份过')+'</td></tr>'
+ +'<tr><td>默认云盘</td><td>'+esc(s.defaultCloud)+'</td></tr>'
+ +'<tr><td>备份提醒</td><td>'+(s.remind?(s.freqDays?'超过 '+s.freqDays+' 天没备份就弹窗提醒':'只在未设置时提醒'):'已关闭提醒')+'</td></tr>'
+ +'<tr><td>服务器业务数据</td><td>不在本机缓存里，存服务器；本页备份不含账套/凭证</td></tr></table>'
+ +'<h4>缓存用量明细</h4><table><tr><th>分类</th><th>占用</th></tr>'+catRows+'</table>'
+ +'<div class="xz-cache-form">'
+ +'<label>默认云盘<select id="xzCacheCloud">'+XZ_CLOUDS.map(function(c){return '<option'+(c[0]===s.defaultCloud?' selected':'')+'>'+c[0]+'</option>'}).join('')+'</select></label>'
+ +'<label>备份提醒天数<select id="xzCacheFreq">'+[[1,'1天'],[3,'3天'],[7,'7天'],[14,'14天'],[30,'30天'],[0,'不按天数提醒']].map(function(o){return '<option value="'+o[0]+'"'+(o[0]===s.freqDays?' selected':'')+'>'+o[1]+'</option>'}).join('')+'</select></label>'
+ +'<label style="padding:10px"><input type="checkbox" id="xzCacheRemind" style="width:auto"'+(s.remind?' checked':'')+'> 打开时弹窗提醒缓存设置</label>'
+ +'<label style="padding:10px">手机端为底部横幅提醒，不强制弹窗</label></div>'
+ +'<div class="xz-cache-grid">'
+ +'<button onclick="xzSaveCacheSettings()">保存缓存设置</button>'
+ +'<button class="ghost" onclick="xzCacheSkip()">已设置，跳过提醒</button>'
+ +'<button class="ghost" onclick="xzShowCacheReminder(true)">测试弹窗提醒</button>'
+ +'<button class="ghost" onclick="xzResetCacheSettings()">恢复默认设置</button></div>'
+ +'<h4>缓存一键备份到各大云盘</h4>'
+ +'<p>点任意云盘：自动下载缓存备份文件（本机设置）+ 打开该云盘网页，把刚下载的文件上传上去即可。网页不能替你登录网盘直接上传；手机可点「系统分享备份文件」直接选网盘 App。</p>'
+ +'<div class="xz-cache-grid"><button class="full" onclick="xzCloudBackupDefault()">⚡ 一键备份到默认云盘（'+esc(s.defaultCloud)+'）</button></div>'
+ +'<div class="xz-cache-grid">'+XZ_CLOUDS.map(function(c){return '<button class="ghost" onclick="xzCloudBackup(\''+c[0]+'\')">'+c[0]+'</button>'}).join('')+'</div>'
+ +'<div class="xz-cache-grid">'
+ +'<button onclick="xzShareCacheBackup()">系统分享备份文件</button>'
+ +'<button class="ghost" onclick="xzExportCacheOnly()">只导出缓存备份文件</button>'
+ +'<label style="text-align:center;padding:12px;border:1px solid #1677ff;border-radius:5px;cursor:pointer;color:#1677ff;min-height:48px;box-sizing:border-box">从云盘文件导入恢复<input type="file" accept=".json,application/json" hidden onchange="xzRestoreCache(this)"></label>'
+ +'<button class="ghost" onclick="lmSub(\'settings\',\'backup\')">备份与恢复（服务器）</button></div>'
+ +'<p style="color:#888">提示：缓存备份文件含服务器地址等本机设置，请只存自己的云盘，不要发给陌生人。</p>';
+ e.scrollIntoView({behavior:'smooth'});return true}
+/* 设置子菜单加「缓存设置」（备份与恢复之后）+ 齿轮菜单加一项 + 帮助/教程/开发者文档同步 */
+(function(){
+ try{var nav=LM_NAV.filter(function(n){return n[0]==='settings'})[0];
+  if(nav&&!nav[2].some(function(x){return x[0]==='cache'})){
+   var i=nav[2].findIndex(function(x){return x[0]==='backup'});
+   nav[2].splice(i>=0?i+1:nav[2].length,0,['cache','缓存设置'])}
+  buildNav()}catch(e){}
+ var _lmSubCache=lmSub;
+ lmSub=function(nav,k){
+  if(nav==='settings'&&k==='cache')return xzCachePage();
+  var r=_lmSubCache(nav,k);
+  if(nav==='settings'&&k==='tutorial'){
+   var e=document.getElementById('lmExtra');
+   if(e&&!document.getElementById('xzCacheTutorial')){
+    var d=document.createElement('pre');d.id='xzCacheTutorial';
+    d.style.cssText='white-space:pre-wrap;line-height:1.8;font-size:15px';
+    d.textContent='\n二十六、缓存设置与云盘一键备份：设置→缓存设置（或顶栏齿轮→缓存设置）。本机缓存只存服务器地址、主题/不透明度、快捷键/滑动/提示音开关、列设置等本机设置，账套/凭证业务数据在服务器。缓存设置页看缓存状态与用量明细（分类KB），可设默认云盘（百度/阿里/夸克/腾讯微云/115/迅雷/Google云盘/OneDrive共8个）、备份提醒天数（1/3/7/14/30天或不按天数）、开关打开弹窗提醒。打开软件时未设置会弹窗提醒（手机端底部横幅，不强制弹窗），点「已设置，跳过」后不再每次弹窗，超过提醒天数没备份再提醒。一键备份：点任意云盘自动下载缓存备份文件并打开该网盘网页，把文件上传上去即可（网页不能替你登录网盘直接上传）；手机可「系统分享备份文件」。恢复：从云盘下载备份文件，缓存设置页「从云盘文件导入恢复」，刷新后生效。业务数据备份走设置→备份与恢复/管理员后台立即快照。\n';
+    e.appendChild(d)}}
+  return r};
+ window.xzGearMenu=function(ev){xzMenu(ev,[
+  ['⚙ 系统设置（税率/公司名）',function(){goNav('settings');loadSettings()}],
+  ['🎨 主题/不透明度',function(){goNav('theme')}],
+  ['💾 缓存设置',function(){lmSub('settings','cache')}],
+  ['列设置（当前表格）',function(){xzColumnPanel()}],
+  ['⌨ 快捷键表',function(){xzShortcutPanel()}],
+  ['一键分享',function(){xzSharePanel()}],
+  ['💬 聊天文件',function(){goNav('chat')}],
+  ['🛡️ 管理员后台',function(){goNav('admin')}],
+  ['❓ 帮助',function(){goNav('help')}],
+  ['📖 使用教程文档',function(){lmSub('settings','tutorial')}]])};
+ var help=document.getElementById('tab-help');
+ if(help&&!document.getElementById('xzCacheHelp')){
+  var p=document.createElement('p');p.id='xzCacheHelp';
+  p.innerHTML='v2.3.0 更新：设置→缓存设置（齿轮菜单也有）——看本机缓存状态与用量明细，设默认云盘/备份提醒天数/弹窗提醒开关，8大云盘一键备份本机缓存设置（自动下载备份文件+打开网盘网页上传，网页不能替你登录网盘），可从云盘文件导入恢复；打开时未设置弹窗提醒（手机底部横幅），「已设置，跳过」后不再每次弹窗，超天数没备份再提醒。本机缓存只存服务器地址/主题/开关/列设置等，账套/凭证业务数据在服务器，业务备份走备份与恢复/管理员快照。'
+   +' <button class="ghost" onclick="lmSub(\'settings\',\'cache\')">打开缓存设置</button>';
+  help.insertBefore(p,help.children[1]||null)}
+ var dev=document.getElementById('devDoc');
+ if(dev&&(dev.innerText||'').indexOf('缓存设置')<0){
+  var dp=document.createElement('p');
+  dp.textContent='v2.3.0 缓存设置补齐（参考晓寒进销存v3.2.0）：设置子菜单+齿轮菜单加缓存设置入口，状态/用量分类明细、默认云盘8选1、提醒天数、打开弹窗提醒（手机横幅）/已设置跳过、8云盘一键备份+系统分享+只导出+导入恢复；本机缓存只含本机设置，业务数据在服务器如实标注；全版本同步（HTML单机/在线/server/EXE/pro/android/harmony/apple）。';
+  dev.insertBefore(dp,dev.children[1]||null)}
+ /* 登录后自动打开待去的缓存设置页 */
+ setInterval(function(){if(window._xzCachePending){
+  var app=document.getElementById('stepApp');
+  if(app&&!app.classList.contains('hide')){window._xzCachePending=false;lmSub('settings','cache')}}},800);
+ /* 打开时弹窗提醒（未设置，或超过提醒天数没备份）；已设置跳过后不再每次弹 */
+ setTimeout(function(){try{if(xzCacheShouldRemind())xzShowCacheReminder(false)}catch(e){}},600);
+})();
+</script>
+
+<script id="xz-right-1to1">
+/* 右边内容1:1复刻：62个通用子目录页统一柠檬云式右边工具栏/筛选/表格/分页 */
+(function(){
+var origSave=window.lm230Save,origList=window.lm230List;
+window._xzPage=1;window._xzPer=20;window._xzEditId=null;window._xzKey=null;
+function fields(k){return LM230_PAGES[k][1]}
+function hiddenCols(k){try{return JSON.parse(localStorage.getItem('xz-col-'+k)||'[]')}catch(e){return[]}}
+window.lm230Page=function(key){
+ var def=LM230_PAGES[key];if(!def)return false;window._xzKey=key;window._xzPage=1;window._xzEditId=null;
+ goNav('vouchers');
+ var e=document.getElementById('lmExtra');if(!e){e=document.createElement('div');e.id='lmExtra';document.getElementById('tab-vouchers').appendChild(e)}
+ var tabs=key==='fundreport'?'<div class="row">'+['资金日报','现金银行','应收一览','应付一览','收支汇总','账户余额'].map(function(t,i){return '<button class="'+(i?'ghost':'')+'" onclick="lm230FundTab(this,\''+t+'\')">'+t+'</button>'}).join('')+'</div>':'';
+ e.innerHTML='<h3>'+def[0]+'</h3>'+tabs
+ +'<div class="row"><button onclick="xzRightNew(\''+key+'\')">＋ 新增</button>'
+ +'<button class="ghost" onclick="xzRightImport(\''+key+'\')">导入▾</button>'
+ +'<button class="ghost" onclick="lm230Export(\''+key+'\')">导出</button>'
+ +'<button class="ghost" onclick="window.print()">打印</button>'
+ +'<button class="ghost" onclick="lm230List(\''+key+'\')">↻ 刷新</button>'
+ +'<button class="ghost" onclick="xzRightCols(\''+key+'\')">⚙ 列设置</button>'
+ +'<button class="ghost" onclick="xzRightBatchDel(\''+key+'\')">批量删除</button></div>'
+ +'<div class="row"><input id="xzKw" placeholder="关键字搜索"><input id="xzFrom" type="date"><input id="xzTo" type="date">'
+ +'<button onclick="xzRightQuery(\''+key+'\')">查询</button><button class="ghost" onclick="xzRightReset(\''+key+'\')">重置</button></div>'
+ +'<div class="row" id="xzForm">'+fields(key).map(function(f,i){return '<input id="lm230f'+i+'" placeholder="'+f+'">'}).join('')
+ +'<button onclick="xzRightSave(\''+key+'\')">保存</button><button class="ghost" onclick="xzRightSaveNew(\''+key+'\')">保存并新增</button></div>'
+ +'<div id="xzCols"></div><div id="lm230List"></div>';
+ lm230List(key);e.scrollIntoView({behavior:'smooth'});return true;
+};
+window.xzRightNew=function(k){window._xzEditId=null;fields(k).forEach(function(f,i){document.getElementById('lm230f'+i).value=''});document.getElementById('lm230f0').focus()};
+window.xzRightSave=function(k){var d={};fields(k).forEach(function(f,i){d[f]=document.getElementById('lm230f'+i).value});
+ var body={book_id:bookId(),module:'lm_'+k,data:d};if(window._xzEditId){body.id=window._xzEditId;body.rev=window._xzEditRev||0}
+ api('/api/records/save',{method:'POST',body:JSON.stringify(body)}).then(function(j){alert(j.ok?'已保存到服务器':'保存失败：'+(j.error||''));window._xzEditId=null;lm230List(k)})};
+window.xzRightSaveNew=function(k){xzRightSave(k);setTimeout(function(){xzRightNew(k)},300)};
+window.xzRightEdit=function(k,i){var r=(window._xzView||window._lm230)[i];if(!r)return;window._xzEditId=r.id;window._xzEditRev=r.rev||0;fields(k).forEach(function(f,j){document.getElementById('lm230f'+j).value=r.data[f]||''});window.scrollTo(0,0)};
+window.xzRightQuery=function(k){var kw=(document.getElementById('xzKw').value||'').trim(),from=document.getElementById('xzFrom').value,to=document.getElementById('xzTo').value;
+ window._xzView=(window._lm230||[]).filter(function(r){var txt=Object.values(r.data).join(' ');if(kw&&txt.indexOf(kw)<0)return false;
+  var d=Object.values(r.data).find(function(v){return /^\d{4}-\d{2}-\d{2}/.test(v||'')})||'';if(from&&d&&d<from)return false;if(to&&d&&d>to)return false;return true});
+ window._xzPage=1;xzRightRender(k)};
+window.xzRightReset=function(k){document.getElementById('xzKw').value='';document.getElementById('xzFrom').value='';document.getElementById('xzTo').value='';window._xzView=window._lm230;window._xzPage=1;xzRightRender(k)};
+window.xzRightCols=function(k){var hid=hiddenCols(k);document.getElementById('xzCols').innerHTML='<div class="row">'+fields(k).map(function(f){return '<label><input type="checkbox" '+(hid.indexOf(f)<0?'checked':'')+' onchange="xzRightColToggle(\''+k+'\',\''+f+'\',this.checked)">'+f+'</label>'}).join('')+'<button class="ghost" onclick="localStorage.removeItem(\'xz-col-'+k+'\');xzRightCols(\''+k+'\');xzRightRender(\''+k+'\')">恢复默认列</button></div>'};
+window.xzRightColToggle=function(k,f,show){var hid=hiddenCols(k);if(show)hid=hid.filter(function(x){return x!==f});else if(hid.indexOf(f)<0)hid.push(f);localStorage.setItem('xz-col-'+k,JSON.stringify(hid));xzRightRender(k)};
+window.xzRightBatchDel=function(k){var boxes=document.querySelectorAll('.xzChk:checked');if(!boxes.length){alert('请选择一条数据！');return}
+ if(!confirm('确认删除所选 '+boxes.length+' 条？'))return;var view=window._xzView||window._lm230,ids=[].map.call(boxes,function(b){return view[+b.value].id});
+ var chain=Promise.resolve();ids.forEach(function(id){chain=chain.then(function(){return api('/api/records/delete',{method:'POST',body:JSON.stringify({book_id:bookId(),module:'lm_'+k,id:id})})})});
+ chain.then(function(){lm230List(k)})};
+window.xzRightImport=function(k){var inp=document.createElement('input');inp.type='file';inp.accept='.csv,.txt,.json';inp.onchange=function(){var file=inp.files[0];if(!file)return;
+ file.text().then(function(txt){var rows=[];try{var j=JSON.parse(txt);rows=Array.isArray(j)?j:(j.records||[]).map(function(r){return r.data||r})}catch(e){
+  var lines=txt.trim().split(/\r?\n/),head=lines[0].split(',').map(function(x){return x.replace(/^"|"$/g,'')});
+  rows=lines.slice(1).map(function(l){var c=l.split(',').map(function(x){return x.replace(/^"|"$/g,'')}),o={};head.forEach(function(h,i){o[h]=c[i]||''});return o})}
+  var chain=Promise.resolve(),n=0;rows.forEach(function(r){if(!Object.values(r).join('').trim())return;n++;var d={};fields(k).forEach(function(f){d[f]=r[f]||''});
+   chain=chain.then(function(){return api('/api/records/save',{method:'POST',body:JSON.stringify({book_id:bookId(),module:'lm_'+k,data:d})})})});
+  chain.then(function(){alert('导入完成 '+n+' 条');lm230List(k)})})};inp.click()};
+window.xzRightPage=function(k,p){window._xzPage=p;xzRightRender(k)};
+window.xzRightRender=function(k){var view=window._xzView||window._lm230||[],hid=hiddenCols(k),vis=fields(k).filter(function(f){return hid.indexOf(f)<0});
+ var pages=Math.max(1,Math.ceil(view.length/window._xzPer));if(window._xzPage>pages)window._xzPage=pages;
+ var start=(window._xzPage-1)*window._xzPer,slice=view.slice(start,start+window._xzPer),tot=0;
+ view.forEach(function(r){fields(k).forEach(function(f){var v=parseFloat(r.data[f]);if(!isNaN(v)&&/金额|余额|收入|支出|借方|贷方|工资|折旧|原值|净值|税额|合计/.test(f))tot+=v})});
+ var rows=slice.map(function(r,idx){var i=start+idx;return '<tr><td><input type="checkbox" class="xzChk" value="'+i+'"></td>'+vis.map(function(f){return '<td>'+esc(r.data[f]||'')+'</td>'}).join('')
+  +'<td><button class="ghost" onclick="xzRightEdit(\''+k+'\','+i+')">编辑</button><button class="ghost" onclick="lm230Del(\''+k+'\','+i+')">删除</button></td></tr>'}).join('');
+ document.getElementById('lm230List').innerHTML='<p>显示 '+(view.length?start+1:0)+'-'+Math.min(start+window._xzPer,view.length)+' 共 '+view.length+' 条，金额合计 '+tot.toFixed(2)+'</p>'
+ +'<table><tr><th><input type="checkbox" onchange="document.querySelectorAll(\'.xzChk\').forEach(function(b){b.checked=this.checked}.bind(this))"></th>'+vis.map(function(f){return '<th>'+f+'</th>'}).join('')+'<th>操作</th></tr>'+(rows||'<tr><td colspan="'+(vis.length+2)+'">暂无数据</td></tr>')+'</table>'
+ +'<div class="row"><button class="ghost" onclick="xzRightPage(\''+k+'\',1)">首页</button><button class="ghost" onclick="xzRightPage(\''+k+'\','+Math.max(1,window._xzPage-1)+')">上一页</button><span>第 '+window._xzPage+' / '+pages+' 页</span><button class="ghost" onclick="xzRightPage(\''+k+'\','+Math.min(pages,window._xzPage+1)+')">下一页</button><button class="ghost" onclick="xzRightPage(\''+k+'\','+pages+')">末页</button>'
+ +'<select onchange="window._xzPer=+this.value;window._xzPage=1;xzRightRender(\''+k+'\')">'+[10,20,50,100,300].map(function(n){return '<option '+(n===window._xzPer?'selected':'')+'>'+n+'</option>'}).join('')+'</select></div>'};
+window.lm230List=function(k){api('/api/records?book_id='+encodeURIComponent(bookId())+'&module=lm_'+k).then(function(j){window._lm230=j.records||[];window._xzView=window._lm230;xzRightRender(k)})};
+window.lm230Del=function(k,i){var r=(window._xzView||window._lm230)[i];if(!r||!confirm('确认删除所选数据吗？'))return;
+ api('/api/records/delete',{method:'POST',body:JSON.stringify({book_id:bookId(),module:'lm_'+k,id:r.id})}).then(function(){lm230List(k)})};
+})();
+</script>
+</body></html>

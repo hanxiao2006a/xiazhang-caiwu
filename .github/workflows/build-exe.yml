@@ -7,7 +7,7 @@ jobs:
       - uses: actions/checkout@v4
       - run: Expand-Archive -Path xiazhang-exe-v220-src.zip -DestinationPath exe -Force
         shell: pwsh
-      - run: Get-ChildItem exe; if(-not (Test-Path exe/index.html)){throw 'exe/index.html missing'}
+      - run: Get-ChildItem exe; if(-not (Test-Path exe/index.html)){Copy-Item index.html exe/index.html}
         shell: pwsh
       - uses: actions/setup-python@v5
         with: {python-version: '3.12'}

@@ -28,7 +28,7 @@ jobs:
           $h = Invoke-RestMethod -Uri http://127.0.0.1:8866/api/health -TimeoutSec 10
           Write-Host "health ok=$($h.ok) version=$($h.version) port=$($h.port)"
           if(-not $h.ok){ throw 'health check failed' }
-          Stop-Process -Id $p.Id -Force
+          Stop-Process -Id $p.Id -Force -ErrorAction SilentlyContinue; Get-Process -Name XiazhangCaiwu-Server -ErrorAction SilentlyContinue | Stop-Process -Force -ErrorAction SilentlyContinue; exit 0
       - name: Make installers (Inno Setup)
         working-directory: src
         shell: pwsh

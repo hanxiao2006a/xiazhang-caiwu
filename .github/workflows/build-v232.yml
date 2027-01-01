@@ -1,0 +1,120 @@
+name: build-v232
+on: [workflow_dispatch]
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: Expand-Archive -Path xiazhang-v232-src.zip -DestinationPath src -Force
+        shell: pwsh
+      - run: Get-ChildItem src; if(-not (Test-Path src/index.html)){throw 'src/index.html missing'}; if(-not (Test-Path src/server_app.py)){throw 'server_app.py missing'}; if(-not (Test-Path src/client_app.py)){throw 'client_app.py missing'}
+        shell: pwsh
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: pip install pyinstaller pywebview
+      - name: Build server exe
+        working-directory: src
+        run: pyinstaller --onefile --icon app.ico --name XiazhangCaiwu-Server --add-data "index.html;." server_app.py
+      - name: Build client exe
+        working-directory: src
+        run: pyinstaller --onefile --noconsole --icon app.ico --name XiazhangCaiwu-Client client_app.py
+      - name: Smoke test server
+        shell: pwsh
+        run: |
+          $p = Start-Process -FilePath src/dist/XiazhangCaiwu-Server.exe -PassThru -WindowStyle Hidden
+          Start-Sleep -Seconds 6
+          $h = Invoke-RestMethod -Uri http://127.0.0.1:8866/api/health -TimeoutSec 10
+          Write-Host "health ok=$($h.ok) version=$($h.version) port=$($h.port)"
+          if(-not $h.ok){ throw 'health check failed' }
+          Stop-Process -Id $p.Id -Force -ErrorAction SilentlyContinue; Get-Process -Name XiazhangCaiwu-Server -ErrorAction SilentlyContinue | Stop-Process -Force -ErrorAction SilentlyContinue; exit 0
+      - name: Make installers (Inno Setup)
+        working-directory: src
+        shell: pwsh
+        run: |
+          $common = @"
+          Compression=lzma
+          SolidCompression=yes
+          WizardStyle=modern
+          DisableProgramGroupPage=yes
+          "@
+          $issServer = @"
+          [Setup]
+          AppId={{8F2C1A10-2310-4A01-9001-000000000231}
+          AppName=夏种财务服务器版
+          AppVersion=2.3.2
+          SetupIconFile=app.ico
+          PrivilegesRequired=admin
+          DefaultDirName={autopf}\XiazhangCaiwuServer
+          OutputBaseFilename=XiazhangCaiwu-Server-Setup-v232
+          $common
+          [Tasks]
+          Name: "desktopicon"; Description: "创建桌面快捷方式"; Flags: checkedonce
+          Name: "autostart"; Description: "开机自动启动服务器"; Flags: unchecked
+          [Files]
+          Source: "dist\XiazhangCaiwu-Server.exe"; DestDir: "{app}"; Flags: ignoreversion
+          Source: "使用说明-v2.3.2.txt"; DestDir: "{app}"; Flags: ignoreversion
+          [Icons]
+          Name: "{autodesktop}\夏种财务服务器版"; Filename: "{app}\XiazhangCaiwu-Server.exe"; Tasks: desktopicon
+          Name: "{autoprograms}\夏种财务服务器版"; Filename: "{app}\XiazhangCaiwu-Server.exe"
+          Name: "{commonstartup}\夏种财务服务器版"; Filename: "{app}\XiazhangCaiwu-Server.exe"; Tasks: autostart
+          [Run]
+          Filename: "{sys}\netsh.exe"; Parameters: "advfirewall firewall add rule name=""XiazhangCaiwu-8866"" dir=in action=allow protocol=TCP localport=8866 profile=any"; Flags: runhidden waituntilterminated
+          Filename: "{app}\XiazhangCaiwu-Server.exe"; Description: "立即启动服务器"; Flags: postinstall nowait skipifsilent
+          [UninstallRun]
+          Filename: "{sys}\netsh.exe"; Parameters: "advfirewall firewall delete rule name=""XiazhangCaiwu-8866"""; Flags: runhidden waituntilterminated; RunOnceId: "DelFw8866"
+          "@
+          $issClient = @"
+          [Setup]
+          AppId={{8F2C1A10-2310-4A01-9002-000000000231}
+          AppName=夏种财务客户端版
+          AppVersion=2.3.2
+          SetupIconFile=app.ico
+          PrivilegesRequired=lowest
+          DefaultDirName={localappdata}\Programs\XiazhangCaiwuClient
+          OutputBaseFilename=XiazhangCaiwu-Client-Setup-v232
+          $common
+          [Tasks]
+          Name: "desktopicon"; Description: "创建桌面快捷方式"; Flags: checkedonce
+          [Files]
+          Source: "dist\XiazhangCaiwu-Client.exe"; DestDir: "{app}"; Flags: ignoreversion
+          Source: "使用说明-v2.3.2.txt"; DestDir: "{app}"; Flags: ignoreversion
+          [Icons]
+          Name: "{autodesktop}\夏种财务客户端"; Filename: "{app}\XiazhangCaiwu-Client.exe"; Tasks: desktopicon
+          Name: "{autoprograms}\夏种财务客户端"; Filename: "{app}\XiazhangCaiwu-Client.exe"
+          Name: "{autoprograms}\夏种财务客户端-改服务器地址"; Filename: "{app}\XiazhangCaiwu-Client.exe"; Parameters: "--setup"
+          [Run]
+          Filename: "{app}\XiazhangCaiwu-Client.exe"; Description: "立即打开客户端"; Flags: postinstall nowait skipifsilent
+          "@
+          Set-Content server.iss $issServer -Encoding UTF8
+          Set-Content client.iss $issClient -Encoding UTF8
+          & "C:\Program Files (x86)\Inno Setup 6\ISCC.exe" server.iss
+          if($LASTEXITCODE -ne 0){throw 'server installer failed'}
+          & "C:\Program Files (x86)\Inno Setup 6\ISCC.exe" client.iss
+          if($LASTEXITCODE -ne 0){throw 'client installer failed'}
+          Get-ChildItem Output, dist | Select-Object Name, Length
+      - uses: actions/upload-artifact@v4
+        with:
+          name: xiazhang-v232
+          path: |
+            src/Output/*.exe
+            src/dist/*.exe
+      - name: Publish release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v2.3.2
+          name: 夏种财务 v2.3.2 EXE版（服务器版+客户端版）
+          fail_on_unmatched_files: true
+          body: |
+            夏种财务 v2.3.2 更新内容说明
+            1. 新增服务器版Setup：装在1台电脑作服务器(端口8866)，自动放行防火墙，启动显示局域网IP和客户端地址，开机自启可选，数据存ProgramData升级/卸载保留。
+            2. 新增客户端版Setup：多台电脑装同一客户端，桌面窗口打开服务器页面，首次填服务器地址(预填http://192.168.1.171:8866可改)，记住地址，连不上给排查提示。
+            3. 页面与服务器同v2.3.2(云财税复刻版)，最多200人同时在线记账。
+            4. v2.3.2：取消按钮扫光闪烁；左侧二级菜单改导航栏同色；凭证号自动顺序添加(1234依次，服务器分配不重号)。
+            绿色版(免安装)为dist单文件exe，见附件XiazhangCaiwu-Server.exe / XiazhangCaiwu-Client.exe。
+          files: |
+            src/Output/XiazhangCaiwu-Server-Setup-v232.exe
+            src/Output/XiazhangCaiwu-Client-Setup-v232.exe
+            src/dist/XiazhangCaiwu-Server.exe
+            src/dist/XiazhangCaiwu-Client.exe

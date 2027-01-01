@@ -7,8 +7,7 @@ jobs:
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4
-      - run: Expand-Archive -Path xiazhang-v232-src.zip -DestinationPath src -Force
-        shell: pwsh
+      - run: Expand-Archive -Path xiazhang-v232-src.zip -DestinationPath src -Force; if(Test-Path src/src{Move-Item src/src/* src/ -Force        shell: pwsh
       - run: Get-ChildItem src; if(-not (Test-Path src/index.html)){throw 'src/index.html missing'}; if(-not (Test-Path src/server_app.py)){throw 'server_app.py missing'}; if(-not (Test-Path src/client_app.py)){throw 'client_app.py missing'}
         shell: pwsh
       - uses: actions/setup-python@v5
